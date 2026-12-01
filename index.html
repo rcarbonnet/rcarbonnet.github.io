@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robin Carbonnet · Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio de Robin Carbonnet, étudiant en 2ᵉ année de BUT Informatique à Limoges (IUT du Limousin) : compétences et projets."
+    />
+    <meta name="author" content="Robin Carbonnet" />
+    <link rel="canonical" href="https://rcarbonnet.github.io/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)" />
+
+    <!-- Open Graph (aperçu lors d'un partage) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Robin Carbonnet · Portfolio" />
+    <meta property="og:title" content="Robin Carbonnet · Portfolio" />
+    <meta
+      property="og:description"
+      content="Portfolio de Robin Carbonnet, étudiant en 2ᵉ année de BUT Informatique à Limoges : compétences et projets."
+    />
+    <meta property="og:url" content="https://rcarbonnet.github.io/" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Thème appliqué avant l'affichage : choix enregistré, sinon préférence du système -->
+    <script>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        let theme = null;
+        try { theme = localStorage.getItem("theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.dataset.theme = theme;
+      })();
+    </script>
+    <script src="js/main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Icônes (réutilisées plus bas avec <use href="#i-…">) -->
+    <svg hidden xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /><path d="m14.5 4-5 16" /></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14 15.5 9.5" /><path d="M3.5 18a9.5 9.5 0 1 1 17 0" /><circle cx="12" cy="14" r="1.2" /></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2" /><rect x="3" y="14" width="18" height="7" rx="2" /><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6" /></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" /><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V4" /><path d="M5 4c4-2.5 7 2.5 14 0v9c-7 2.5-10-2.5-14 0" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" /><path d="M18.5 14.4A6.5 6.5 0 0 1 21.5 20" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6z" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4z" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <!-- ===================== EN-TÊTE ===================== -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html" aria-label="Robin Carbonnet, retour à l'accueil">
+          <span class="logo-mark" aria-hidden="true">RC</span>
+          <span class="logo-text">Robin Carbonnet</span>
+        </a>
+
+        <nav class="nav" aria-label="Navigation principale">
+          <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-liste">
+            <svg class="icon i-open" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="icon i-close" aria-hidden="true"><use href="#i-close" /></svg>
+            <span class="visually-hidden">Menu</span>
+          </button>
+          <ul id="nav-liste" class="nav-list" role="list">
+            <li><a href="#a-propos">À propos</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="projets.html">Projets</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="icon-btn theme-toggle" type="button" aria-label="Basculer le thème clair / sombre">
+          <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+      <!-- ===================== HERO ===================== -->
+      <section class="hero" aria-labelledby="hero-titre">
+        <div class="container hero-inner">
+          <div>
+            <p class="hero-kicker mono" data-reveal>
+              <span class="prompt" aria-hidden="true">&gt;</span>
+              BUT Informatique · 2ᵉ année · Limoges
+            </p>
+
+            <h1 id="hero-titre" class="hero-titre" data-reveal style="--reveal-delay: 80ms">
+              <span>Robin</span>
+              <span class="hero-nom">Carbonnet<span class="point" aria-hidden="true">.</span></span>
+            </h1>
+
+            <!-- Phrase d'accroche : à adapter librement -->
+            <p class="hero-accroche" data-reveal style="--reveal-delay: 160ms">
+              J'apprends à concevoir des applications utiles et solides, de la définition du problème jusqu'aux solutions back et front-end
+            </p>
+
+            <div class="hero-actions" data-reveal style="--reveal-delay: 240ms">
+              <a class="btn btn-primary" href="projets.html">
+                Voir mes projets
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </a>
+              <!-- TODO : déposer le CV à la racine du site, sous le nom cv.pdf -->
+              <a class="btn" href="cv.pdf" download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                Télécharger mon CV
+              </a>
+            </div>
+
+            <ul class="hero-social" role="list" data-reveal style="--reveal-delay: 320ms">
+              <li>
+                <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> GitHub
+                </a>
+              </li>
+              <li>
+                <!-- TODO : lien LinkedIn -->
+                <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank">
+                  <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn
+                </a>
+              </li>
+              <li>
+                <!-- TODO : adresse e-mail -->
+                <a href="mailto:TODO@exemple.fr">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg> E-mail
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" data-reveal style="--reveal-delay: 200ms">
+            <div class="avatar">
+              <!--
+                TODO (facultatif) : pour afficher une photo, place-la à la racine (ex. photo.jpg)
+                et remplace la ligne <span> ci-dessous par :
+                <img src="photo.jpg" alt="Portrait de Robin Carbonnet" width="320" height="320" />
+              -->
+              <span class="avatar-initiales" role="img" aria-label="Initiales de Robin Carbonnet">RC</span>
+            </div>
+            <dl class="avatar-card mono">
+              <div><dt>âge</dt><dd>19 ans</dd></div>
+              <div><dt>école</dt><dd>IUT du Limousin</dd></div>
+              <div><dt>statut</dt><dd><span class="dot" aria-hidden="true"></span>en formation</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== À PROPOS ===================== -->
+      <section id="a-propos" class="section" aria-labelledby="a-propos-titre">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">01 / À propos</p>
+            <h2 id="a-propos-titre">Qui suis-je&nbsp;?</h2>
+          </header>
+
+          <div class="about-grid">
+            <!-- Texte à personnaliser -->
+            <div class="about-texte" data-reveal>
+              <p>
+                Je m'appelle Robin, j'ai 19 ans et je suis en deuxième année de BUT Informatique à l'IUT du
+                Limousin, à Limoges.
+              </p>
+              <p>
+                Ce qui me plaît dans l'informatique, c'est de partir d'un besoin concret et d'arriver à quelque chose
+                qui fonctionne vraiment : comprendre le problème, choisir les bons outils, écrire un code lisible, puis
+                le tester et l'améliorer.
+              </p>
+              <p>
+                Ce portfolio rassemble mes projets académiques et personnels, classés selon les six compétences du
+                BUT Informatique.
+              </p>
+            </div>
+
+            <dl class="about-faits" data-reveal style="--reveal-delay: 120ms">
+              <div><dt>Formation</dt><dd>BUT Informatique, 2ᵉ année</dd></div>
+              <div><dt>Établissement</dt><dd>IUT du Limousin</dd></div>
+              <div><dt>Ville</dt><dd>Limoges</dd></div>
+              <div><dt>Âge</dt><dd>19 ans</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== COMPÉTENCES =====================
+        Pour chaque carte :
+          - « Niveau 2 » : à ajuster ;
+          - Technologies associées : ajoute des <li class="tag">Java</li> dans la liste vide ;
+          - Projets : ajoute des <li><a href="projets/mon-projet.html">Mon projet</a></li>.
+        Le message « À compléter » / « Aucun projet pour le moment » disparaît tout seul
+        dès que la liste contient un élément.
+      -->
+      <section id="competences" class="section" aria-labelledby="competences-titre">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">02 / Compétences</p>
+            <h2 id="competences-titre">Les six compétences du BUT Informatique</h2>
+            <p>
+              Le BUT Informatique est organisé autour de six compétences. Pour chacune, voici ce qu'elle recouvre et
+              les projets dans lesquels je l'ai mise en œuvre.
+            </p>
+          </header>
+
+          <ul class="card-grid" role="list">
+            <!-- C1 -->
+            <li>
+              <article class="competence" id="C1" aria-labelledby="competence-c1" data-reveal>
+                <div class="competence-head">
+                  <span class="competence-code" aria-hidden="true">C1</span>
+                  <span class="competence-icone" aria-hidden="true"><svg class="icon"><use href="#i-code" /></svg></span>
+                </div>
+                <h3 class="competence-titre" id="competence-c1">
+                  <span class="visually-hidden">C1 : </span>Réaliser un développement d'application
+                </h3>
+                <p class="competence-desc">
+                  Concevoir, coder, tester et intégrer une solution informatique qui répond au besoin d'un client ou
+                  d'un utilisateur.
+                </p>
+                <p class="competence-niveau"><span class="tag tag-accent">Niveau 2</span></p>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Technologies associées</h4>
+                  <ul class="tag-list liste-auto" role="list"></ul>
+                  <p class="si-vide">À compléter</p>
+                </div>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Projets</h4>
+                  <ul class="competence-projets liste-auto" role="list"></ul>
+                  <p class="si-vide">Aucun projet pour le moment</p>
+                </div>
+              </article>
+            </li>
+
+            <!-- C2 -->
+            <li>
+              <article class="competence" id="C2" aria-labelledby="competence-c2" data-reveal style="--reveal-delay: 80ms">
+                <div class="competence-head">
+                  <span class="competence-code" aria-hidden="true">C2</span>
+                  <span class="competence-icone" aria-hidden="true"><svg class="icon"><use href="#i-gauge" /></svg></span>
+                </div>
+                <h3 class="competence-titre" id="competence-c2">
+                  <span class="visually-hidden">C2 : </span>Optimiser des applications
+                </h3>
+                <p class="competence-desc">
+                  Choisir les algorithmes et les structures de données adaptés pour rendre une application plus rapide,
+                  plus précise ou plus économe en ressources.
+                </p>
+                <p class="competence-niveau"><span class="tag tag-accent">Niveau 2</span></p>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Technologies associées</h4>
+                  <ul class="tag-list liste-auto" role="list"></ul>
+                  <p class="si-vide">À compléter</p>
+                </div>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Projets</h4>
+                  <ul class="competence-projets liste-auto" role="list"></ul>
+                  <p class="si-vide">Aucun projet pour le moment</p>
+                </div>
+              </article>
+            </li>
+
+            <!-- C3 -->
+            <li>
+              <article class="competence" id="C3" aria-labelledby="competence-c3" data-reveal style="--reveal-delay: 160ms">
+                <div class="competence-head">
+                  <span class="competence-code" aria-hidden="true">C3</span>
+                  <span class="competence-icone" aria-hidden="true"><svg class="icon"><use href="#i-server" /></svg></span>
+                </div>
+                <h3 class="competence-titre" id="competence-c3">
+                  <span class="visually-hidden">C3 : </span>Administrer des systèmes
+                </h3>
+                <p class="competence-desc">
+                  Installer et configurer des postes, des services et des réseaux, puis déployer des applications dans
+                  un environnement sécurisé.
+                </p>
+                <p class="competence-niveau"><span class="tag tag-accent">Niveau 2</span></p>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Technologies associées</h4>
+                  <ul class="tag-list liste-auto" role="list"></ul>
+                  <p class="si-vide">À compléter</p>
+                </div>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Projets</h4>
+                  <ul class="competence-projets liste-auto" role="list"></ul>
+                  <p class="si-vide">Aucun projet pour le moment</p>
+                </div>
+              </article>
+            </li>
+
+            <!-- C4 -->
+            <li>
+              <article class="competence" id="C4" aria-labelledby="competence-c4" data-reveal>
+                <div class="competence-head">
+                  <span class="competence-code" aria-hidden="true">C4</span>
+                  <span class="competence-icone" aria-hidden="true"><svg class="icon"><use href="#i-database" /></svg></span>
+                </div>
+                <h3 class="competence-titre" id="competence-c4">
+                  <span class="visually-hidden">C4 : </span>Gérer des données
+                </h3>
+                <p class="competence-desc">
+                  Concevoir, administrer et exploiter des bases de données pour mettre l'information à disposition et
+                  aider à la décision.
+                </p>
+                <p class="competence-niveau"><span class="tag tag-accent">Niveau 2</span></p>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Technologies associées</h4>
+                  <ul class="tag-list liste-auto" role="list"></ul>
+                  <p class="si-vide">À compléter</p>
+                </div>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Projets</h4>
+                  <ul class="competence-projets liste-auto" role="list"></ul>
+                  <p class="si-vide">Aucun projet pour le moment</p>
+                </div>
+              </article>
+            </li>
+
+            <!-- C5 -->
+            <li>
+              <article class="competence" id="C5" aria-labelledby="competence-c5" data-reveal style="--reveal-delay: 80ms">
+                <div class="competence-head">
+                  <span class="competence-code" aria-hidden="true">C5</span>
+                  <span class="competence-icone" aria-hidden="true"><svg class="icon"><use href="#i-flag" /></svg></span>
+                </div>
+                <h3 class="competence-titre" id="competence-c5">
+                  <span class="visually-hidden">C5 : </span>Conduire un projet
+                </h3>
+                <p class="competence-desc">
+                  Analyser les besoins des utilisateurs, puis organiser et piloter un projet informatique avec des
+                  méthodes classiques ou agiles.
+                </p>
+                <p class="competence-niveau"><span class="tag tag-accent">Niveau 2</span></p>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Technologies associées</h4>
+                  <ul class="tag-list liste-auto" role="list"></ul>
+                  <p class="si-vide">À compléter</p>
+                </div>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Projets</h4>
+                  <ul class="competence-projets liste-auto" role="list"></ul>
+                  <p class="si-vide">Aucun projet pour le moment</p>
+                </div>
+              </article>
+            </li>
+
+            <!-- C6 -->
+            <li>
+              <article class="competence" id="C6" aria-labelledby="competence-c6" data-reveal style="--reveal-delay: 160ms">
+                <div class="competence-head">
+                  <span class="competence-code" aria-hidden="true">C6</span>
+                  <span class="competence-icone" aria-hidden="true"><svg class="icon"><use href="#i-users" /></svg></span>
+                </div>
+                <h3 class="competence-titre" id="competence-c6">
+                  <span class="visually-hidden">C6 : </span>Collaborer
+                </h3>
+                <p class="competence-desc">
+                  Travailler efficacement au sein d'une équipe informatique : communiquer, partager le travail et
+                  s'adapter à son rôle.
+                </p>
+                <p class="competence-niveau"><span class="tag tag-accent">Niveau 2</span></p>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Technologies associées</h4>
+                  <ul class="tag-list liste-auto" role="list"></ul>
+                  <p class="si-vide">À compléter</p>
+                </div>
+                <div class="competence-bloc">
+                  <h4 class="label-mono">Projets</h4>
+                  <ul class="competence-projets liste-auto" role="list"></ul>
+                  <p class="si-vide">Aucun projet pour le moment</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== PROJETS MIS EN AVANT =====================
+        Pour mettre un projet en avant, copie sa carte depuis projets.html
+        (le bloc <li>…</li> complet) dans la liste ci-dessous.
+        L'état « Projets à venir » disparaît tout seul dès qu'il y a une carte.
+      -->
+      <section id="projets" class="section" aria-labelledby="projets-titre">
+        <div class="container">
+          <header class="section-head section-head-row" data-reveal>
+            <div>
+              <p class="eyebrow">03 / Projets</p>
+              <h2 id="projets-titre">Projets mis en avant</h2>
+            </div>
+            <a class="btn" href="projets.html">
+              Tous les projets
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </a>
+          </header>
+
+          <ul class="card-grid liste-auto" role="list">
+            <!-- Cartes des projets mis en avant (3 maximum conseillé) -->
+          </ul>
+          <div class="empty" data-reveal>
+            <div class="empty-icon" aria-hidden="true"><svg class="icon"><use href="#i-folder" /></svg></div>
+            <div>
+              <p class="empty-titre">Projets à venir</p>
+              <p class="empty-message">
+                Je prépare les fiches de mes projets académiques et personnels. Reviens bientôt&nbsp;!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CONTACT ===================== -->
+      <section id="contact" class="section" aria-labelledby="contact-titre">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">04 / Contact</p>
+            <h2 id="contact-titre">Me contacter</h2>
+            <p>Une question, une proposition de stage ou un projet&nbsp;? Écris-moi, je réponds rapidement.</p>
+          </header>
+
+          <div class="contact-grid">
+            <!-- TODO : remplacer TODO_FORMSPREE_ID par l'identifiant de ton formulaire Formspree -->
+            <form class="contact-form" action="https://formspree.io/f/TODO_FORMSPREE_ID" method="POST" data-contact data-reveal>
+              <div class="champ">
+                <label for="contact-nom">Nom</label>
+                <input id="contact-nom" name="nom" type="text" autocomplete="name" required />
+              </div>
+              <div class="champ">
+                <label for="contact-email">E-mail</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="champ">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="5" required></textarea>
+              </div>
+
+              <!-- Piège à robots (champ invisible, reconnu par Formspree) -->
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true" />
+
+              <div class="form-pied">
+                <button class="btn btn-primary" type="submit">
+                  Envoyer
+                  <svg class="icon" aria-hidden="true"><use href="#i-send" /></svg>
+                </button>
+                <p class="form-statut" role="status" aria-live="polite" data-contact-statut></p>
+              </div>
+            </form>
+
+            <div class="contact-direct" data-reveal style="--reveal-delay: 120ms">
+              <p class="label-mono">Ou directement</p>
+              <ul role="list">
+                <li>
+                  <!-- TODO : adresse e-mail (lien et texte) -->
+                  <a href="mailto:TODO@exemple.fr">
+                    <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                    <span><strong>E-mail</strong><span class="contact-valeur">TODO@exemple.fr</span></span>
+                  </a>
+                </li>
+                <li>
+                  <!-- TODO : lien LinkedIn -->
+                  <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank">
+                    <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
+                    <span><strong>LinkedIn</strong><span class="contact-valeur">Voir mon profil</span></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                    <span><strong>GitHub</strong><span class="contact-valeur">Voir mes dépôts</span></span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== PIED DE PAGE ===================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Robin Carbonnet · <span class="mono">BUT Informatique, Limoges</span></p>
+        <ul class="footer-links" role="list">
+          <li>
+            <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank" aria-label="GitHub">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank" aria-label="LinkedIn">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:TODO@exemple.fr" aria-label="E-mail">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

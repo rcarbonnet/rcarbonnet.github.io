@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .fond { fill: #16171b; }
+    .texte { fill: #f5f3ee; }
+    @media (prefers-color-scheme: dark) {
+      .fond { fill: #ecebe6; }
+      .texte { fill: #16171b; }
+    }
+  </style>
+  <rect class="fond" width="64" height="64" rx="14"/>
+  <text class="texte" x="32" y="42" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="26" font-weight="700" letter-spacing="-1">RC</text>
+  <rect x="44" y="46" width="8" height="4" rx="1" fill="#ea580c"/>
+</svg>

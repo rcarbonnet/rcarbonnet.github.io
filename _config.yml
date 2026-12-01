@@ -1,0 +1,9 @@
+# Configuration de GitHub Pages (Jekyll).
+# Le site est en HTML pur : Jekyll se contente de copier les fichiers.
+# Les fichiers et dossiers commençant par « _ » (comme projets/_modele.html)
+# ne sont jamais publiés.
+#
+# Fichiers du dépôt à ne pas publier sur le site :
+exclude:
+  - README.md
+  - PROMPT_CLAUDE_CODE.md
