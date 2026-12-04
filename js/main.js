@@ -5,8 +5,7 @@
      1. Mode jour / nuit
      2. Menu mobile
      3. Filtres de la page Projets
-     4. Formulaire de contact (Formspree)
-     5. Page 404
+     4. Page 404
    ========================================================================== */
 
 (() => {
@@ -170,48 +169,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Formulaire de contact : envoi à Formspree sans quitter la page.
-     Sans JavaScript, le formulaire est envoyé normalement.
-     ------------------------------------------------------------------------ */
-  const form = document.querySelector("[data-contact]");
-  const statutForm = document.querySelector("[data-contact-statut]");
-
-  form?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!statutForm) return;
-    statutForm.dataset.etat = "";
-
-    // Tant que l'identifiant Formspree n'est pas renseigné, on n'envoie rien
-    if (form.action.includes("TODO")) {
-      statutForm.textContent = "Le formulaire n'est pas encore configuré : écris-moi directement par e-mail.";
-      statutForm.dataset.etat = "erreur";
-      return;
-    }
-
-    const bouton = form.querySelector("button[type=submit]");
-    if (bouton) bouton.disabled = true;
-    statutForm.textContent = "Envoi en cours…";
-
-    try {
-      const reponse = await fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
-      if (!reponse.ok) throw new Error(String(reponse.status));
-      form.reset();
-      statutForm.textContent = "Merci ! Ton message a bien été envoyé.";
-      statutForm.dataset.etat = "succes";
-    } catch {
-      statutForm.textContent = "L'envoi a échoué. Réessaie, ou écris-moi directement par e-mail.";
-      statutForm.dataset.etat = "erreur";
-    } finally {
-      if (bouton) bouton.disabled = false;
-    }
-  });
-
-  /* ------------------------------------------------------------------------
-     5. Page 404 : affiche l'adresse demandée
+     4. Page 404 : affiche l'adresse demandée
      ------------------------------------------------------------------------ */
   const chemin = document.querySelector("[data-chemin]");
   if (chemin) {

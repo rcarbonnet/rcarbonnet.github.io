@@ -56,7 +56,7 @@
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
       <symbol id="i-lune" viewBox="0 0 24 24"><path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6z" /></symbol>
       <symbol id="i-soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
-      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4z" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></symbol>
     </svg>
 
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -392,69 +392,38 @@
             <header class="section-head">
               <p class="etiquette">04 · Contact</p>
               <h2 id="contact-titre">Me contacter</h2>
-              <p>Une question, une proposition de stage ou un projet&nbsp;? Écris-moi, je réponds rapidement.</p>
+              <p>Une question, une proposition de stage ou un projet&nbsp;? Écris-moi ou appelle-moi, je réponds rapidement.</p>
             </header>
 
-            <div class="contact-grid">
-              <!-- TODO : remplacer TODO_FORMSPREE_ID par l'identifiant de ton formulaire Formspree -->
-              <form class="panneau contact-form" action="https://formspree.io/f/TODO_FORMSPREE_ID" method="POST" data-contact>
-                <div class="champ">
-                  <label for="contact-nom">Nom</label>
-                  <input id="contact-nom" name="nom" type="text" autocomplete="name" required />
-                </div>
-                <div class="champ">
-                  <label for="contact-email">E-mail</label>
-                  <input id="contact-email" name="email" type="email" autocomplete="email" required />
-                </div>
-                <div class="champ">
-                  <label for="contact-message">Message</label>
-                  <textarea id="contact-message" name="message" rows="5" required></textarea>
-                </div>
-
-                <!-- Piège à robots (champ invisible, reconnu par Formspree) -->
-                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true" />
-
-                <div class="form-pied">
-                  <button class="btn btn-primary" type="submit">
-                    Envoyer
-                    <svg class="icon" aria-hidden="true"><use href="#i-send" /></svg>
-                  </button>
-                  <p class="form-statut" role="status" aria-live="polite" data-contact-statut></p>
-                </div>
-              </form>
-
-              <div class="panneau contact-direct">
-                <p class="libelle">Ou directement</p>
-                <ul role="list">
-                  <li>
-                    <!-- TODO : adresse e-mail (lien et texte) -->
-                    <a href="mailto:TODO@exemple.fr">
-                      <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
-                      <span><strong>E-mail</strong><span class="contact-valeur">TODO@exemple.fr</span></span>
-                    </a>
-                  </li>
-                  <li>
-                    <!-- TODO : lien LinkedIn -->
-                    <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank">
-                      <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
-                      <span><strong>LinkedIn</strong><span class="contact-valeur">Voir mon profil</span></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank">
-                      <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
-                      <span><strong>GitHub</strong><span class="contact-valeur">Voir mes dépôts</span></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="cv.pdf" download>
-                      <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-                      <span><strong>CV</strong><span class="contact-valeur">Télécharger (PDF)</span></span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
+            <ul class="contact-liste" role="list">
+              <li>
+                <!-- TODO : adresse e-mail (lien et texte) -->
+                <a href="mailto:TODO@exemple.fr">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                  <span><strong>E-mail</strong><span class="contact-valeur">TODO@exemple.fr</span></span>
+                </a>
+              </li>
+              <li>
+                <!-- TODO : numéro de téléphone (lien au format international +33…, et texte affiché) -->
+                <a href="tel:+33TODO">
+                  <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+                  <span><strong>Téléphone</strong><span class="contact-valeur">TODO 06 00 00 00 00</span></span>
+                </a>
+              </li>
+              <li>
+                <!-- TODO : lien LinkedIn -->
+                <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank">
+                  <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
+                  <span><strong>LinkedIn</strong><span class="contact-valeur">linkedin.com/in/TODO-profil</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank">
+                  <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                  <span><strong>GitHub</strong><span class="contact-valeur">github.com/rcarbonnet</span></span>
+                </a>
+              </li>
+            </ul>
           </div>
         </section>
       </div>

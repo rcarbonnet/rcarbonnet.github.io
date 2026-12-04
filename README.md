@@ -45,7 +45,7 @@ projets/_modele.html       Modèle de page projet (jamais publié)
 en-dehors-du-code.html     Passions
 404.html                   Page d'erreur
 css/style.css              Tous les styles ; couleurs et polices au début du fichier
-js/main.js                 Jour/nuit, menu mobile, filtres, formulaire
+js/main.js                 Jour/nuit, menu mobile, filtres
 img/projets/               Captures d'écran des projets
 favicon.svg                Icône de l'onglet
 _course/                   Ancienne version pixel art « course à pied » (non publiée)
@@ -141,11 +141,10 @@ Recherche `TODO` dans le dossier pour retrouver chaque endroit.
 | --- | --- |
 | Remplacer `https://www.linkedin.com/in/TODO-profil` par l'URL du profil LinkedIn | toutes les pages (rechercher / remplacer) |
 | Remplacer `TODO@exemple.fr` par l'adresse e-mail | toutes les pages (rechercher / remplacer) |
-| Créer un formulaire sur [formspree.io](https://formspree.io) et remplacer `TODO_FORMSPREE_ID` par son identifiant (la partie après `/f/`) | `index.html`, section Contact |
+| Remplacer `tel:+33TODO` et `TODO 06 00 00 00 00` par le numéro de téléphone | `index.html`, section Contact |
 | Déposer le CV sous le nom `cv.pdf` à la racine | — |
 | Remplacer les textes provisoires des passions | `en-dehors-du-code.html` |
 | Relire le texte de présentation | `index.html` |
 | Ajuster le niveau de chaque compétence et ajouter les technologies associées | `index.html`, section Compétences |
 | Ajouter les premiers projets (voir section 3) | `projets/`, `projets.html`, `index.html` |
 
-Tant que l'identifiant Formspree n'est pas renseigné, le formulaire n'envoie rien et invite à écrire par e-mail.

@@ -817,107 +817,40 @@ html:not(.js) .nav-toggle {
 
 /* --- Contact ------------------------------------------------------------- */
 
-.contact-grid {
+.contact-liste {
   display: grid;
-  gap: var(--space-m);
-}
-
-@media (min-width: 56rem) {
-  .contact-grid {
-    grid-template-columns: 1.5fr 1fr;
-    align-items: start;
-  }
-}
-
-.contact-form {
-  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: var(--space-s);
 }
 
-.champ {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.champ label {
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.champ input,
-.champ textarea {
-  width: 100%;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid var(--contour-fort);
-  border-radius: var(--rayon-petit);
-  background: var(--panneau);
-  color: var(--encre);
-  font: inherit;
-}
-
-.champ input:focus-visible,
-.champ textarea:focus-visible {
-  outline-offset: 0;
-  border-color: var(--focus);
-}
-
-.champ textarea {
-  resize: vertical;
-  min-height: 8rem;
-}
-
-.form-pied {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-s);
-}
-
-.form-statut {
-  margin: 0;
-  font-size: var(--step--1);
-  color: var(--encre-douce);
-}
-
-.form-statut[data-etat="succes"] {
-  color: var(--succes);
-}
-
-.form-statut[data-etat="erreur"] {
-  color: var(--erreur);
-}
-
-.contact-direct ul {
-  display: grid;
-  gap: 0.6rem;
-}
-
-.contact-direct a {
+.contact-liste a {
   display: flex;
   align-items: center;
   gap: var(--space-s);
-  padding: 0.7rem 0.9rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
   border: 1px solid var(--contour);
-  border-radius: var(--rayon-petit);
+  border-radius: var(--rayon);
+  background: var(--panneau);
   color: var(--encre);
   text-decoration: none;
 }
 
-.contact-direct a:hover {
+.contact-liste a:hover {
   border-color: var(--contour-fort);
   background: var(--panneau-2);
 }
 
-.contact-direct .icon {
+.contact-liste .icon {
   color: var(--encre-douce);
 }
 
-.contact-direct a > span {
+.contact-liste a > span {
   display: grid;
   min-width: 0;
 }
 
-.contact-direct strong {
+.contact-liste strong {
   font-weight: 600;
 }
 
