@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>En dehors du code · Robin Carbonnet</title>
+    <meta name="description" content="Les centres d'intérêt de Robin Carbonnet en dehors de l'informatique : sport, cinéma et informatique." />
+    <meta name="author" content="Robin Carbonnet" />
+    <link rel="canonical" href="https://rcarbonnet.github.io/en-dehors-du-code.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#fff8ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#261c15" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Robin Carbonnet · Portfolio" />
+    <meta property="og:title" content="En dehors du code · Robin Carbonnet" />
+    <meta property="og:description" content="Les centres d'intérêt de Robin Carbonnet en dehors de l'informatique." />
+    <meta property="og:url" content="https://rcarbonnet.github.io/en-dehors-du-code.html" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preload" href="fonts/tiny5-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        let theme = null;
+        try { theme = localStorage.getItem("theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.dataset.theme = theme;
+        // Version pixel art (par défaut) ou version sobre
+        let style = null;
+        try { style = localStorage.getItem("style"); } catch {}
+        root.dataset.style = style === "sobre" ? "sobre" : "pixel";
+      })();
+    </script>
+    <script src="js/main.js" defer></script>
+  </head>
+
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" /><path d="m22 7-10 6L2 7" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html" aria-label="Robin Carbonnet, retour à l'accueil">
+          <span class="logo-mark" aria-hidden="true">RC</span>
+          <span class="logo-text">Robin Carbonnet</span>
+        </a>
+
+        <nav class="nav" aria-label="Navigation principale">
+          <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-liste">
+            <svg class="icon i-open" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="icon i-close" aria-hidden="true"><use href="#i-close" /></svg>
+            <span class="visually-hidden">Menu</span>
+          </button>
+          <ul id="nav-liste" class="nav-list" role="list">
+            <li><a href="index.html">Présentation</a></li>
+            <li><a href="projets.html">Projets</a></li>
+            <li><a href="en-dehors-du-code.html" aria-current="page">En dehors du code</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="btn style-toggle" type="button" data-style-toggle title="Changer l'apparence du site">Version sobre</button>
+
+        <button class="icon-btn theme-toggle" type="button" aria-label="Passer en mode nuit">
+          <img class="pixel i-lune" src="img/pixel/lune.svg" alt="" width="22" height="22" />
+          <img class="pixel i-soleil" src="img/pixel/soleil.svg" alt="" width="22" height="22" />
+        </button>
+      </div>
+    </header>
+
+    <main id="contenu" class="fond-piste" tabindex="-1">
+      <div class="container page">
+        <header class="panneau page-head">
+          <p class="etiquette">En dehors du code</p>
+          <h1 class="page-titre">Hors de l'écran</h1>
+          <p>Quelques passions qui m'occupent quand je ne suis pas en train de coder. Chacune a son couloir.</p>
+        </header>
+
+        <!--
+          TODO : textes provisoires, à remplacer par les tiens.
+          Pour ajouter une passion, copie un bloc <li>…</li> et change le numéro de couloir,
+          l'icône (img/pixel/…), le titre et le texte.
+        -->
+        <div class="ligne-depart" aria-hidden="true"></div>
+
+        <ul class="passions" role="list">
+          <li>
+            <article class="panneau passion" aria-labelledby="passion-sport">
+              <div class="passion-icone"><img class="pixel" src="img/pixel/medaille.svg" alt="" width="88" height="110" /></div>
+              <p class="etiquette">Couloir 1</p>
+              <h2 id="passion-sport">Sport</h2>
+              <p>
+                Le sport m'aide à garder un bon équilibre entre les écrans et le reste. J'aime me fixer des objectifs
+                et progresser petit à petit, séance après séance.
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article class="panneau passion" aria-labelledby="passion-cinema">
+              <div class="passion-icone"><img class="pixel" src="img/pixel/clap.svg" alt="" width="88" height="63" /></div>
+              <p class="etiquette">Couloir 2</p>
+              <h2 id="passion-cinema">Cinéma</h2>
+              <p>
+                Films récents ou grands classiques, j'aime découvrir des univers différents et en discuter après la
+                séance.
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article class="panneau passion" aria-labelledby="passion-informatique">
+              <div class="passion-icone"><img class="pixel" src="img/pixel/ordi.svg" alt="" width="88" height="61" /></div>
+              <p class="etiquette">Couloir 3</p>
+              <h2 id="passion-informatique">Informatique</h2>
+              <p>
+                En dehors des cours, j'aime tester de nouveaux outils, bricoler de petits programmes et comprendre
+                comment fonctionnent les technologies que j'utilise tous les jours.
+              </p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Robin Carbonnet · <span class="pixel-font">BUT Informatique, Limoges</span></p>
+        <ul class="footer-links" role="list">
+          <li>
+            <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank" aria-label="GitHub">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank" aria-label="LinkedIn">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:TODO@exemple.fr" aria-label="E-mail">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

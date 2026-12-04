@@ -7,3 +7,4 @@
 exclude:
   - README.md
   - PROMPT_CLAUDE_CODE.md
+  - direction_artistique_portfolio.md

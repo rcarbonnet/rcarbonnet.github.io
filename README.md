@@ -3,10 +3,22 @@
 Portfolio personnel d'un étudiant en 2ᵉ année de BUT Informatique (IUT du Limousin, Limoges).
 Site statique en **HTML, CSS et JavaScript purs**, sans framework ni outil de build, hébergé sur GitHub Pages.
 
-- **Accueil** (`index.html`) : présentation, à propos, les six compétences du BUT, projets mis en avant, contact.
-- **Projets** (`projets.html`) : filtres (type et compétence), projets académiques puis projets personnels.
-- **Détail d'un projet** (`projets/nom-du-projet.html`) : une page par projet, créée à partir d'un modèle.
-- **404** (`404.html`) : page d'erreur personnalisée.
+**Apparence** : sobre (fond uni, bordures fines, police système, aucun décor).
+
+| Page | Fichier | Contenu |
+| --- | --- | --- |
+| Présentation | `index.html` | Intro, présentation, compétences, liens vers les autres pages, contact |
+| Projets | `projets.html` | Filtres, puis une carte numérotée par projet |
+| Détail d'un projet | `projets/nom-du-projet.html` | En-tête du projet, informations, texte |
+| En dehors du code | `en-dehors-du-code.html` | Une carte par passion (sport, cinéma, informatique) |
+| Erreur | `404.html` | Page introuvable |
+
+Un bouton en haut à droite bascule entre le **mode jour** et le **mode nuit**. Par défaut, le site suit le réglage
+clair ou sombre de l'appareil ; le choix du visiteur est mémorisé dans son navigateur.
+
+> **Deuxième apparence à venir (univers course à pied)** : l'ancienne version pixel art est rangée dans le
+> dossier `_course/` (pages, CSS, JS, sprites et police Tiny5). Ce dossier n'est **pas publié** (il commence
+> par `_`) et sert de point de départ pour ajouter plus tard cette deuxième apparence au site.
 
 ---
 
@@ -27,23 +39,24 @@ Rien à installer. Deux possibilités :
 ## 2. Organisation des fichiers
 
 ```
-index.html               Accueil
-projets.html             Page Projets (filtres + deux sections)
-projets/_modele.html     Modèle de page projet (jamais publié)
-404.html                 Page d'erreur
-css/style.css            Tous les styles ; variables (couleurs, polices) au début du fichier
-js/main.js               Thème clair/sombre, menu mobile, animations, filtres, formulaire
-fonts/                   Polices Space Grotesk et JetBrains Mono (licence SIL OFL)
-img/projets/             Captures d'écran des projets
-favicon.svg              Icône de l'onglet
-_config.yml              Réglages de GitHub Pages (fichiers à ne pas publier)
+index.html                 Présentation
+projets.html               Projets (filtres + cartes de projet)
+projets/_modele.html       Modèle de page projet (jamais publié)
+en-dehors-du-code.html     Passions
+404.html                   Page d'erreur
+css/style.css              Tous les styles ; couleurs et polices au début du fichier
+js/main.js                 Jour/nuit, menu mobile, filtres, formulaire
+img/projets/               Captures d'écran des projets
+favicon.svg                Icône de l'onglet
+_course/                   Ancienne version pixel art « course à pied » (non publiée)
+_config.yml                Réglages de GitHub Pages (fichiers à ne pas publier)
 ```
 
 ---
 
 ## 3. Ajouter un projet
 
-Un projet apparaît à **4 endroits**, tous à mettre à jour à la main :
+Un projet apparaît à **3 endroits**, tous à mettre à jour à la main.
 
 ### a) La page du projet
 
@@ -52,28 +65,26 @@ Un projet apparaît à **4 endroits**, tous à mettre à jour à la main :
 2. Remplace tous les textes d'exemple : titre (dans `<title>`, `<h1>` et les balises `og:`), résumé,
    type, date, durée, équipe, rôle, technologies, compétences, liens et texte
    (Contexte, Mon rôle, Fonctionnalités, Difficultés et solutions, Ce que j'ai appris).
-3. **Supprime la ligne** `<meta name="robots" content="noindex" />`.
-4. (Optionnel) Place une capture d'écran dans `img/projets/` et indique son nom dans la balise `<img>`.
+3. Reprends le **même numéro** et la **même couleur** (`--couleur-projet`) que sur la page Projets.
+4. **Supprime la ligne** `<meta name="robots" content="noindex" />`.
+5. (Optionnel) Place une capture d'écran dans `img/projets/` et indique son nom dans la balise `<img>`.
    Sinon, supprime la balise `<img class="projet-image" …>` et la ligne `og:image`.
 
 ### b) La carte dans `projets.html`
 
-Copie le **modèle de carte** (en commentaire dans `projets.html`, juste avant les sections) dans la liste
+Copie le **modèle de carte projet** (en commentaire dans `projets.html`, juste avant les sections) dans la liste
 `<ul class="card-grid …">` de la bonne section, puis adapte :
 
 - `data-type="academique"` ou `"personnel"` ;
 - `data-competences="C1 C4"` : les codes séparés par des espaces (c'est ce qu'utilisent les filtres) ;
-- le titre, le lien `projets/gestion-bibliotheque.html`, le résumé, la date, les technologies et les compétences.
+- `style="--couleur-projet: #2c4bb3"` : la couleur de la pastille, différente pour chaque projet
+  (des idées de couleurs sont données dans le commentaire) ;
+- le numéro, le titre, le lien `projets/gestion-bibliotheque.html`, le résumé, les technologies et les compétences.
 
-L'état « Projets à venir » de la section **disparaît tout seul** dès qu'elle contient une carte,
+La carte vide « Projets à venir » de la section **disparaît toute seule** dès qu'elle contient un projet,
 et le compteur se met à jour automatiquement.
 
-### c) Sur l'accueil (si le projet est mis en avant)
-
-Copie la même carte, telle quelle, dans la liste de la section « Projets mis en avant » de `index.html`
-(3 projets maximum conseillé). L'état « Projets à venir » de l'accueil disparaît tout seul.
-
-### d) Dans les cartes de compétences de l'accueil
+### c) Dans les cartes de compétences de l'accueil
 
 Dans `index.html`, pour chaque compétence mobilisée, ajoute dans la liste « Projets » de la carte :
 
@@ -81,24 +92,25 @@ Dans `index.html`, pour chaque compétence mobilisée, ajoute dans la liste « P
 <li><a href="projets/gestion-bibliotheque.html">Gestion de bibliothèque</a></li>
 ```
 
-Le message « Aucun projet pour le moment » disparaît tout seul.
+La puce s'ajoute toute seule, et le message « Aucun projet pour le moment » disparaît.
 
 ---
 
-## 4. Modifier le profil et les compétences
+## 4. Modifier le contenu
 
 Tout se fait directement dans les fichiers HTML.
 
-- **Profil** (`index.html`) : accroche, texte « À propos », âge, école… Les liens GitHub, LinkedIn et e-mail
-  apparaissent dans **chaque page** (en-tête/hero, contact, pied de page) : utilise la fonction
+- **Profil** (`index.html`) : accroche, texte de présentation, âge, école… Les liens GitHub, LinkedIn et e-mail
+  apparaissent dans **chaque page** (intro, contact, pied de page) : utilise la fonction
   *Rechercher / Remplacer dans les fichiers* de ton éditeur (Ctrl+Maj+H dans VS Code) pour tout changer d'un coup.
-- **Photo** : place-la à la racine (ex. `photo.jpg`) et suis le commentaire `TODO` dans le bloc `avatar` de `index.html`.
 - **CV** : dépose le fichier à la racine sous le nom `cv.pdf`.
-- **Compétences** (`index.html`, section « Compétences ») : pour chaque carte, ajuste « Niveau 2 »
+- **Compétences** (`index.html`) : pour chaque carte, ajuste « Niveau 2 »
   et ajoute les technologies associées sous la forme `<li class="tag">Java</li>`.
   Ne modifie pas les codes et intitulés : ils reprennent le référentiel du BUT.
-- **Couleurs et polices** : variables au début de `css/style.css`. Chaque couleur s'écrit
-  `light-dark(couleur-claire, couleur-sombre)`.
+- **Passions** (`en-dehors-du-code.html`) : les textes actuels sont **provisoires**. Pour ajouter une passion,
+  copie un bloc `<li>…</li>` de la liste `passions` et change l'icône, le numéro, le titre et le texte.
+- **Couleurs** : variables au début de `css/style.css`. Chaque couleur s'écrit
+  `light-dark(couleur du mode jour, couleur du mode nuit)`.
 
 ---
 
@@ -117,7 +129,7 @@ Le dépôt s'appelle `rcarbonnet.github.io` : le site sera publié à l'adresse 
 Ensuite, **chaque push sur `main` met le site à jour automatiquement**.
 
 > Les fichiers commençant par `_` (comme `projets/_modele.html`) et ceux listés dans `_config.yml`
-> (`README.md`, `PROMPT_CLAUDE_CODE.md`) ne sont pas publiés.
+> (`README.md`, `PROMPT_CLAUDE_CODE.md`, `direction_artistique_portfolio.md`) ne sont pas publiés.
 
 ---
 
@@ -131,12 +143,9 @@ Recherche `TODO` dans le dossier pour retrouver chaque endroit.
 | Remplacer `TODO@exemple.fr` par l'adresse e-mail | toutes les pages (rechercher / remplacer) |
 | Créer un formulaire sur [formspree.io](https://formspree.io) et remplacer `TODO_FORMSPREE_ID` par son identifiant (la partie après `/f/`) | `index.html`, section Contact |
 | Déposer le CV sous le nom `cv.pdf` à la racine | — |
-| (Facultatif) Ajouter une photo | `index.html`, bloc `avatar` |
-| Relire et personnaliser la phrase d'accroche et le texte « À propos » | `index.html` |
+| Remplacer les textes provisoires des passions | `en-dehors-du-code.html` |
+| Relire le texte de présentation | `index.html` |
 | Ajuster le niveau de chaque compétence et ajouter les technologies associées | `index.html`, section Compétences |
 | Ajouter les premiers projets (voir section 3) | `projets/`, `projets.html`, `index.html` |
-
-À vérifier : le lien GitHub (`https://github.com/rcarbonnet`) et l'adresse du site
-(`https://rcarbonnet.github.io`) ont été déduits du dépôt git.
 
 Tant que l'identifiant Formspree n'est pas renseigné, le formulaire n'envoie rien et invite à écrire par e-mail.

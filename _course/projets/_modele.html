@@ -1,0 +1,221 @@
+<!doctype html>
+<!--
+  ═══════════════════════════════════════════════════════════════════════════
+  MODÈLE DE PAGE PROJET – ce fichier n'est pas publié.
+
+  Pour créer la page d'un projet :
+    1. copie ce fichier dans le dossier projets/, sans le « _ » initial,
+       par ex. « gestion-bibliotheque.html » ;
+    2. remplace tous les textes « Nom du projet », « … » et les valeurs d'exemple ;
+       garde le même numéro et la même couleur (--dossard) que sur la page Projets ;
+    3. supprime la ligne <meta name="robots" content="noindex" /> ;
+    4. ajoute le dossard du projet dans projets.html, puis le lien vers cette page
+       dans les cartes de compétences de index.html.
+  Les blocs marqués (optionnel) peuvent être supprimés.
+  ═══════════════════════════════════════════════════════════════════════════
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Nom du projet · Robin Carbonnet</title>
+    <meta name="description" content="Une phrase qui résume le projet et ce qu'il apporte." />
+    <meta name="author" content="Robin Carbonnet" />
+    <link rel="canonical" href="https://rcarbonnet.github.io/projets/nom-du-projet.html" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#fff8ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#261c15" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Robin Carbonnet · Portfolio" />
+    <meta property="og:title" content="Nom du projet · Robin Carbonnet" />
+    <meta property="og:description" content="Une phrase qui résume le projet et ce qu'il apporte." />
+    <meta property="og:url" content="https://rcarbonnet.github.io/projets/nom-du-projet.html" />
+    <!-- (optionnel) image d'aperçu lors d'un partage -->
+    <meta property="og:image" content="https://rcarbonnet.github.io/img/projets/nom-du-projet.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="../fonts/tiny5-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        let theme = null;
+        try { theme = localStorage.getItem("theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.dataset.theme = theme;
+        // Version pixel art (par défaut) ou version sobre
+        let style = null;
+        try { style = localStorage.getItem("style"); } catch {}
+        root.dataset.style = style === "sobre" ? "sobre" : "pixel";
+      })();
+    </script>
+    <script src="../js/main.js" defer></script>
+  </head>
+
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" /><path d="m22 7-10 6L2 7" /></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="../index.html" aria-label="Robin Carbonnet, retour à l'accueil">
+          <span class="logo-mark" aria-hidden="true">RC</span>
+          <span class="logo-text">Robin Carbonnet</span>
+        </a>
+
+        <nav class="nav" aria-label="Navigation principale">
+          <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-liste">
+            <svg class="icon i-open" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="icon i-close" aria-hidden="true"><use href="#i-close" /></svg>
+            <span class="visually-hidden">Menu</span>
+          </button>
+          <ul id="nav-liste" class="nav-list" role="list">
+            <li><a href="../index.html">Présentation</a></li>
+            <li><a href="../projets.html" aria-current="page">Projets</a></li>
+            <li><a href="../en-dehors-du-code.html">En dehors du code</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="btn style-toggle" type="button" data-style-toggle title="Changer l'apparence du site">Version sobre</button>
+
+        <button class="icon-btn theme-toggle" type="button" aria-label="Passer en mode nuit">
+          <img class="pixel i-lune" src="../img/pixel/lune.svg" alt="" width="22" height="22" />
+          <img class="pixel i-soleil" src="../img/pixel/soleil.svg" alt="" width="22" height="22" />
+        </button>
+      </div>
+    </header>
+
+    <main id="contenu" class="fond-bois" tabindex="-1">
+      <article class="container page">
+        <a class="btn btn-petit retour" href="../projets.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+          Tous les dossards
+        </a>
+
+        <!-- Le dossard du projet : même numéro et même couleur que sur la page Projets -->
+        <header class="dossard dossard-grand" style="--dossard: #2456b8">
+          <p class="dossard-bandeau"><span>Académique</span><span>Janvier 2026</span></p>
+          <p class="dossard-numero" aria-hidden="true">01</p>
+          <h1>Nom du projet</h1>
+          <p class="dossard-resume">Une phrase qui résume le projet et ce qu'il apporte.</p>
+
+          <!-- (optionnel) liens : supprime ceux qui ne servent pas -->
+          <div class="projet-liens">
+            <a class="btn btn-primary btn-petit" href="https://exemple.com" rel="noopener" target="_blank">
+              Voir la démo
+              <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+            </a>
+            <a class="btn btn-petit" href="https://github.com/rcarbonnet/nom-du-projet" rel="noopener" target="_blank">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+              Code source
+            </a>
+          </div>
+        </header>
+
+        <!-- (optionnel) capture d'écran : image à placer dans img/projets/ -->
+        <img class="projet-image" src="../img/projets/nom-du-projet.png" alt="Aperçu du projet Nom du projet" width="1280" height="720" />
+
+        <div class="projet-grille">
+          <aside class="panneau projet-infos" aria-label="Informations sur le projet">
+            <dl>
+              <div><dt>Type</dt><dd>Projet académique</dd></div>
+              <div><dt>Date</dt><dd>Janvier 2026</dd></div>
+              <div><dt>Durée</dt><dd>6 semaines</dd></div> <!-- (optionnel) -->
+              <div><dt>Équipe</dt><dd>4 personnes</dd></div> <!-- (optionnel) ou « Projet individuel » -->
+              <div><dt>Mon rôle</dt><dd>Développeur back-end</dd></div> <!-- (optionnel) -->
+            </dl>
+
+            <div class="infos-bloc">
+              <h2 class="label-pixel">Technologies</h2>
+              <ul class="tag-list" role="list">
+                <li class="tag">Java</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">Git</li>
+              </ul>
+            </div>
+
+            <div class="infos-bloc">
+              <h2 class="label-pixel">Compétences mobilisées</h2>
+              <ul class="liste-chaussures infos-competences">
+                <li><a href="../projets.html?competence=C1"><b>C1</b> Réaliser un développement d'application</a></li>
+                <li><a href="../projets.html?competence=C4"><b>C4</b> Gérer des données</a></li>
+                <li><a href="../projets.html?competence=C6"><b>C6</b> Collaborer</a></li>
+                <!--
+                  Autres compétences, à copier si besoin :
+                  <li><a href="../projets.html?competence=C2"><b>C2</b> Optimiser des applications</a></li>
+                  <li><a href="../projets.html?competence=C3"><b>C3</b> Administrer des systèmes</a></li>
+                  <li><a href="../projets.html?competence=C5"><b>C5</b> Conduire un projet</a></li>
+                -->
+              </ul>
+            </div>
+          </aside>
+
+          <div class="panneau prose">
+            <h2>Contexte</h2>
+            <p>
+              Dans quel cadre le projet a-t-il été réalisé (SAÉ, ressource, projet perso) ? Quel était le besoin, pour
+              qui ?
+            </p>
+
+            <h2>Mon rôle</h2>
+            <p>Ce dont j'étais responsable dans l'équipe, et comment le travail était organisé.</p>
+
+            <h2>Fonctionnalités</h2>
+            <ul class="liste-chaussures">
+              <li>Fonctionnalité principale</li>
+              <li>Deuxième fonctionnalité</li>
+              <li>Troisième fonctionnalité</li>
+            </ul>
+
+            <h2>Difficultés et solutions</h2>
+            <p>Un ou deux problèmes concrets rencontrés, et la façon dont je les ai résolus.</p>
+
+            <h2>Ce que j'ai appris</h2>
+            <p>
+              Les compétences et les notions que ce projet m'a fait progresser, en lien avec les compétences du BUT.
+            </p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Robin Carbonnet · <span class="pixel-font">BUT Informatique, Limoges</span></p>
+        <ul class="footer-links" role="list">
+          <li>
+            <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank" aria-label="GitHub">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank" aria-label="LinkedIn">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:TODO@exemple.fr" aria-label="E-mail">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

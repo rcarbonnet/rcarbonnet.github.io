@@ -1,0 +1,2019 @@
+/* ==========================================================================
+   Portfolio – Robin Carbonnet
+   Direction artistique : pixel art, univers de la course à pied.
+
+   Sommaire
+     1. Police
+     2. Variables (couleurs, polices, tailles) — c'est ici qu'on personnalise
+     3. Base
+     4. Éléments communs (conteneur, panneaux, boutons, pastilles, puces)
+     5. En-tête et pied de page
+     6. Décors : ciel, sol, terre, bois, piste
+     7. Accueil : intro avec le coureur, présentation, compétences, contact
+     8. Page Projets : filtres et dossards
+     9. Page de détail d'un projet
+    10. Page « En dehors du code »
+    11. Page 404
+    12. Version sobre (bouton « Version sobre » dans l'en-tête)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Police pixel Tiny5 (fichier dans /fonts, licence SIL OFL)
+   ========================================================================== */
+
+/* Un seul fichier sert pour toutes les graisses : pas de faux gras flou */
+@font-face {
+  font-family: "Tiny5";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/tiny5-latin-400-normal.woff2") format("woff2");
+}
+
+/* ==========================================================================
+   2. Variables
+   Chaque couleur s'écrit light-dark(version jour, version nuit).
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark; /* suit la préférence du système par défaut */
+
+  /* --- Ciel ------------------------------------------------------------- */
+  --ciel-1: light-dark(#6cc2f4, #0a1633);
+  --ciel-2: light-dark(#8ed3ff, #10214a);
+  --ciel-3: light-dark(#b2e2ff, #182f63);
+  --ciel-texte: light-dark(#14213d, #f3ecdc);
+
+  /* --- Sol et terre ----------------------------------------------------- */
+  --herbe-1: light-dark(#7ccf5a, #3d7434);
+  --herbe-2: light-dark(#4c9f3c, #2a5126);
+  --terre: light-dark(#dcb88e, #4a3526);
+  --terre-motif: light-dark(#c69c6d, #3b2a1e);
+
+  /* --- Bois (page Projets) ---------------------------------------------- */
+  --bois: light-dark(#c99560, #4b3322);
+  --bois-veine: light-dark(#b8844f, #412c1d);
+  --bois-joint: light-dark(#94653a, #2b1d13);
+
+  /* --- Piste d'athlétisme (page En dehors du code) ---------------------- */
+  --piste: light-dark(#c8553d, #5e2a20);
+  --piste-grain: light-dark(#b84a33, #52241b);
+  --piste-ligne: light-dark(#f6efe4, #c9bfb2);
+
+  /* --- Panneaux et texte ------------------------------------------------ */
+  --panneau: light-dark(#fff8ec, #261c15);
+  --panneau-2: light-dark(#f2e4cc, #34281f);
+  --encre: light-dark(#2b1d14, #f3ecdc);
+  --encre-douce: light-dark(#6a5444, #c7b8a3);
+  --contour: light-dark(#2b1d14, #0d0805);
+  --lien: light-dark(#b13c1c, #ff9f73);
+  --or: #ffd23f; /* boutons principaux, étiquettes */
+  --sur-or: #2b1d14; /* texte posé sur --or */
+  --or-fonce: #f0b90b;
+  --focus: light-dark(#1d4ed8, #ffd23f);
+  --succes: light-dark(#1d7a3a, #6ee28f);
+  --erreur: light-dark(#b42318, #ff8a80);
+
+  /* --- Polices ---------------------------------------------------------- */
+  --font-pixel: "Tiny5", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-texte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* --- Tailles ---------------------------------------------------------- */
+  --step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.4rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 2.8rem);
+  --step-4: clamp(2.3rem, 1.6rem + 3.6vw, 4.6rem);
+
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: clamp(3rem, 2.2rem + 4vw, 5.5rem);
+  --container: 70rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --header-h: 4rem;
+
+  /* Bordure et ombre « pixel » (sans arrondi, ombre nette) */
+  --bord: 3px;
+  --ombre: 4px 4px 0 var(--contour);
+
+  /* Taille d'un pixel des sprites (le coureur fait 12 × 16 pixels) */
+  --px: 5px;
+}
+
+/* Thème forcé par le bouton jour / nuit (attribut data-theme sur <html>) */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   3. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--terre);
+  color: var(--encre);
+  font-family: var(--font-texte);
+  font-size: var(--step-0);
+  line-height: 1.65;
+}
+
+main {
+  flex: 1;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 var(--space-s);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 var(--space-s);
+  text-wrap: pretty;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Les sprites restent nets quand ils sont agrandis */
+.pixel {
+  image-rendering: pixelated;
+}
+
+a {
+  color: var(--lien);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+a:hover {
+  text-decoration-style: dotted;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--or);
+  color: var(--sur-or);
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   4. Éléments communs
+   ========================================================================== */
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border: var(--bord) solid var(--contour);
+  background: var(--or);
+  color: var(--sur-or);
+  font-family: var(--font-pixel);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.pixel-font {
+  font-family: var(--font-pixel);
+}
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+/* --- Panneau : le bloc de base du site ----------------------------------- */
+
+.panneau {
+  border: var(--bord) solid var(--contour);
+  background: var(--panneau);
+  color: var(--encre);
+  box-shadow: var(--ombre);
+  padding: var(--space-m);
+}
+
+/* --- Sections ------------------------------------------------------------ */
+
+.section {
+  padding-block: var(--space-xl);
+}
+
+.section-head {
+  display: grid;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-l);
+  max-width: 46rem;
+}
+
+.section-head h2 {
+  font-size: var(--step-3);
+  margin: 0;
+}
+
+.section-head p {
+  margin: 0;
+}
+
+.etiquette {
+  justify-self: start;
+  display: block;
+  width: fit-content;
+  margin: 0;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--contour);
+  background: var(--or);
+  color: var(--sur-or);
+  font-family: var(--font-pixel);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.label-pixel {
+  margin: 0 0 0.4rem;
+  color: var(--encre-douce);
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* --- Boutons ------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.55rem 1.1rem;
+  border: var(--bord) solid var(--contour);
+  background: var(--panneau);
+  color: var(--encre);
+  box-shadow: var(--ombre);
+  font: 700 1rem / 1 var(--font-pixel);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.08s steps(2),
+    box-shadow 0.08s steps(2);
+}
+
+.btn:hover {
+  color: var(--encre);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--contour);
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--contour);
+}
+
+.btn-primary,
+.btn-primary:hover {
+  background: var(--or);
+  color: var(--sur-or);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn-petit {
+  min-height: 2.4rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+/* --- Pastilles (technologies) -------------------------------------------- */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.5rem;
+  border: 2px solid var(--contour);
+  background: var(--panneau-2);
+  color: var(--encre);
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tag-or {
+  background: var(--or);
+  color: var(--sur-or);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* --- Listes à puces « chaussures » --------------------------------------- */
+
+.liste-chaussures {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.liste-chaussures > li {
+  position: relative;
+  padding-left: 1.85rem;
+}
+
+.liste-chaussures > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 20px;
+  height: 12px;
+  background: url("../img/pixel/chaussure.svg") center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+/* --- Grille de cartes ---------------------------------------------------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-l) var(--space-m);
+}
+
+.card-grid > li {
+  display: grid;
+}
+
+/* Une carte masquée par les filtres masque aussi sa case de grille */
+.card-grid > li:has(> [hidden]) {
+  display: none;
+}
+
+/*
+  Listes « vides » : l'élément .si-vide placé juste après une .liste-auto ne
+  s'affiche que si la liste ne contient aucun <li>. Il suffit donc d'ajouter
+  un élément à la liste pour que le message disparaisse.
+*/
+.liste-auto:not(:has(li)) {
+  display: none;
+}
+
+.liste-auto:has(li) + .si-vide {
+  display: none;
+}
+
+.texte-vide {
+  margin: 0;
+  color: var(--encre-douce);
+  font-size: var(--step--1);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   5. En-tête et pied de page
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: var(--bord) solid var(--contour);
+  background: var(--panneau);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  height: var(--header-h);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  color: var(--encre);
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: var(--bord) solid var(--contour);
+  background: var(--or);
+  color: var(--sur-or);
+  font-size: 0.95rem;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: var(--bord) solid var(--contour);
+  background: var(--panneau-2);
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--or);
+  color: var(--sur-or);
+}
+
+.icon-btn > * {
+  grid-area: 1 / 1;
+}
+
+/* Le bouton montre un aperçu de l'autre mode : ciel de nuit le jour, ciel de jour la nuit */
+.theme-toggle,
+.theme-toggle:hover {
+  background: light-dark(#14213d, #8ed3ff);
+}
+
+.theme-toggle:hover {
+  outline: 2px solid var(--or);
+  outline-offset: 1px;
+}
+
+.theme-toggle img {
+  width: 22px;
+  height: 22px;
+}
+
+/* Bouton « Version sobre / Version pixel » */
+.style-toggle {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--contour);
+}
+
+html:not(.js) .style-toggle {
+  display: none;
+}
+
+/* Bouton jour / nuit : la lune le jour, le soleil la nuit */
+:root[data-theme="dark"] .theme-toggle .i-lune,
+:root:not([data-theme="dark"]) .theme-toggle .i-soleil {
+  display: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  border: 2px solid transparent;
+  color: var(--encre);
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  border-color: var(--contour);
+  background: var(--panneau-2);
+}
+
+.nav-list a[aria-current="page"] {
+  border-color: var(--contour);
+  background: var(--or);
+  color: var(--sur-or);
+}
+
+/* Sans JavaScript, pas de bouton menu : la liste s'affiche directement */
+html:not(.js) .nav-toggle {
+  display: none;
+}
+
+@media (max-width: 51.99rem) {
+  .logo-text {
+    display: none;
+  }
+
+  .nav {
+    order: 2;
+  }
+
+  .nav-toggle[aria-expanded="false"] .i-close,
+  .nav-toggle[aria-expanded="true"] .i-open {
+    display: none;
+  }
+
+  .nav-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: var(--space-xs) var(--gutter) var(--space-s);
+    border-bottom: var(--bord) solid var(--contour);
+    background: var(--panneau);
+  }
+
+  .nav-list a {
+    padding: 0.75rem 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .js .nav-toggle[aria-expanded="false"] + .nav-list {
+    display: none;
+  }
+
+  html:not(.js) .header-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 0.5rem;
+  }
+
+  html:not(.js) .nav-list {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+@media (min-width: 52rem) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 0.3rem;
+  }
+}
+
+/* --- Pied de page -------------------------------------------------------- */
+
+.site-footer {
+  border-top: var(--bord) solid var(--contour);
+  background: #2b1d14;
+  color: #f3ecdc;
+  padding-block: var(--space-m);
+  font-size: var(--step--1);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.footer-links a {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid #f3ecdc;
+  color: #f3ecdc;
+}
+
+.footer-links a:hover {
+  background: var(--or);
+  border-color: var(--or);
+  color: var(--sur-or);
+}
+
+/* ==========================================================================
+   6. Décors
+   ========================================================================== */
+
+/* --- Ciel (bandes de couleur nettes, façon pixel art) -------------------- */
+
+.ciel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    var(--ciel-1) 0 30%,
+    var(--ciel-2) 30% 62%,
+    var(--ciel-3) 62% 100%
+  );
+  color: var(--ciel-texte);
+}
+
+.ciel-deco {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ciel-deco img {
+  position: absolute;
+}
+
+.astre {
+  top: 12%;
+  right: 8%;
+  width: calc(9 * var(--px) * 1.4);
+  height: auto;
+}
+
+.nuage {
+  width: calc(16 * var(--px) * 1.2);
+  height: auto;
+}
+
+.nuage.n1 {
+  top: 9%;
+  left: 44%;
+}
+
+.nuage.n2 {
+  top: 40%;
+  right: 22%;
+  width: calc(16 * var(--px));
+}
+
+.nuage.n3 {
+  top: 68%;
+  left: 52%;
+  width: calc(16 * var(--px) * 0.8);
+}
+
+/* Le soleil le jour, la lune et les étoiles la nuit */
+.lune,
+.etoiles {
+  display: none;
+}
+
+:root[data-theme="dark"] .soleil {
+  display: none;
+}
+
+:root[data-theme="dark"] .lune,
+:root[data-theme="dark"] .etoiles {
+  display: block;
+}
+
+:root[data-theme="dark"] .nuage {
+  filter: brightness(0.4) saturate(0.6);
+}
+
+.etoiles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background: transparent;
+  box-shadow:
+    5vw 6vh #f3ecdc, 14vw 22vh #f3ecdc, 23vw 9vh #cfd8ff, 31vw 30vh #f3ecdc, 40vw 5vh #f3ecdc,
+    47vw 19vh #cfd8ff, 56vw 33vh #f3ecdc, 63vw 11vh #f3ecdc, 71vw 26vh #cfd8ff, 79vw 7vh #f3ecdc,
+    86vw 36vh #f3ecdc, 93vw 17vh #cfd8ff, 67vw 46vh #f3ecdc;
+}
+
+/* --- Sol : bande d'herbe entre le ciel et la terre ---------------------- */
+
+.sol {
+  height: 40px;
+  background:
+    /* touffes d'herbe qui dépassent */
+    repeating-linear-gradient(
+        90deg,
+        var(--herbe-1) 0 8px,
+        transparent 8px 20px,
+        var(--herbe-1) 20px 24px,
+        transparent 24px 44px
+      )
+      0 0 / 100% 8px no-repeat,
+    linear-gradient(var(--herbe-1), var(--herbe-1)) 0 8px / 100% 8px no-repeat,
+    linear-gradient(var(--herbe-2), var(--herbe-2)) 0 16px / 100% 8px no-repeat,
+    /* racines de l'herbe dans la terre */
+    repeating-linear-gradient(
+        90deg,
+        var(--herbe-2) 0 12px,
+        transparent 12px 20px,
+        var(--herbe-2) 20px 28px,
+        transparent 28px 48px
+      )
+      0 24px / 100% 8px no-repeat,
+    linear-gradient(var(--terre), var(--terre)) 0 24px / 100% 100% no-repeat;
+}
+
+/* --- Textures en pixels (couleur pilotée par une variable via un masque) - */
+
+.terre,
+.fond-bois,
+.fond-piste {
+  position: relative;
+  isolation: isolate;
+}
+
+.terre::before,
+.fond-bois::before,
+.fond-piste::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+/* Terre : petits cailloux */
+.terre {
+  background: var(--terre);
+}
+
+.terre::before {
+  background: var(--terre-motif);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' shape-rendering='crispEdges'%3E%3Cpath d='M5 7h2v1H5zM20 3h1v1h-1zM33 12h3v1h-3zM34 11h1v1h-1zM9 25h1v1H9zM27 30h2v2h-2zM41 22h1v1h-1zM14 40h3v1h-3zM15 39h1v1h-1zM38 41h1v1h-1zM2 33h1v1H2zM45 5h1v2h-1zM22 18h1v1h-1zM30 44h1v1h-1z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' shape-rendering='crispEdges'%3E%3Cpath d='M5 7h2v1H5zM20 3h1v1h-1zM33 12h3v1h-3zM34 11h1v1h-1zM9 25h1v1H9zM27 30h2v2h-2zM41 22h1v1h-1zM14 40h3v1h-3zM15 39h1v1h-1zM38 41h1v1h-1zM2 33h1v1H2zM45 5h1v2h-1zM22 18h1v1h-1zM30 44h1v1h-1z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 192px 192px;
+  mask-size: 192px 192px;
+}
+
+/* Bois : lames horizontales et veines discrètes */
+.fond-bois {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 92px, var(--bois-joint) 92px 96px),
+    var(--bois);
+}
+
+.fond-bois::before {
+  background: var(--bois-veine);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 24' shape-rendering='crispEdges'%3E%3Cpath d='M3 3h9v1H3zM20 6h14v1H20zM42 2h7v1h-7zM8 11h12v1H8zM30 14h6v1h-6zM46 10h13v1H46zM2 19h6v1H2zM16 21h15v1H16zM40 18h9v1h-9zM55 22h7v1h-7z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 24' shape-rendering='crispEdges'%3E%3Cpath d='M3 3h9v1H3zM20 6h14v1H20zM42 2h7v1h-7zM8 11h12v1H8zM30 14h6v1h-6zM46 10h13v1H46zM2 19h6v1H2zM16 21h15v1H16zM40 18h9v1h-9zM55 22h7v1h-7z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 256px 96px;
+  mask-size: 256px 96px;
+}
+
+/* Piste : grain du revêtement */
+.fond-piste {
+  background: var(--piste);
+}
+
+.fond-piste::before {
+  background: var(--piste-grain);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath d='M2 3h1v1H2zM9 1h1v1H9zM17 5h1v1h-1zM5 11h1v1H5zM13 9h1v1h-1zM21 13h1v1h-1zM3 19h1v1H3zM11 17h1v1h-1zM19 21h1v1h-1zM15 14h1v1h-1z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath d='M2 3h1v1H2zM9 1h1v1H9zM17 5h1v1h-1zM5 11h1v1H5zM13 9h1v1h-1zM21 13h1v1h-1zM3 19h1v1H3zM11 17h1v1h-1zM19 21h1v1h-1zM15 14h1v1h-1z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 96px 96px;
+  mask-size: 96px 96px;
+}
+
+/* ==========================================================================
+   7. Accueil
+   ========================================================================== */
+
+/* --- Intro dans le ciel -------------------------------------------------- */
+
+.intro-inner {
+  padding-block: clamp(2.5rem, 1.5rem + 5vw, 5.5rem) clamp(2rem, 1rem + 4vw, 4rem);
+}
+
+.intro-kicker {
+  margin-bottom: var(--space-m);
+}
+
+/* Le nom et le coureur qui le dévoile */
+.scene {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding-right: calc(12 * var(--px) + 0.75rem);
+  margin-bottom: var(--space-m);
+}
+
+.intro-titre {
+  margin: 0;
+  font-size: var(--step-4);
+  line-height: 1;
+  color: var(--ciel-texte);
+}
+
+.coureur {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% - 12 * var(--px));
+  width: calc(12 * var(--px));
+  height: calc(16 * var(--px));
+  /* planche de 5 images : repos, puis 4 images de foulée */
+  background: url("../img/pixel/coureur.svg") 0 0 / calc(60 * var(--px)) 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-titre {
+    animation: devoiler 1.6s linear 0.3s both;
+  }
+
+  .coureur {
+    animation:
+      foulee 0.4s steps(4) 0.3s 4,
+      arrivee 1.6s linear 0.3s both;
+  }
+}
+
+@keyframes devoiler {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes arrivee {
+  from {
+    left: calc(-12 * var(--px));
+  }
+  to {
+    left: calc(100% - 12 * var(--px));
+  }
+}
+
+@keyframes foulee {
+  from {
+    background-position-x: calc(-12 * var(--px));
+  }
+  to {
+    background-position-x: calc(-60 * var(--px));
+  }
+}
+
+.intro-accroche {
+  max-width: 38rem;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  margin-bottom: var(--space-l);
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: var(--space-m);
+}
+
+.intro-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.intro-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-block: 0.4rem;
+  color: var(--ciel-texte);
+  font-family: var(--font-pixel);
+  text-decoration: none;
+}
+
+.intro-social a:hover {
+  text-decoration: underline;
+}
+
+/* --- Présentation -------------------------------------------------------- */
+
+.about-grid {
+  display: grid;
+  gap: var(--space-l);
+}
+
+@media (min-width: 56rem) {
+  .about-grid {
+    grid-template-columns: 1.7fr 1fr;
+    align-items: start;
+  }
+}
+
+.about-texte p:last-child {
+  margin-bottom: 0;
+}
+
+.about-texte p:first-child {
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.about-faits {
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.about-faits dt {
+  font-family: var(--font-pixel);
+  color: var(--encre-douce);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.about-faits dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* --- Compétences --------------------------------------------------------- */
+
+.competence {
+  display: flex;
+  flex-direction: column;
+}
+
+.competence-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.competence-code {
+  display: grid;
+  place-items: center;
+  min-width: 3.2rem;
+  height: 3.2rem;
+  border: var(--bord) solid var(--contour);
+  background: var(--or);
+  color: var(--sur-or);
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.competence-titre {
+  margin: 0;
+  font-size: var(--step-1);
+}
+
+.competence-desc {
+  color: var(--encre-douce);
+  font-size: var(--step--1);
+  line-height: 1.6;
+}
+
+.competence-niveau {
+  margin-bottom: var(--space-s);
+}
+
+.competence-bloc {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 2px dashed var(--panneau-2);
+}
+
+.competence-bloc + .competence-bloc {
+  margin-top: 0.75rem;
+}
+
+.competence-bloc .liste-chaussures {
+  font-size: var(--step--1);
+}
+
+/* --- Panneau vers les autres pages --------------------------------------- */
+
+.carrefour {
+  display: grid;
+  gap: var(--space-m);
+}
+
+@media (min-width: 48rem) {
+  .carrefour {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.carrefour .panneau {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.carrefour h3 {
+  margin: 0;
+  font-size: var(--step-2);
+}
+
+.carrefour p {
+  color: var(--encre-douce);
+}
+
+.carrefour .btn {
+  margin-top: auto;
+}
+
+/* --- Contact ------------------------------------------------------------- */
+
+.contact-grid {
+  display: grid;
+  gap: var(--space-l);
+}
+
+@media (min-width: 56rem) {
+  .contact-grid {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+  }
+}
+
+.contact-form {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.champ {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.champ label {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+}
+
+.champ input,
+.champ textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: var(--bord) solid var(--contour);
+  border-radius: 0;
+  background: var(--panneau-2);
+  color: var(--encre);
+  font: inherit;
+}
+
+.champ input:focus-visible,
+.champ textarea:focus-visible {
+  outline-offset: 0;
+  background: var(--panneau);
+}
+
+.champ textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.form-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.form-statut {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--encre-douce);
+}
+
+.form-statut[data-etat="succes"] {
+  color: var(--succes);
+}
+
+.form-statut[data-etat="erreur"] {
+  color: var(--erreur);
+}
+
+.contact-direct ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.contact-direct a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: 0.75rem 0.9rem;
+  border: var(--bord) solid var(--contour);
+  background: var(--panneau-2);
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.contact-direct a:hover {
+  background: var(--or);
+  color: var(--sur-or);
+}
+
+.contact-direct a > span {
+  display: grid;
+  min-width: 0;
+}
+
+.contact-direct strong {
+  font-family: var(--font-pixel);
+}
+
+.contact-valeur {
+  font-size: var(--step--1);
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   8. Page Projets : filtres et dossards
+   ========================================================================== */
+
+.page {
+  padding-block: var(--space-l) var(--space-xl);
+}
+
+.page-head {
+  max-width: 46rem;
+  margin-bottom: var(--space-l);
+}
+
+.page-head .etiquette {
+  margin-bottom: var(--space-s);
+}
+
+.page-titre {
+  font-size: var(--step-4);
+  margin-bottom: var(--space-s);
+}
+
+.page-head p:last-child {
+  margin: 0;
+  color: var(--encre-douce);
+}
+
+/* --- Filtres ------------------------------------------------------------- */
+
+.filtres {
+  display: grid;
+  gap: var(--space-s);
+  margin-bottom: var(--space-xl);
+}
+
+html:not(.js) .filtres {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .filtres {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    column-gap: var(--space-l);
+  }
+
+  .filtres-statut {
+    grid-column: 1 / -1;
+  }
+}
+
+.filtres fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.filtres legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  color: var(--encre-douce);
+  font-family: var(--font-pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+}
+
+.filtres-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 2px solid var(--contour);
+  background: var(--panneau-2);
+  color: var(--encre);
+  font: 400 1rem / 1 var(--font-pixel);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--panneau);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--encre);
+  color: var(--panneau);
+}
+
+.chip-code {
+  min-width: 2.9rem;
+  font-weight: 700;
+}
+
+.filtres-statut {
+  margin: 0;
+  color: var(--encre-douce);
+  font-size: var(--step--1);
+}
+
+/* --- Sections académiques / personnels ----------------------------------- */
+
+.groupe + .groupe {
+  margin-top: var(--space-xl);
+}
+
+.groupe-head {
+  display: inline-grid;
+  gap: 0.2rem;
+  margin-bottom: var(--space-l);
+  padding: var(--space-s) var(--space-m);
+}
+
+.groupe-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: var(--step-2);
+}
+
+.compteur {
+  font-size: var(--step--1);
+  color: var(--encre-douce);
+}
+
+.groupe-head p {
+  margin: 0;
+  color: var(--encre-douce);
+  font-size: var(--step--1);
+}
+
+.aucun-resultat {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--contour);
+  background: var(--panneau);
+  color: var(--encre-douce);
+  font-style: italic;
+}
+
+/* --- Dossard ------------------------------------------------------------- */
+
+.dossard {
+  --dossard: #2456b8; /* couleur du bandeau : à changer pour chaque projet */
+  color-scheme: light; /* un dossard reste en papier blanc, de jour comme de nuit */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: var(--bord) solid var(--contour);
+  background:
+    url("../img/pixel/epingle.svg") left 10px top 8px / 30px 9px no-repeat,
+    url("../img/pixel/epingle.svg") right 10px top 8px / 30px 9px no-repeat,
+    url("../img/pixel/epingle.svg") left 10px bottom 8px / 30px 9px no-repeat,
+    url("../img/pixel/epingle.svg") right 10px bottom 8px / 30px 9px no-repeat,
+    #fffdf7;
+  color: #2b1d14;
+  box-shadow: 5px 5px 0 var(--contour);
+  padding: 1.6rem 1.25rem 1.9rem;
+  image-rendering: pixelated;
+  transform: rotate(var(--inclinaison, 0deg));
+  transition: transform 0.15s steps(3);
+}
+
+/* Légère inclinaison différente d'un dossard à l'autre */
+.card-grid > li:nth-child(3n + 1) .dossard {
+  --inclinaison: -0.8deg;
+}
+.card-grid > li:nth-child(3n + 2) .dossard {
+  --inclinaison: 0.6deg;
+}
+.card-grid > li:nth-child(3n) .dossard {
+  --inclinaison: -0.3deg;
+}
+
+.dossard:hover,
+.dossard:focus-within {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.dossard-bandeau {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.5rem -1.25rem 0;
+  padding: 0.3rem 1.25rem;
+  background: var(--dossard);
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dossard-numero {
+  margin: 0.25rem 0 0.1rem;
+  font-family: var(--font-pixel);
+  font-size: clamp(3.5rem, 2.8rem + 3vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.dossard-titre {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-pixel);
+  font-size: var(--step-1);
+  text-align: center;
+}
+
+/* Tout le dossard est cliquable grâce au lien du titre */
+.dossard-titre a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dossard-titre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.dossard-titre a:focus-visible {
+  outline: none;
+}
+
+.dossard:has(.dossard-titre a:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.dossard:hover .dossard-titre a {
+  text-decoration: underline;
+}
+
+.dossard-resume {
+  margin: 0 0 0.9rem;
+  color: #6a5444;
+  font-size: var(--step--1);
+  text-align: center;
+}
+
+.dossard .tag-list {
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.dossard .dossard-pied {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 4px solid var(--dossard);
+  font-family: var(--font-pixel);
+  font-weight: 700;
+}
+
+.dossard-pied li {
+  padding: 0 0.35rem;
+  border: 2px solid #2b1d14;
+}
+
+/* Dossard vide (« Projets à venir ») */
+.dossard-vide {
+  --dossard: #8a7a6b;
+  max-width: 22rem;
+  --inclinaison: -0.6deg;
+}
+
+.dossard-vide:hover {
+  transform: rotate(var(--inclinaison));
+}
+
+.dossard-vide .dossard-numero {
+  color: #b9ab9b;
+}
+
+/* ==========================================================================
+   9. Page de détail d'un projet
+   ========================================================================== */
+
+.retour {
+  margin-bottom: var(--space-l);
+}
+
+.dossard-grand {
+  max-width: 46rem;
+  margin-bottom: var(--space-xl);
+  padding-inline: clamp(1.25rem, 0.5rem + 4vw, 3rem);
+  --inclinaison: -0.5deg;
+}
+
+.dossard-grand:hover {
+  transform: rotate(var(--inclinaison));
+}
+
+.dossard-grand .dossard-bandeau {
+  margin-inline: calc(-1 * clamp(1.25rem, 0.5rem + 4vw, 3rem));
+  padding-inline: clamp(1.25rem, 0.5rem + 4vw, 3rem);
+}
+
+.dossard-grand h1 {
+  margin: 0 0 0.5rem;
+  font-size: var(--step-3);
+  text-align: center;
+}
+
+.dossard-grand .dossard-resume {
+  font-size: var(--step-0);
+}
+
+.projet-liens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.projet-image {
+  width: 100%;
+  margin-bottom: var(--space-l);
+  border: var(--bord) solid var(--contour);
+  box-shadow: var(--ombre);
+}
+
+.projet-grille {
+  display: grid;
+  gap: var(--space-l);
+}
+
+@media (min-width: 56rem) {
+  .projet-grille {
+    grid-template-columns: 17rem 1fr;
+    align-items: start;
+  }
+
+  .projet-infos {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-m));
+  }
+}
+
+.projet-infos {
+  font-size: var(--step--1);
+}
+
+.projet-infos dl {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.projet-infos dt {
+  color: var(--encre-douce);
+  font-family: var(--font-pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.projet-infos dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.infos-bloc {
+  margin-top: var(--space-m);
+  padding-top: var(--space-s);
+  border-top: 2px dashed var(--panneau-2);
+}
+
+.infos-competences a {
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.infos-competences a:hover {
+  color: var(--lien);
+  text-decoration: underline;
+}
+
+.infos-competences b {
+  font-family: var(--font-pixel);
+}
+
+/* --- Texte des projets --------------------------------------------------- */
+
+.prose {
+  min-width: 0;
+}
+
+.prose h2 {
+  font-size: var(--step-2);
+  margin-top: var(--space-l);
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose h3 {
+  font-size: var(--step-1);
+  margin-top: var(--space-m);
+}
+
+.prose ul:not([class]),
+.prose ol {
+  padding-left: 1.25rem;
+  margin: 0 0 var(--space-s);
+}
+
+.prose img {
+  border: var(--bord) solid var(--contour);
+  margin-block: var(--space-m);
+}
+
+.prose pre {
+  padding: var(--space-s);
+  border: 2px solid var(--contour);
+  background: var(--panneau-2);
+  overflow-x: auto;
+  font-size: var(--step--1);
+}
+
+.prose :not(pre) > code {
+  padding: 0.1rem 0.35rem;
+  background: var(--panneau-2);
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   10. Page « En dehors du code » : cartes sur la piste d'athlétisme
+   ========================================================================== */
+
+/* Ligne de départ en damier, façon pixel */
+.ligne-depart {
+  height: 16px;
+  margin-bottom: var(--space-l);
+  background: repeating-conic-gradient(var(--piste-ligne) 0 25%, var(--contour) 0 50%) 0 0 / 16px 16px;
+  border: var(--bord) solid var(--contour);
+}
+
+/* Une carte par passion */
+.passions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-l) var(--space-m);
+}
+
+.passions > li {
+  display: grid;
+}
+
+.passion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.passion-icone {
+  display: grid;
+  place-items: center;
+  height: 8rem;
+  border: var(--bord) solid var(--contour);
+  background: var(--panneau-2);
+}
+
+.passion-icone img {
+  width: 88px;
+  height: auto;
+}
+
+.passion h2 {
+  margin: 0;
+  font-size: var(--step-2);
+}
+
+.passion p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   11. Page 404
+   ========================================================================== */
+
+/* Le ciel occupe toute la hauteur : l’herbe touche le pied de page */
+main.ciel {
+  display: flex;
+  flex-direction: column;
+}
+
+.erreur-inner {
+  flex: 1;
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  min-height: 60vh;
+  padding-block: var(--space-xl);
+}
+
+.erreur-code {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin: 0 0 var(--space-s);
+  font-family: var(--font-pixel);
+  font-size: clamp(4.5rem, 3rem + 10vw, 9rem);
+  font-weight: 700;
+  line-height: 0.85;
+}
+
+.erreur-code .coureur {
+  position: static;
+  flex: none;
+}
+
+.erreur-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: var(--space-s);
+}
+
+/* ==========================================================================
+   Écrans étroits
+   ========================================================================== */
+
+@media (max-width: 40rem) {
+  :root {
+    --px: 4px;
+  }
+
+  /* Moins de décor sur petit écran, pour ne jamais gêner la lecture */
+  .nuage.n1,
+  .nuage.n2 {
+    display: none;
+  }
+
+  .nuage.n3 {
+    left: auto;
+    right: 3%;
+  }
+
+  .astre {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   12. Version sobre
+   Activée par le bouton « Version sobre » (attribut data-style="sobre" sur
+   <html>). Même contenu, sans décor pixel art : fond uni, coins arrondis,
+   ombres douces, police classique. Le mode jour / nuit fonctionne aussi.
+   ========================================================================== */
+
+:root[data-style="sobre"] {
+  --fond: light-dark(#f5f3ee, #0f1013);
+  --terre: var(--fond);
+  --bois: var(--fond);
+  --piste: var(--fond);
+  --panneau: light-dark(#fffdf8, #17181d);
+  --panneau-2: light-dark(#ebe8df, #20222a);
+  --encre: light-dark(#16171b, #ecebe6);
+  --encre-douce: light-dark(#585960, #a3a3ad);
+  --contour: light-dark(#d8d4c9, #2c2e37);
+  --ciel-texte: var(--encre);
+  --lien: light-dark(#c2410c, #fb923c);
+  --or: light-dark(#c2410c, #fb923c);
+  --sur-or: light-dark(#ffffff, #1a0d05);
+  --accent-doux: light-dark(#fde5d4, #3a1f0f);
+  --focus: light-dark(#1d4ed8, #93c5fd);
+  --font-pixel: var(--font-texte);
+  --bord: 1px;
+  --ombre-couleur: light-dark(rgb(22 23 27 / 0.18), rgb(0 0 0 / 0.6));
+  --ombre: 0 1px 2px var(--ombre-couleur), 0 12px 28px -14px var(--ombre-couleur);
+  --rayon: 0.75rem;
+}
+
+/* --- Décors retirés ------------------------------------------------------- */
+
+[data-style="sobre"] .ciel,
+[data-style="sobre"] .fond-bois,
+[data-style="sobre"] .fond-piste {
+  background: var(--fond);
+}
+
+[data-style="sobre"] .ciel-deco,
+[data-style="sobre"] .sol,
+[data-style="sobre"] .coureur,
+[data-style="sobre"] .ligne-depart,
+[data-style="sobre"] .terre::before,
+[data-style="sobre"] .fond-bois::before,
+[data-style="sobre"] .fond-piste::before {
+  display: none;
+}
+
+[data-style="sobre"] .scene {
+  padding-right: 0;
+}
+
+[data-style="sobre"] .intro-titre {
+  animation: none;
+}
+
+[data-style="sobre"] :is(h1, h2, h3, h4) {
+  letter-spacing: -0.02em;
+}
+
+[data-style="sobre"] main > .ciel {
+  border-bottom: 1px solid var(--contour);
+}
+
+[data-style="sobre"] .section + .section {
+  border-top: 1px solid var(--contour);
+}
+
+/* --- Formes : coins arrondis, bordures fines ------------------------------ */
+
+[data-style="sobre"] :is(
+    .panneau,
+    .dossard,
+    .projet-image,
+    .contact-direct a,
+    .champ input,
+    .champ textarea,
+    .aucun-resultat,
+    .passion-icone
+  ) {
+  border-radius: var(--rayon);
+}
+
+[data-style="sobre"] :is(.btn, .chip, .etiquette, .nav-list a, .icon-btn, .footer-links a) {
+  border-radius: 999px;
+}
+
+[data-style="sobre"] :is(.tag, .logo-mark, .competence-code, .dossard-pied li) {
+  border-radius: 0.4rem;
+}
+
+[data-style="sobre"] :is(.tag, .chip, .etiquette, .nav-list a, .aucun-resultat, .dossard-pied li) {
+  border-width: 1px;
+}
+
+/* --- Boutons -------------------------------------------------------------- */
+
+[data-style="sobre"] .btn {
+  box-shadow: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+[data-style="sobre"] .btn:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--encre);
+}
+
+[data-style="sobre"] .btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+[data-style="sobre"] .btn-primary {
+  border-color: var(--or);
+}
+
+[data-style="sobre"] .btn-primary:hover {
+  border-color: var(--or);
+  filter: brightness(1.08);
+}
+
+/* --- Étiquettes, codes, navigation ---------------------------------------- */
+
+[data-style="sobre"] :is(.etiquette, .tag-or, .competence-code) {
+  border-color: transparent;
+  background: var(--accent-doux);
+  color: var(--lien);
+}
+
+[data-style="sobre"] .nav-list a:hover,
+[data-style="sobre"] .nav-list a[aria-current="page"] {
+  border-color: transparent;
+  background: var(--panneau-2);
+  color: var(--encre);
+}
+
+[data-style="sobre"] .icon-btn {
+  background: var(--panneau);
+}
+
+[data-style="sobre"] .icon-btn:hover {
+  background: var(--panneau-2);
+  color: var(--encre);
+}
+
+[data-style="sobre"] .theme-toggle {
+  background: light-dark(#14213d, #8ed3ff);
+}
+
+[data-style="sobre"] .contact-direct a:hover {
+  background: var(--panneau);
+  border-color: var(--encre);
+  color: var(--encre);
+}
+
+/* Puces rondes à la place des chaussures */
+[data-style="sobre"] .liste-chaussures > li {
+  padding-left: 1.1rem;
+}
+
+[data-style="sobre"] .liste-chaussures > li::before {
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--or);
+}
+
+/* --- Pied de page ---------------------------------------------------------- */
+
+[data-style="sobre"] .site-footer {
+  background: var(--panneau);
+  color: var(--encre-douce);
+  border-top-width: 1px;
+}
+
+[data-style="sobre"] .footer-links a {
+  border: 1px solid var(--contour);
+  color: var(--encre-douce);
+}
+
+[data-style="sobre"] .footer-links a:hover {
+  background: var(--panneau-2);
+  border-color: var(--encre);
+  color: var(--encre);
+}
+
+/* --- Dossards devenus de simples cartes ----------------------------------- */
+
+[data-style="sobre"] .dossard {
+  color-scheme: inherit;
+  overflow: hidden;
+  padding-top: 0;
+  background: var(--panneau);
+  color: var(--encre);
+  box-shadow: var(--ombre);
+}
+
+[data-style="sobre"] .dossard,
+[data-style="sobre"] .dossard:hover,
+[data-style="sobre"] .dossard:focus-within {
+  transform: none;
+}
+
+[data-style="sobre"] .dossard:hover {
+  border-color: var(--encre-douce);
+}
+
+[data-style="sobre"] .dossard-bandeau {
+  margin-top: 0;
+  font-size: 0.8rem;
+}
+
+[data-style="sobre"] .dossard-numero {
+  font-size: 2.5rem;
+  color: var(--encre-douce);
+}
+
+[data-style="sobre"] .dossard-resume {
+  color: var(--encre-douce);
+}
+
+[data-style="sobre"] .dossard-pied li {
+  border-color: var(--contour);
+}

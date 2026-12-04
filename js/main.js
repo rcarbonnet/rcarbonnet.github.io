@@ -2,12 +2,11 @@
    Portfolio – scripts du site (sans dépendance)
    Chaque bloc ne s'exécute que si les éléments concernés sont dans la page.
 
-     1. Thème clair / sombre
+     1. Mode jour / nuit
      2. Menu mobile
-     3. Animations au défilement
-     4. Filtres de la page Projets
-     5. Formulaire de contact (Formspree)
-     6. Page 404
+     3. Filtres de la page Projets
+     4. Formulaire de contact (Formspree)
+     5. Page 404
    ========================================================================== */
 
 (() => {
@@ -33,7 +32,7 @@
   const majLibelleTheme = () => {
     if (!boutonTheme) return;
     const sombre = root.dataset.theme === "dark";
-    boutonTheme.setAttribute("aria-label", sombre ? "Passer au thème clair" : "Passer au thème sombre");
+    boutonTheme.setAttribute("aria-label", sombre ? "Passer en mode jour" : "Passer en mode nuit");
   };
   majLibelleTheme();
 
@@ -81,31 +80,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Animations au défilement : les éléments [data-reveal] apparaissent
-     en fondu quand ils entrent dans l'écran.
-     ------------------------------------------------------------------------ */
-  const aReveler = document.querySelectorAll("[data-reveal]");
-  const mouvementReduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (mouvementReduit || !("IntersectionObserver" in window)) {
-    aReveler.forEach((el) => el.classList.add("is-visible"));
-  } else {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-    );
-    aReveler.forEach((el) => observer.observe(el));
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Filtres de la page Projets
+     3. Filtres de la page Projets
      Balisage attendu :
        - sections : data-section-type="academique" | "personnel"
        - cartes   : data-projet data-type="…" data-competences="C1 C4"
@@ -195,7 +170,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Formulaire de contact : envoi à Formspree sans quitter la page.
+     4. Formulaire de contact : envoi à Formspree sans quitter la page.
      Sans JavaScript, le formulaire est envoyé normalement.
      ------------------------------------------------------------------------ */
   const form = document.querySelector("[data-contact]");
@@ -236,7 +211,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Page 404 : affiche l'adresse demandée
+     5. Page 404 : affiche l'adresse demandée
      ------------------------------------------------------------------------ */
   const chemin = document.querySelector("[data-chemin]");
   if (chemin) {

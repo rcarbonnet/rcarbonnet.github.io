@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projets · Robin Carbonnet</title>
+    <meta
+      name="description"
+      content="Projets académiques et personnels de Robin Carbonnet, étudiant en BUT Informatique, classés par compétence."
+    />
+    <meta name="author" content="Robin Carbonnet" />
+    <link rel="canonical" href="https://rcarbonnet.github.io/projets.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#fff8ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#261c15" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Robin Carbonnet · Portfolio" />
+    <meta property="og:title" content="Projets · Robin Carbonnet" />
+    <meta
+      property="og:description"
+      content="Projets académiques et personnels de Robin Carbonnet, étudiant en BUT Informatique, classés par compétence."
+    />
+    <meta property="og:url" content="https://rcarbonnet.github.io/projets.html" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preload" href="fonts/tiny5-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        let theme = null;
+        try { theme = localStorage.getItem("theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.dataset.theme = theme;
+        // Version pixel art (par défaut) ou version sobre
+        let style = null;
+        try { style = localStorage.getItem("style"); } catch {}
+        root.dataset.style = style === "sobre" ? "sobre" : "pixel";
+      })();
+    </script>
+    <script src="js/main.js" defer></script>
+  </head>
+
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" /><path d="m22 7-10 6L2 7" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html" aria-label="Robin Carbonnet, retour à l'accueil">
+          <span class="logo-mark" aria-hidden="true">RC</span>
+          <span class="logo-text">Robin Carbonnet</span>
+        </a>
+
+        <nav class="nav" aria-label="Navigation principale">
+          <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-liste">
+            <svg class="icon i-open" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="icon i-close" aria-hidden="true"><use href="#i-close" /></svg>
+            <span class="visually-hidden">Menu</span>
+          </button>
+          <ul id="nav-liste" class="nav-list" role="list">
+            <li><a href="index.html">Présentation</a></li>
+            <li><a href="projets.html" aria-current="page">Projets</a></li>
+            <li><a href="en-dehors-du-code.html">En dehors du code</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="btn style-toggle" type="button" data-style-toggle title="Changer l'apparence du site">Version sobre</button>
+
+        <button class="icon-btn theme-toggle" type="button" aria-label="Passer en mode nuit">
+          <img class="pixel i-lune" src="img/pixel/lune.svg" alt="" width="22" height="22" />
+          <img class="pixel i-soleil" src="img/pixel/soleil.svg" alt="" width="22" height="22" />
+        </button>
+      </div>
+    </header>
+
+    <main id="contenu" class="fond-bois" tabindex="-1">
+      <div class="container page">
+        <header class="panneau page-head">
+          <p class="etiquette">Projets</p>
+          <h1 class="page-titre">Mes dossards</h1>
+          <p>
+            Chaque projet porte son dossard, avec les compétences du BUT Informatique qu'il mobilise. Filtre par type
+            ou par compétence pour retrouver ce qui t'intéresse.
+          </p>
+        </header>
+
+        <!-- ===================== FILTRES ===================== -->
+        <div class="panneau filtres" data-filtres>
+          <fieldset>
+            <legend>Type</legend>
+            <div class="filtres-boutons">
+              <button type="button" class="chip" data-filtre="type" data-valeur="tous" aria-pressed="true">Tous</button>
+              <button type="button" class="chip" data-filtre="type" data-valeur="academique" aria-pressed="false">Académiques</button>
+              <button type="button" class="chip" data-filtre="type" data-valeur="personnel" aria-pressed="false">Personnels</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Compétence</legend>
+            <div class="filtres-boutons">
+              <button type="button" class="chip" data-filtre="competence" data-valeur="toutes" aria-pressed="true">Toutes</button>
+              <button type="button" class="chip chip-code" data-filtre="competence" data-valeur="C1" aria-pressed="false" title="Réaliser un développement d'application">
+                C1<span class="visually-hidden"> : Réaliser un développement d'application</span>
+              </button>
+              <button type="button" class="chip chip-code" data-filtre="competence" data-valeur="C2" aria-pressed="false" title="Optimiser des applications">
+                C2<span class="visually-hidden"> : Optimiser des applications</span>
+              </button>
+              <button type="button" class="chip chip-code" data-filtre="competence" data-valeur="C3" aria-pressed="false" title="Administrer des systèmes">
+                C3<span class="visually-hidden"> : Administrer des systèmes</span>
+              </button>
+              <button type="button" class="chip chip-code" data-filtre="competence" data-valeur="C4" aria-pressed="false" title="Gérer des données">
+                C4<span class="visually-hidden"> : Gérer des données</span>
+              </button>
+              <button type="button" class="chip chip-code" data-filtre="competence" data-valeur="C5" aria-pressed="false" title="Conduire un projet">
+                C5<span class="visually-hidden"> : Conduire un projet</span>
+              </button>
+              <button type="button" class="chip chip-code" data-filtre="competence" data-valeur="C6" aria-pressed="false" title="Collaborer">
+                C6<span class="visually-hidden"> : Collaborer</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <p class="filtres-statut" role="status" aria-live="polite" data-filtres-statut></p>
+        </div>
+
+        <!--
+          ===================== MODÈLE DE DOSSARD =====================
+          Pour ajouter un projet, copie ce bloc <li>…</li> dans la liste de la
+          bonne section (académiques ou personnels), puis adapte :
+            - data-type        : "academique" ou "personnel"
+            - data-competences : codes séparés par des espaces, ex. "C1 C4 C6"
+            - --dossard        : couleur du bandeau (texte blanc dessus, donc une couleur assez foncée).
+                                 Idées : #2456b8 bleu · #b13c1c rouge · #1f7a4d vert · #6b3fa0 violet
+                                         #0f6e78 turquoise · #8a4b0f brun · #b0306a framboise
+            - le numéro, le titre, le lien vers la page du projet, le résumé, les technologies et les compétences.
+          L'état « Projets à venir » disparaît tout seul dès qu'il y a un dossard.
+
+          <li>
+            <article class="dossard" style="--dossard: #2456b8" data-projet data-type="academique" data-competences="C1 C4">
+              <p class="dossard-bandeau"><span>Académique</span><span>2026</span></p>
+              <p class="dossard-numero" aria-hidden="true">01</p>
+              <h3 class="dossard-titre"><a href="projets/nom-du-projet.html">Nom du projet</a></h3>
+              <p class="dossard-resume">Une phrase qui résume le projet.</p>
+              <ul class="tag-list" role="list" aria-label="Technologies">
+                <li class="tag">Java</li>
+                <li class="tag">PostgreSQL</li>
+              </ul>
+              <ul class="dossard-pied" role="list" aria-label="Compétences mobilisées">
+                <li>C1</li>
+                <li>C4</li>
+              </ul>
+            </article>
+          </li>
+        -->
+
+        <!-- ===================== PROJETS ACADÉMIQUES ===================== -->
+        <section class="groupe" id="projets-academiques" data-section-type="academique" aria-labelledby="projets-academiques-titre">
+          <div class="panneau groupe-head">
+            <h2 id="projets-academiques-titre">Projets académiques <span class="compteur" data-compteur></span></h2>
+            <p>Réalisés dans le cadre du BUT Informatique : SAÉ, ressources et projets tutorés.</p>
+          </div>
+
+          <ul class="card-grid liste-auto" role="list">
+            <!-- Dossards des projets académiques, du plus récent au plus ancien -->
+          </ul>
+          <div class="dossard dossard-vide si-vide">
+            <p class="dossard-bandeau"><span>Académique</span><span>Bientôt</span></p>
+            <p class="dossard-numero" aria-hidden="true">??</p>
+            <p class="dossard-titre">Projets à venir</p>
+            <p class="dossard-resume">Les projets réalisés à l'IUT seront ajoutés ici prochainement.</p>
+          </div>
+          <p class="aucun-resultat" data-aucun-resultat hidden>Aucun projet académique ne correspond à ce filtre.</p>
+        </section>
+
+        <!-- ===================== PROJETS PERSONNELS ===================== -->
+        <section class="groupe" id="projets-personnels" data-section-type="personnel" aria-labelledby="projets-personnels-titre">
+          <div class="panneau groupe-head">
+            <h2 id="projets-personnels-titre">Projets personnels <span class="compteur" data-compteur></span></h2>
+            <p>Menés sur mon temps libre, pour explorer, expérimenter et apprendre autrement.</p>
+          </div>
+
+          <ul class="card-grid liste-auto" role="list">
+            <!-- Dossards des projets personnels, du plus récent au plus ancien -->
+          </ul>
+          <div class="dossard dossard-vide si-vide">
+            <p class="dossard-bandeau"><span>Personnel</span><span>Bientôt</span></p>
+            <p class="dossard-numero" aria-hidden="true">??</p>
+            <p class="dossard-titre">Projets à venir</p>
+            <p class="dossard-resume">Mes projets personnels seront ajoutés ici prochainement.</p>
+          </div>
+          <p class="aucun-resultat" data-aucun-resultat hidden>Aucun projet personnel ne correspond à ce filtre.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Robin Carbonnet · <span class="pixel-font">BUT Informatique, Limoges</span></p>
+        <ul class="footer-links" role="list">
+          <li>
+            <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank" aria-label="GitHub">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank" aria-label="LinkedIn">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:TODO@exemple.fr" aria-label="E-mail">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
