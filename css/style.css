@@ -497,11 +497,23 @@ code {
   display: none;
 }
 
-/* Bouton d'apparence (classique / course à pied) : une petite chaussure en pixels */
-.icon-pixel {
-  width: 20px;
-  height: 12px;
+/* Bouton « PERSO » : passe à l'apparence course à pied (et inversement) */
+.btn-perso {
   flex: none;
+  height: 2.5rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--contour);
+  border-radius: var(--rayon-petit);
+  background: var(--panneau);
+  color: var(--encre);
+  font: 600 0.8rem / 1 var(--font-texte);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.btn-perso:hover {
+  border-color: var(--contour-fort);
+  background: var(--panneau-2);
 }
 
 /* Sans JavaScript, le changement d'apparence est impossible : pas de bouton */

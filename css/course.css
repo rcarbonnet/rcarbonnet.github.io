@@ -3,7 +3,7 @@
    Apparence « course à pied » : pixel art minimaliste.
 
    Ce fichier est chargé sur toutes les pages, mais il ne s'applique que
-   lorsque <html> porte l'attribut data-style="course" (bouton chaussure
+   lorsque <html> porte l'attribut data-style="course" (bouton « PERSO »
    dans l'en-tête). L'apparence classique (css/style.css) reste la base :
    ici, on ne fait que la surcharger. Le contenu HTML est le même pour les
    deux apparences ; seuls quelques éléments purement décoratifs (le petit
@@ -302,15 +302,20 @@ html[data-style="course"] {
     color: var(--sur-or);
   }
 
-  /* Bouton d'apparence : enfoncé (doré) quand la course à pied est active */
-  & .style-toggle[aria-pressed="true"] {
-    background: var(--or);
-    color: var(--sur-or);
+  /* Bouton « PERSO » : enfoncé (doré) quand la course à pied est active */
+  & .btn-perso {
+    height: 2.75rem;
+    border: var(--bord) solid var(--contour);
+    background: var(--panneau-2);
+    font: 400 1rem / 1 var(--font-pixel);
+    letter-spacing: 0.04em;
   }
 
-  & .style-toggle .icon-pixel {
-    width: 30px;
-    height: 18px;
+  & .btn-perso:hover,
+  & .style-toggle[aria-pressed="true"] {
+    border-color: var(--contour);
+    background: var(--or);
+    color: var(--sur-or);
   }
 
   /* Bouton jour / nuit : un aperçu de l'autre ciel, avec la lune ou le soleil en pixels */

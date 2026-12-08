@@ -15,8 +15,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#18191c" media="(prefers-color-scheme: dark)" />
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/css/course.css" />
+    <link rel="stylesheet" href="/css/style.css?v=2" />
+    <link rel="stylesheet" href="/css/course.css?v=2" />
     <script>
       (() => {
         const root = document.documentElement;
@@ -37,12 +37,11 @@
         root.dataset.style = style === "course" ? "course" : "sobre";
       })();
     </script>
-    <script src="/js/main.js" defer></script>
+    <script src="/js/main.js?v=2" defer></script>
   </head>
 
   <body>
     <svg hidden xmlns="http://www.w3.org/2000/svg">
-      <symbol id="i-chaussure" viewBox="0 0 10 6" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h3v1H1zM1 1h1v2H1zM4 1h1v1H4zM5 2h3v1H5zM0 3h1v2H0zM8 3h2v1H8zM9 4h1v1H9zM1 5h8v1H1z" /><path fill="#ffd23f" d="M2 1h2v1H2zM2 2h1v1H2zM4 2h1v1H4zM1 3h7v1H1z" /><path fill="#e4572e" d="M3 2h1v1H3z" /><path fill="#ffffff" d="M1 4h8v1H1z" /></symbol>
       <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></symbol>
       <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" /><path d="m22 7-10 6L2 7" /></symbol>
@@ -77,9 +76,7 @@
         </nav>
 
         <!-- Apparence : classique (par défaut) ou course à pied -->
-        <button class="icon-btn style-toggle" type="button" aria-pressed="false" aria-label="Apparence course à pied" title="Passer à l'apparence course à pied">
-          <svg class="icon-pixel" aria-hidden="true"><use href="#i-chaussure" /></svg>
-        </button>
+        <button class="btn-perso style-toggle" type="button" aria-pressed="false" aria-label="Perso : apparence course à pied" title="Passer à l'apparence course à pied">PERSO</button>
 
         <button class="icon-btn theme-toggle" type="button" aria-label="Passer en mode nuit">
           <svg class="icon i-lune" aria-hidden="true"><use href="#i-lune" /></svg>

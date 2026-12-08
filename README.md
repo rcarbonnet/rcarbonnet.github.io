@@ -19,7 +19,7 @@ Site statique en **HTML, CSS et JavaScript purs**, sans framework ni outil de bu
 
 Deux boutons en haut à droite, indépendants l'un de l'autre :
 
-- la **chaussure** bascule entre l'apparence classique et l'apparence course à pied (sans recharger la page,
+- le bouton **PERSO** bascule entre l'apparence classique et l'apparence course à pied (sans recharger la page,
   en gardant le même endroit à l'écran) ;
 - la **lune / le soleil** bascule entre le **mode jour** et le **mode nuit**. Par défaut, le site suit le réglage
   clair ou sombre de l'appareil.

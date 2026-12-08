@@ -60,7 +60,7 @@
   /* ------------------------------------------------------------------------
      2. Apparence : classique (data-style="sobre") ou course à pied
      (data-style="course"). L'apparence initiale est appliquée dans le
-     <head> de chaque page ; ici, on gère le bouton chaussure de l'en-tête.
+     <head> de chaque page ; ici, on gère le bouton « PERSO » de l'en-tête.
      Le changement est immédiat : seul l'attribut de <html> change, les
      styles de css/course.css s'appliquent ou disparaissent aussitôt.
      ------------------------------------------------------------------------ */
