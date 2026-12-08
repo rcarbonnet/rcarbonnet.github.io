@@ -3,7 +3,11 @@
 Portfolio personnel d'un étudiant en 2ᵉ année de BUT Informatique (IUT du Limousin, Limoges).
 Site statique en **HTML, CSS et JavaScript purs**, sans framework ni outil de build, hébergé sur GitHub Pages.
 
-**Apparence** : sobre (fond uni, bordures fines, police système, aucun décor).
+**Deux apparences**, pour le même contenu :
+
+- **classique** (par défaut) : fond uni, bordures fines, police système, aucun décor ;
+- **course à pied** : pixel art minimaliste (ciel, herbe et terre sur l'accueil, panneau en bois et dossards
+  pour les projets, piste d'athlétisme pour les passions), police pixel Tiny5 pour les titres.
 
 | Page | Fichier | Contenu |
 | --- | --- | --- |
@@ -13,12 +17,19 @@ Site statique en **HTML, CSS et JavaScript purs**, sans framework ni outil de bu
 | En dehors du code | `en-dehors-du-code.html` | Une carte par passion (sport, cinéma, informatique) |
 | Erreur | `404.html` | Page introuvable |
 
-Un bouton en haut à droite bascule entre le **mode jour** et le **mode nuit**. Par défaut, le site suit le réglage
-clair ou sombre de l'appareil ; le choix du visiteur est mémorisé dans son navigateur.
+Deux boutons en haut à droite, indépendants l'un de l'autre :
 
-> **Deuxième apparence à venir (univers course à pied)** : l'ancienne version pixel art est rangée dans le
-> dossier `_course/` (pages, CSS, JS, sprites et police Tiny5). Ce dossier n'est **pas publié** (il commence
-> par `_`) et sert de point de départ pour ajouter plus tard cette deuxième apparence au site.
+- la **chaussure** bascule entre l'apparence classique et l'apparence course à pied (sans recharger la page,
+  en gardant le même endroit à l'écran) ;
+- la **lune / le soleil** bascule entre le **mode jour** et le **mode nuit**. Par défaut, le site suit le réglage
+  clair ou sombre de l'appareil.
+
+Les deux choix sont mémorisés dans le navigateur du visiteur (`localStorage`, clés `apparence` et `theme`) et
+conservés d'une page à l'autre. Sans JavaScript, le site s'affiche en apparence classique et reste utilisable.
+
+> L'ancienne version pixel art est conservée dans le dossier `_course/`, **non publié** (il commence par `_`),
+> à titre d'archive. Ses ressources utiles (police, sprites) ont été copiées dans `fonts/` et `img/pixel/`.
+> Un ancien choix « version pixel » enregistré par cette version est repris automatiquement.
 
 ---
 
@@ -44,17 +55,35 @@ projets.html               Projets (filtres + cartes de projet)
 projets/_modele.html       Modèle de page projet (jamais publié)
 en-dehors-du-code.html     Passions
 404.html                   Page d'erreur
-css/style.css              Tous les styles ; couleurs et polices au début du fichier
-js/main.js                 Jour/nuit, menu mobile, filtres
+css/style.css              Apparence classique (base de tout le site) ; couleurs et polices au début
+css/course.css             Apparence course à pied : ne s'applique que si <html data-style="course">
+js/main.js                 Apparence, jour/nuit, menu mobile, filtres
+fonts/                     Police pixel Tiny5 et sa licence (SIL OFL, à conserver)
+img/pixel/                 Sprites pixel art (coureur, chaussure, nuages, épingle, passions…)
 img/projets/               Captures d'écran des projets
 favicon.svg                Icône de l'onglet
-_course/                   Ancienne version pixel art « course à pied » (non publiée)
+_course/                   Archive de l'ancienne version pixel art (non publiée)
 _config.yml                Réglages de GitHub Pages (fichiers à ne pas publier)
 ```
+
+### Comment fonctionnent les deux apparences
+
+- Chaque page porte `data-style="sobre"` sur la balise `<html>`. Un petit script dans le `<head>` le remplace
+  par `"course"` avant l'affichage si le visiteur a choisi la course à pied : pas de flash de la mauvaise apparence.
+- `css/style.css` est toujours chargé ; `css/course.css` aussi, mais toutes ses règles commencent par
+  `html[data-style="course"]` : il n'agit que dans l'apparence course à pied.
+- Le **contenu HTML est unique**. Les décors (ciel, terre, bois, piste, dossards, chaussures) sont faits en CSS
+  à partir des classes existantes. Seuls quelques éléments purement décoratifs sont ajoutés dans les pages
+  (le petit coureur `<span class="coureur">`, masqué en apparence classique).
+- Le coureur de l'accueil ne court qu'une fois (1,6 s). Si le visiteur a demandé à réduire les animations,
+  il n'y a aucune animation : le nom s'affiche directement.
 
 ---
 
 ## 3. Ajouter un projet
+
+Rien à faire de spécial pour l'apparence course à pied : la même carte et la même page de projet servent aux
+deux apparences (la carte devient automatiquement un dossard, avec le numéro et la couleur du projet).
 
 Un projet apparaît à **3 endroits**, tous à mettre à jour à la main.
 
@@ -77,8 +106,9 @@ Copie le **modèle de carte projet** (en commentaire dans `projets.html`, juste 
 
 - `data-type="academique"` ou `"personnel"` ;
 - `data-competences="C1 C4"` : les codes séparés par des espaces (c'est ce qu'utilisent les filtres) ;
-- `style="--couleur-projet: #2c4bb3"` : la couleur de la pastille, différente pour chaque projet
-  (des idées de couleurs sont données dans le commentaire) ;
+- `style="--couleur-projet: #2c4bb3"` : la couleur du projet, différente pour chaque projet (pastille en
+  apparence classique, bandeau du dossard en course à pied ; choisis une couleur assez foncée, le texte du
+  bandeau est blanc — des idées de couleurs sont données dans le commentaire) ;
 - le numéro, le titre, le lien `projets/gestion-bibliotheque.html`, le résumé, les technologies et les compétences.
 
 La carte vide « Projets à venir » de la section **disparaît toute seule** dès qu'elle contient un projet,
@@ -109,8 +139,10 @@ Tout se fait directement dans les fichiers HTML.
   Ne modifie pas les codes et intitulés : ils reprennent le référentiel du BUT.
 - **Passions** (`en-dehors-du-code.html`) : les textes actuels sont **provisoires**. Pour ajouter une passion,
   copie un bloc `<li>…</li>` de la liste `passions` et change l'icône, le numéro, le titre et le texte.
-- **Couleurs** : variables au début de `css/style.css`. Chaque couleur s'écrit
-  `light-dark(couleur du mode jour, couleur du mode nuit)`.
+  L'attribut `data-pixel` choisit l'illustration de l'apparence course à pied :
+  `course`, `cinema`, `ordi`, `velo` ou `manette`.
+- **Couleurs** : variables au début de `css/style.css` (classique) et de `css/course.css` (course à pied :
+  ciel, terre, bois, piste…). Chaque couleur s'écrit `light-dark(couleur du mode jour, couleur du mode nuit)`.
 
 ---
 
@@ -143,7 +175,7 @@ Recherche `TODO` dans le dossier pour retrouver chaque endroit.
 | Remplacer `TODO@exemple.fr` par l'adresse e-mail | toutes les pages (rechercher / remplacer) |
 | Remplacer `tel:+33TODO` et `TODO 06 00 00 00 00` par le numéro de téléphone | `index.html`, section Contact |
 | Déposer le CV sous le nom `cv.pdf` à la racine | — |
-| Remplacer les textes provisoires des passions | `en-dehors-du-code.html` |
+| Remplacer les textes provisoires des passions, écrire ceux de « Vélo » et « Jeux vidéo » (ou supprimer ces blocs) | `en-dehors-du-code.html` |
 | Relire le texte de présentation | `index.html` |
 | Ajuster le niveau de chaque compétence et ajouter les technologies associées | `index.html`, section Compétences |
 | Ajouter les premiers projets (voir section 3) | `projets/`, `projets.html`, `index.html` |

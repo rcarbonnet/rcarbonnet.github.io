@@ -2,6 +2,10 @@
    Portfolio – Robin Carbonnet
    Apparence sobre : fond uni, bordures fines, police système.
 
+   C'est l'apparence classique, affichée par défaut (<html data-style="sobre">).
+   La seconde apparence, « course à pied » (pixel art), se trouve dans
+   css/course.css : elle surcharge ce fichier quand data-style="course".
+
    Sommaire
      1. Variables (couleurs, polices, tailles) — c'est ici qu'on personnalise
      2. Base
@@ -490,6 +494,23 @@ code {
 /* Bouton jour / nuit : la lune le jour, le soleil la nuit */
 :root[data-theme="dark"] .theme-toggle .i-lune,
 :root:not([data-theme="dark"]) .theme-toggle .i-soleil {
+  display: none;
+}
+
+/* Bouton d'apparence (classique / course à pied) : une petite chaussure en pixels */
+.icon-pixel {
+  width: 20px;
+  height: 12px;
+  flex: none;
+}
+
+/* Sans JavaScript, le changement d'apparence est impossible : pas de bouton */
+html:not(.js) .style-toggle {
+  display: none;
+}
+
+/* Décors propres à l'apparence course à pied (voir css/course.css) */
+.coureur {
   display: none;
 }
 

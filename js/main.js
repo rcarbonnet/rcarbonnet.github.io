@@ -3,9 +3,14 @@
    Chaque bloc ne s'exécute que si les éléments concernés sont dans la page.
 
      1. Mode jour / nuit
-     2. Menu mobile
-     3. Filtres de la page Projets
-     4. Page 404
+     2. Apparence : classique ou course à pied
+     3. Menu mobile
+     4. Filtres de la page Projets
+     5. Page 404
+
+   Choix mémorisés dans le navigateur (localStorage) :
+     - "theme"     : "light" | "dark"     (absent : préférence du système)
+     - "apparence" : "sobre" | "course"   (absent : apparence classique)
    ========================================================================== */
 
 (() => {
@@ -53,7 +58,71 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. Menu mobile
+     2. Apparence : classique (data-style="sobre") ou course à pied
+     (data-style="course"). L'apparence initiale est appliquée dans le
+     <head> de chaque page ; ici, on gère le bouton chaussure de l'en-tête.
+     Le changement est immédiat : seul l'attribut de <html> change, les
+     styles de css/course.css s'appliquent ou disparaissent aussitôt.
+     ------------------------------------------------------------------------ */
+  const CLE_APPARENCE = "apparence";
+  const boutonStyle = document.querySelector(".style-toggle");
+
+  // L'ancienne version pixel (dossier _course/) enregistrait la clé « style »
+  // ("pixel" ou "sobre") : on reprend le choix « pixel » puis on l'efface.
+  try {
+    const ancien = localStorage.getItem("style");
+    if (ancien !== null) {
+      if (ancien === "pixel" && localStorage.getItem(CLE_APPARENCE) === null) {
+        localStorage.setItem(CLE_APPARENCE, "course");
+      }
+      localStorage.removeItem("style");
+    }
+  } catch {}
+
+  const majBoutonStyle = () => {
+    if (!boutonStyle) return;
+    const course = root.dataset.style === "course";
+    boutonStyle.setAttribute("aria-pressed", String(course));
+    boutonStyle.title = course ? "Revenir à l'apparence classique" : "Passer à l'apparence course à pied";
+  };
+  majBoutonStyle();
+
+  // Repère pour garder le même contenu en haut de l'écran : les deux
+  // apparences n'ont pas les mêmes hauteurs, la position seule ne suffit pas.
+  const prendreRepere = () => {
+    if (window.scrollY < 1) return null;
+    const haut = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+    const elements = document.querySelectorAll("main :is(h1, h2, h3, p, li, dt, dd, .panneau, .carte-projet)");
+    for (const el of elements) {
+      const r = el.getBoundingClientRect();
+      if (r.height > 0 && r.top >= haut) return { el, top: r.top };
+    }
+    return null;
+  };
+
+  const recaler = (repere) => {
+    if (!repere) return;
+    const ecart = repere.el.getBoundingClientRect().top - repere.top;
+    if (ecart) window.scrollBy({ top: ecart, behavior: "instant" });
+  };
+
+  boutonStyle?.addEventListener("click", () => {
+    const repere = prendreRepere();
+    const suivant = root.dataset.style === "course" ? "sobre" : "course";
+    root.dataset.style = suivant;
+    try {
+      localStorage.setItem(CLE_APPARENCE, suivant);
+    } catch {}
+    majBoutonStyle();
+    recaler(repere);
+    // La police pixel arrive parfois un instant plus tard : on recale encore
+    if (suivant === "course" && document.fonts) {
+      document.fonts.load('1em "Tiny5"').then(() => recaler(repere), () => {});
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     3. Menu mobile
      ------------------------------------------------------------------------ */
   const boutonMenu = document.querySelector(".nav-toggle");
   const listeNav = document.getElementById("nav-liste");
@@ -79,7 +148,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Filtres de la page Projets
+     4. Filtres de la page Projets
      Balisage attendu :
        - sections : data-section-type="academique" | "personnel"
        - cartes   : data-projet data-type="…" data-competences="C1 C4"
@@ -169,7 +238,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Page 404 : affiche l'adresse demandée
+     5. Page 404 : affiche l'adresse demandée
      ------------------------------------------------------------------------ */
   const chemin = document.querySelector("[data-chemin]");
   if (chemin) {

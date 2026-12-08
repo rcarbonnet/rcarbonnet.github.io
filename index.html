@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-style="sobre">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,6 +27,7 @@
     <meta name="twitter:card" content="summary" />
 
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/course.css" />
 
     <!-- Thème appliqué avant l'affichage : choix enregistré, sinon préférence du système -->
     <script>
@@ -34,11 +35,19 @@
         const root = document.documentElement;
         root.classList.add("js");
         let theme = null;
-        try { theme = localStorage.getItem("theme"); } catch {}
+        let style = null;
+        try {
+          theme = localStorage.getItem("theme");
+          style = localStorage.getItem("apparence");
+          // Choix « pixel » enregistré par l'ancienne version (dossier _course/)
+          if (style === null && localStorage.getItem("style") === "pixel") style = "course";
+        } catch {}
         if (theme !== "light" && theme !== "dark") {
           theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         root.dataset.theme = theme;
+        // Apparence classique par défaut, course à pied si elle a été choisie
+        root.dataset.style = style === "course" ? "course" : "sobre";
       })();
     </script>
     <script src="js/main.js" defer></script>
@@ -47,8 +56,8 @@
   <body>
     <!-- Icônes (réutilisées plus bas avec <use href="#i-…">) -->
     <svg hidden xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-chaussure" viewBox="0 0 10 6" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h3v1H1zM1 1h1v2H1zM4 1h1v1H4zM5 2h3v1H5zM0 3h1v2H0zM8 3h2v1H8zM9 4h1v1H9zM1 5h8v1H1z" /><path fill="#ffd23f" d="M2 1h2v1H2zM2 2h1v1H2zM4 2h1v1H4zM1 3h7v1H1z" /><path fill="#e4572e" d="M3 2h1v1H3z" /><path fill="#ffffff" d="M1 4h8v1H1z" /></symbol>
       <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></symbol>
-      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" /><path d="m22 7-10 6L2 7" /></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></symbol>
       <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></symbol>
@@ -83,6 +92,11 @@
           </ul>
         </nav>
 
+        <!-- Apparence : classique (par défaut) ou course à pied -->
+        <button class="icon-btn style-toggle" type="button" aria-pressed="false" aria-label="Apparence course à pied" title="Passer à l'apparence course à pied">
+          <svg class="icon-pixel" aria-hidden="true"><use href="#i-chaussure" /></svg>
+        </button>
+
         <button class="icon-btn theme-toggle" type="button" aria-label="Passer en mode nuit">
           <svg class="icon i-lune" aria-hidden="true"><use href="#i-lune" /></svg>
           <svg class="icon i-soleil" aria-hidden="true"><use href="#i-soleil" /></svg>
@@ -96,7 +110,11 @@
         <div class="container intro-inner">
           <p class="etiquette intro-kicker">BUT Informatique · 2ᵉ année · Limoges</p>
 
-          <h1 id="intro-titre" class="intro-titre">Robin Carbonnet</h1>
+          <!-- En apparence course à pied, le petit coureur arrive et dévoile le nom (décor seulement) -->
+          <div class="intro-nom">
+            <h1 id="intro-titre" class="intro-titre">Robin Carbonnet</h1>
+            <span class="coureur" aria-hidden="true"></span>
+          </div>
 
           <!-- Phrase d'accroche : à adapter librement -->
           <p class="intro-accroche">
@@ -119,12 +137,6 @@
             <li>
               <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank">
                 <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> GitHub
-              </a>
-            </li>
-            <li>
-              <!-- TODO : lien LinkedIn -->
-              <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank">
-                <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn
               </a>
             </li>
             <li>
@@ -191,7 +203,8 @@
               <p>Pour chacune, ce qu'elle recouvre et les projets dans lesquels je l'ai mise en œuvre.</p>
             </header>
 
-            <ul class="card-grid" role="list">
+            <!-- En apparence course à pied, cette grille devient une liste à puces « chaussures » -->
+            <ul class="card-grid liste-competences" role="list">
               <!-- C1 -->
               <li>
                 <article class="panneau competence" id="C1" aria-labelledby="competence-c1">
@@ -407,20 +420,13 @@
                 <!-- TODO : numéro de téléphone (lien au format international +33…, et texte affiché) -->
                 <a href="tel:+33TODO">
                   <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
-                  <span><strong>Téléphone</strong><span class="contact-valeur">TODO 06 00 00 00 00</span></span>
-                </a>
-              </li>
-              <li>
-                <!-- TODO : lien LinkedIn -->
-                <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank">
-                  <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
-                  <span><strong>LinkedIn</strong><span class="contact-valeur">linkedin.com/in/TODO-profil</span></span>
+                  <span><strong>Téléphone </strong><span class="contact-valeur">+33 07 66 04 12 88</span></span>
                 </a>
               </li>
               <li>
                 <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank">
                   <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
-                  <span><strong>GitHub</strong><span class="contact-valeur">github.com/rcarbonnet</span></span>
+                  <span><strong>GitHub </strong><span class="contact-valeur">github.com/rcarbonnet</span></span>
                 </a>
               </li>
             </ul>
