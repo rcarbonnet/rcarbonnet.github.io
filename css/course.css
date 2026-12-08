@@ -685,7 +685,8 @@ html[data-style="course"] {
      projet (--couleur-projet), épingles dans les coins, et une bande blanche
      qui le traverse avec seulement le grand numéro. Au-dessus : le contexte
      (BUT 1, BUT 2 ou Personnel) puis le titre. En dessous : ce qu'est le
-     projet en quelques mots (.carte-projet-quoi), technologies et compétences.
+     projet en quelques mots (.carte-projet-quoi) et les compétences
+     (les technologies ne sont pas affichées sur le dossard).
      Le titre est placé au-dessus du numéro par la propriété order : l'ordre
      du HTML ne change pas.
      Les informations sont en blanc sur la couleur.
@@ -773,7 +774,7 @@ html[data-style="course"] {
   /* La bande blanche, d'un bord à l'autre, avec seulement le numéro */
   & .carte-projet-numero {
     margin: 0 calc(-1 * var(--dossard-pad));
-    padding: 0.2rem var(--dossard-pad) 0.3rem;
+    padding: 1.1rem var(--dossard-pad) 1.2rem;
     border-block: var(--bord) solid var(--contour);
     background: var(--papier);
     color: #14100c;
@@ -825,15 +826,9 @@ html[data-style="course"] {
     display: none;
   }
 
-  /* Sous la bande : technologies et compétences, en blanc sur la couleur */
+  /* Sous la bande : les compétences, en blanc sur la couleur (pas les technologies) */
   & .carte-projet .tag-list {
-    justify-content: center;
-  }
-
-  & .carte-projet .tag {
-    border: 2px solid #14100c;
-    background: #ffffff;
-    color: #14100c;
+    display: none;
   }
 
   & .carte-projet .carte-projet-pied {

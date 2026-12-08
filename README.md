@@ -68,8 +68,8 @@ _config.yml                Réglages de GitHub Pages (fichiers à ne pas publier
 
 ### Comment fonctionnent les deux apparences
 
-- Les liens vers les CSS et le JS portent un numéro de version (`style.css?v=5`, `main.js?v=5`…). Après une
-  modification de ces fichiers, augmente-le dans les 5 pages (rechercher / remplacer `?v=5`) : sinon, certains
+- Les liens vers les CSS et le JS portent un numéro de version (`style.css?v=6`, `main.js?v=6`…). Après une
+  modification de ces fichiers, augmente-le dans les 5 pages (rechercher / remplacer `?v=6`) : sinon, certains
   visiteurs garderaient l'ancienne version en cache pendant quelques minutes.
 - Chaque page porte `data-style="sobre"` sur la balise `<html>`. Un petit script dans le `<head>` le remplace
   par `"course"` avant l'affichage si le visiteur a choisi la course à pied : pas de flash de la mauvaise apparence.
@@ -127,7 +127,8 @@ Copie le **modèle de carte projet** (en commentaire dans `projets.html`, juste 
 - `style="--couleur-projet: #2c4bb3"` : la couleur du projet, différente pour chaque projet (pastille en
   apparence classique, fond du dossard en course à pied ; choisis une couleur assez foncée, du texte blanc y
   est posé — des idées de couleurs sont données dans le commentaire) ;
-- le numéro, le titre, le lien `projets/gestion-bibliotheque.html`, le résumé, les technologies et les compétences ;
+- le numéro **sur 3 chiffres** (`001`, `002`…), le titre, le lien `projets/gestion-bibliotheque.html`, le résumé,
+  les technologies (affichées en apparence classique, pas sur le dossard) et les compétences ;
 - `carte-projet-quoi` : ce qu'est le projet en quelques mots (« Implémentation du jeu SUTOM en Python »),
   écrite sur le dossard, sous le numéro. Reprends la même phrase dans l'en-tête de la page du projet.
 
