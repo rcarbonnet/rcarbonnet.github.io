@@ -68,8 +68,8 @@ _config.yml                Réglages de GitHub Pages (fichiers à ne pas publier
 
 ### Comment fonctionnent les deux apparences
 
-- Les liens vers les CSS et le JS portent un numéro de version (`style.css?v=6`, `main.js?v=6`…). Après une
-  modification de ces fichiers, augmente-le dans les 5 pages (rechercher / remplacer `?v=6`) : sinon, certains
+- Les liens vers les CSS et le JS portent un numéro de version (`style.css?v=7`, `main.js?v=7`…). Après une
+  modification de ces fichiers, augmente-le dans les 5 pages (rechercher / remplacer `?v=7`) : sinon, certains
   visiteurs garderaient l'ancienne version en cache pendant quelques minutes.
 - Chaque page porte `data-style="sobre"` sur la balise `<html>`. Un petit script dans le `<head>` le remplace
   par `"course"` avant l'affichage si le visiteur a choisi la course à pied : pas de flash de la mauvaise apparence.

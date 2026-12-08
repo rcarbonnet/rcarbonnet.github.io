@@ -688,7 +688,8 @@ html[data-style="course"] {
      projet en quelques mots (.carte-projet-quoi) et les compétences
      (les technologies ne sont pas affichées sur le dossard).
      Le titre est placé au-dessus du numéro par la propriété order : l'ordre
-     du HTML ne change pas.
+     du HTML ne change pas. Le dossard a les proportions d'une feuille A5 à
+     l'italienne (210 × 148 mm), comme un vrai dossard.
      Les informations sont en blanc sur la couleur.
      ---------------------------------------------------------------------- */
 
@@ -704,7 +705,9 @@ html[data-style="course"] {
       var(--couleur-projet);
     color: #ffffff;
     box-shadow: 5px 5px 0 #2b1d14;
-    padding: 2.1rem var(--dossard-pad) 2.25rem;
+    aspect-ratio: 210 / 148; /* format A5 à l'italienne */
+    align-self: start; /* garde ses proportions dans la grille */
+    padding: 0.85rem var(--dossard-pad) 1.6rem;
     image-rendering: pixelated;
     transform: rotate(var(--inclinaison, 0deg));
     transition: transform 0.25s ease-out;
@@ -712,6 +715,12 @@ html[data-style="course"] {
 
   &[data-theme="dark"] .carte-projet {
     box-shadow: 5px 5px 0 #0d0805;
+  }
+
+  /* Des dossards plus larges, pour que tout tienne dans le format A5 */
+  & .page-projets .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-l);
   }
 
   /* Légère inclinaison au repos, et sens du pivot au survol, différents d'un dossard à l'autre */
@@ -771,8 +780,13 @@ html[data-style="course"] {
     display: none;
   }
 
-  /* La bande blanche, d'un bord à l'autre, avec seulement le numéro */
+  /* La bande blanche, d'un bord à l'autre, avec seulement le numéro.
+     Elle prend toute la hauteur libre du dossard, le numéro au milieu. */
   & .carte-projet-numero {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 0 calc(-1 * var(--dossard-pad));
     padding: 1.1rem var(--dossard-pad) 1.2rem;
     border-block: var(--bord) solid var(--contour);
@@ -804,7 +818,7 @@ html[data-style="course"] {
   /* Sous la bande : ce qu'est le projet */
   & .carte-projet-quoi {
     display: block;
-    margin: 0.8rem 0 1.1rem;
+    margin: 0.8rem 0 0.9rem;
     color: #ffffff;
     font-size: 0.95rem;
     font-weight: 500;
@@ -826,7 +840,7 @@ html[data-style="course"] {
     display: none;
   }
 
-  /* Sous la bande : les compétences, en blanc sur la couleur (pas les technologies) */
+  /* En bas : les compétences, en blanc sur la couleur (pas les technologies) */
   & .carte-projet .tag-list {
     display: none;
   }
@@ -834,8 +848,9 @@ html[data-style="course"] {
   & .carte-projet .carte-projet-pied {
     justify-content: center;
     gap: 0.4rem;
-    padding-top: 0.9rem;
-    border-top: 2px dashed rgb(255 255 255 / 0.7);
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 
   & .carte-projet-pied li {
@@ -1107,8 +1122,35 @@ html[data-style="course"] {
       margin-top: 1.5rem;
     }
 
+    /* Dossards plus petits : tout est un peu réduit pour garder le format A5 */
     & .carte-projet {
       --dossard-pad: 1rem;
+      padding-top: 0.6rem;
+      padding-bottom: 1.3rem;
+    }
+
+    & .carte-projet-meta {
+      font-size: 0.72rem;
+    }
+
+    & :is(.carte-projet-titre, .projet-entete h1) {
+      margin-bottom: 0.5rem;
+      font-size: var(--step-1);
+    }
+
+    & :is(.carte-projet, .projet-entete) .carte-projet-numero {
+      padding-block: 0.5rem 0.6rem;
+      font-size: 3.4rem;
+    }
+
+    & :is(.carte-projet, .projet-entete) .carte-projet-quoi {
+      margin: 0.5rem 0 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    & .projet-entete .carte-projet-resume {
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
     }
   }
 }
