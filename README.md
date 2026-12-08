@@ -129,7 +129,7 @@ Copie le **modèle de carte projet** (en commentaire dans `projets.html`, juste 
   est posé — des idées de couleurs sont données dans le commentaire) ;
 - le numéro, le titre, le lien `projets/gestion-bibliotheque.html`, le résumé, les technologies et les compétences ;
 - `carte-projet-quoi` : ce qu'est le projet en quelques mots (« Implémentation du jeu SUTOM en Python »),
-  écrite sur le dossard, sous le titre. Reprends la même phrase dans l'en-tête de la page du projet.
+  écrite sur le dossard, sous le numéro. Reprends la même phrase dans l'en-tête de la page du projet.
 
 La carte vide « Projets à venir » de la section **disparaît toute seule** dès qu'elle contient un projet,
 et le compteur se met à jour automatiquement.

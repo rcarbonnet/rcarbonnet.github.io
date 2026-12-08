@@ -684,8 +684,10 @@ html[data-style="course"] {
      Toute carte .carte-projet devient un dossard : fond uni à la couleur du
      projet (--couleur-projet), épingles dans les coins, et une bande blanche
      qui le traverse avec seulement le grand numéro. Au-dessus : le contexte
-     (BUT 1, BUT 2 ou Personnel). En dessous : le titre, ce qu'est le projet
-     en quelques mots (.carte-projet-quoi), technologies et compétences.
+     (BUT 1, BUT 2 ou Personnel) puis le titre. En dessous : ce qu'est le
+     projet en quelques mots (.carte-projet-quoi), technologies et compétences.
+     Le titre est placé au-dessus du numéro par la propriété order : l'ordre
+     du HTML ne change pas.
      Les informations sont en blanc sur la couleur.
      ---------------------------------------------------------------------- */
 
@@ -734,10 +736,27 @@ html[data-style="course"] {
     transform: rotate(var(--pivot, 2deg)) translateY(-4px);
   }
 
-  /* En petit, au-dessus de la bande : l'année de BUT, ou « Personnel » */
+  /* Ordre d'affichage : contexte, titre, numéro, puis tout le reste */
+  & .carte-projet > * {
+    order: 3;
+  }
+
+  & .carte-projet > .carte-projet-meta {
+    order: 0;
+  }
+
+  & .carte-projet > :is(.carte-projet-titre, h1) {
+    order: 1;
+  }
+
+  & .carte-projet > .carte-projet-numero {
+    order: 2;
+  }
+
+  /* En petit, en haut : l'année de BUT, ou « Personnel » */
   & .carte-projet-meta {
     justify-content: center;
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.3rem;
     color: #ffffff;
     font-size: 0.8rem;
   }
@@ -771,9 +790,9 @@ html[data-style="course"] {
     background: var(--papier-nuit);
   }
 
-  /* Sous la bande : le titre en grand, puis ce qu'est le projet */
+  /* Au-dessus de la bande : le titre en grand */
   & :is(.carte-projet-titre, .projet-entete h1) {
-    margin: 0.9rem 0 0.2rem;
+    margin: 0 0 0.8rem;
     color: #ffffff;
     font-size: var(--step-2);
     font-weight: 800;
@@ -781,9 +800,10 @@ html[data-style="course"] {
     text-align: center;
   }
 
+  /* Sous la bande : ce qu'est le projet */
   & .carte-projet-quoi {
     display: block;
-    margin: 0 0 1.1rem;
+    margin: 0.8rem 0 1.1rem;
     color: #ffffff;
     font-size: 0.95rem;
     font-weight: 500;
@@ -842,16 +862,12 @@ html[data-style="course"] {
     gap: 0.6rem;
   }
 
-  & .carte-projet-vide .carte-projet-titre {
-    margin-bottom: 0.5rem;
-  }
-
   & .carte-projet-vide .carte-projet-numero {
     color: #8a7a6b;
   }
 
   & .carte-projet-vide .carte-projet-resume {
-    margin: 0;
+    margin: 0.8rem 0 0;
     color: #ffffff;
     text-align: center;
   }
