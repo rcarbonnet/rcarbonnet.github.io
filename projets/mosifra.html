@@ -19,8 +19,8 @@
     <meta property="og:url" content="https://rcarbonnet.github.io/projets/mosifra.html" />
     <meta name="twitter:card" content="summary" />
 
-    <link rel="stylesheet" href="../css/style.css?v=3" />
-    <link rel="stylesheet" href="../css/course.css?v=3" />
+    <link rel="stylesheet" href="../css/style.css?v=4" />
+    <link rel="stylesheet" href="../css/course.css?v=4" />
     <script>
       (() => {
         const root = document.documentElement;
@@ -41,7 +41,7 @@
         root.dataset.style = style === "course" ? "course" : "sobre";
       })();
     </script>
-    <script src="../js/main.js?v=3" defer></script>
+    <script src="../js/main.js?v=4" defer></script>
   </head>
 
   <body>
@@ -98,13 +98,13 @@
         </a>
 
         <!-- En-tête du projet : même numéro et même couleur que sur la page Projets -->
-        <header class="carte-projet projet-entete" style="--couleur-projet: #1f7a4d">
+        <header class="carte-projet projet-entete" style="--couleur-projet: #1f7a4d" data-type="academique">
           <p class="carte-projet-meta"><span>Académique</span><span>BUT 2</span></p>
           <p class="carte-projet-numero" aria-hidden="true">03</p>
           <h1>MOSIFRA</h1>
+          <p class="carte-projet-quoi">Plateforme web d'offres de stage</p>
           <p class="carte-projet-resume">Plateforme web qui centralise les offres de stage dans les pays francophones.</p>
         </header>
-
 
         <div class="projet-grille">
           <aside class="panneau projet-infos" aria-label="Informations sur le projet">
@@ -151,6 +151,28 @@
             </p>
           </div>
         </div>
+
+        <!-- ===================== IMAGES DU PROJET =====================
+          Place les images dans le dossier « img/image projets/ », en commençant leur nom par celui du
+          projet (ex. mosifra-menu.png), puis ajoute un <li> par image dans la liste
+          (dans les chemins, l'espace du nom du dossier s'écrit %20) :
+
+          <li>
+            <figure>
+              <a href="../img/image%20projets/mosifra-menu.png"><img src="../img/image%20projets/mosifra-menu.png" alt="Ce que montre l'image" width="1280" height="720" loading="lazy" /></a>
+              <figcaption>Légende (optionnelle : supprime la ligne si besoin)</figcaption>
+            </figure>
+          </li>
+
+          width et height : les dimensions réelles de l'image (en pixels), pour éviter que la page saute au chargement.
+          Un clic sur une image l'ouvre en grand. Le message « Images à venir »
+          disparaît tout seul dès que la liste contient une image.
+        -->
+        <section class="panneau projet-galerie" aria-labelledby="galerie-titre">
+          <h2 id="galerie-titre">Images du projet</h2>
+          <ul class="galerie liste-auto" role="list"></ul>
+          <p class="si-vide texte-vide">Images à venir.</p>
+        </section>
       </article>
     </main>
 

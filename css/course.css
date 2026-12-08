@@ -681,30 +681,33 @@ html[data-style="course"] {
   }
 
   /* --- Dossard ----------------------------------------------------------
-     Toute carte .carte-projet devient un dossard : bandeau à la couleur
-     du projet (--couleur-projet), grand numéro, épingles dans les coins.
+     Toute carte .carte-projet devient un dossard : fond uni à la couleur du
+     projet (--couleur-projet), épingles dans les coins, et une bande blanche
+     qui le traverse avec seulement le grand numéro. Au-dessus : le contexte
+     (BUT 1, BUT 2 ou Personnel). En dessous : le titre, ce qu'est le projet
+     en quelques mots (.carte-projet-quoi), technologies et compétences.
+     Les informations sont en blanc sur la couleur.
      ---------------------------------------------------------------------- */
 
   & .carte-projet {
     --dossard-pad: 1.25rem;
-    color-scheme: light; /* un dossard reste en papier, de jour comme de nuit */
+    color-scheme: light;
     border: var(--bord) solid var(--contour);
     background:
-      url("../img/pixel/epingle.svg") left 10px top 8px / 30px 9px no-repeat,
-      url("../img/pixel/epingle.svg") right 10px top 8px / 30px 9px no-repeat,
-      url("../img/pixel/epingle.svg") left 10px bottom 8px / 30px 9px no-repeat,
-      url("../img/pixel/epingle.svg") right 10px bottom 8px / 30px 9px no-repeat,
-      var(--papier);
-    color: #2b1d14;
+      url("../img/pixel/epingle.svg") left 10px top 9px / 30px 9px no-repeat,
+      url("../img/pixel/epingle.svg") right 10px top 9px / 30px 9px no-repeat,
+      url("../img/pixel/epingle.svg") left 10px bottom 9px / 30px 9px no-repeat,
+      url("../img/pixel/epingle.svg") right 10px bottom 9px / 30px 9px no-repeat,
+      var(--couleur-projet);
+    color: #ffffff;
     box-shadow: 5px 5px 0 #2b1d14;
-    padding: 1.6rem var(--dossard-pad) 1.9rem;
+    padding: 2.1rem var(--dossard-pad) 2.25rem;
     image-rendering: pixelated;
     transform: rotate(var(--inclinaison, 0deg));
     transition: transform 0.25s ease-out;
   }
 
   &[data-theme="dark"] .carte-projet {
-    background-color: var(--papier-nuit);
     box-shadow: 5px 5px 0 #0d0805;
   }
 
@@ -731,29 +734,59 @@ html[data-style="course"] {
     transform: rotate(var(--pivot, 2deg)) translateY(-4px);
   }
 
-  /* Bandeau de couleur : type et date */
+  /* En petit, au-dessus de la bande : l'année de BUT, ou « Personnel » */
   & .carte-projet-meta {
-    margin: 0.5rem calc(-1 * var(--dossard-pad)) 0.25rem;
-    padding: 0.3rem var(--dossard-pad);
-    background: var(--couleur-projet);
+    justify-content: center;
+    margin: 0 0 0.6rem;
     color: #ffffff;
+    font-size: 0.8rem;
+  }
+
+  & .carte-projet[data-type="academique"] .carte-projet-meta > span:first-child,
+  & .carte-projet[data-type="personnel"] .carte-projet-meta > span:last-child {
+    display: none;
   }
 
   & .carte-projet-meta > span:first-child::before {
     display: none;
   }
 
-  /* Le numéro du dossard, bien visible */
+  /* La bande blanche, d'un bord à l'autre, avec seulement le numéro */
   & .carte-projet-numero {
-    margin: 0.25rem 0 0.1rem;
-    color: #2b1d14;
-    font-size: clamp(3rem, 2.4rem + 2.5vw, 4rem);
-    font-weight: 700;
+    margin: 0 calc(-1 * var(--dossard-pad));
+    padding: 0.2rem var(--dossard-pad) 0.3rem;
+    border-block: var(--bord) solid var(--contour);
+    background: var(--papier);
+    color: #14100c;
+    font-family: var(--font-texte);
+    font-size: clamp(4rem, 3.2rem + 3vw, 5.25rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
     line-height: 1;
+    letter-spacing: -0.02em;
     text-align: center;
   }
 
-  & .carte-projet-titre {
+  &[data-theme="dark"] .carte-projet-numero {
+    background: var(--papier-nuit);
+  }
+
+  /* Sous la bande : le titre en grand, puis ce qu'est le projet */
+  & :is(.carte-projet-titre, .projet-entete h1) {
+    margin: 0.9rem 0 0.2rem;
+    color: #ffffff;
+    font-size: var(--step-2);
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  & .carte-projet-quoi {
+    display: block;
+    margin: 0 0 1.1rem;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 500;
     text-align: center;
   }
 
@@ -767,31 +800,34 @@ html[data-style="course"] {
     outline-offset: 5px;
   }
 
-  &[data-theme="dark"] .carte-projet:has(.carte-projet-titre a:focus-visible) {
-    outline-color: #ffd23f; /* le dossard reste clair : on force le focus de nuit */
+  /* Sur la page Projets, le dossard se suffit : le résumé est sur la page du projet */
+  & .card-grid .carte-projet-resume {
+    display: none;
   }
 
-  & .carte-projet-resume {
-    text-align: center;
-  }
-
+  /* Sous la bande : technologies et compétences, en blanc sur la couleur */
   & .carte-projet .tag-list {
     justify-content: center;
   }
 
-  /* Compétences mobilisées, sous un trait à la couleur du projet */
+  & .carte-projet .tag {
+    border: 2px solid #14100c;
+    background: #ffffff;
+    color: #14100c;
+  }
+
   & .carte-projet .carte-projet-pied {
     justify-content: center;
     gap: 0.4rem;
     padding-top: 0.9rem;
-    border-top: 4px solid var(--couleur-projet);
+    border-top: 2px dashed rgb(255 255 255 / 0.7);
   }
 
   & .carte-projet-pied li {
     padding: 0 0.35rem;
-    border: 2px solid #2b1d14;
+    border: 2px solid #ffffff;
     background: transparent;
-    color: #2b1d14;
+    color: #ffffff;
   }
 
   /* Dossard vierge (« Projets à venir ») */
@@ -800,15 +836,24 @@ html[data-style="course"] {
     --inclinaison: -0.6deg;
     max-width: 22rem;
     border-style: solid;
-    background-color: #f6f1e7;
   }
 
-  &[data-theme="dark"] .carte-projet-vide {
-    background-color: #d9d0bd;
+  & .carte-projet-vide .carte-projet-meta {
+    gap: 0.6rem;
+  }
+
+  & .carte-projet-vide .carte-projet-titre {
+    margin-bottom: 0.5rem;
   }
 
   & .carte-projet-vide .carte-projet-numero {
     color: #8a7a6b;
+  }
+
+  & .carte-projet-vide .carte-projet-resume {
+    margin: 0;
+    color: #ffffff;
+    text-align: center;
   }
 }
 
@@ -830,13 +875,23 @@ html[data-style="course"] {
     transform: rotate(var(--inclinaison));
   }
 
+  & .projet-entete .carte-projet-numero {
+    font-size: clamp(4.5rem, 3.5rem + 4vw, 6.5rem);
+  }
+
   & .projet-entete h1 {
     font-size: var(--step-3);
-    text-align: center;
+  }
+
+  & .projet-entete .carte-projet-quoi {
+    font-size: var(--step-1);
   }
 
   & .projet-entete .carte-projet-resume {
-    color: #6a5444;
+    margin-bottom: 1.25rem;
+    color: #ffffff;
+    font-size: var(--step-0);
+    text-align: center;
   }
 
   & .projet-liens {
@@ -845,9 +900,35 @@ html[data-style="course"] {
     margin-bottom: 0.5rem;
   }
 
-  & .projet-image {
+  /* Images du projet : des photos à bord épais, qui pivotent un peu au survol comme les dossards */
+  & .galerie {
+    gap: var(--space-l);
+  }
+
+  & .galerie figure {
+    padding: 0.6rem 0.6rem 0.75rem;
     border: var(--bord) solid var(--contour);
+    background: var(--panneau-2);
     box-shadow: var(--ombre);
+    transition: transform 0.25s ease-out;
+  }
+
+  & .galerie li:nth-child(odd) figure:hover {
+    transform: rotate(1.5deg);
+  }
+
+  & .galerie li:nth-child(even) figure:hover {
+    transform: rotate(-1.5deg);
+  }
+
+  & .galerie a {
+    border: 2px solid var(--contour);
+    border-radius: 0;
+  }
+
+  & .galerie figcaption {
+    margin-top: 0.6rem;
+    color: var(--encre);
   }
 
   & .projet-grille {
@@ -1024,7 +1105,7 @@ html[data-style="course"] {
 /* Mouvements réduits : pas d'animation, le nom s'affiche directement.
    (Les animations du coureur ne sont déclarées que pour « no-preference ».) */
 @media (prefers-reduced-motion: reduce) {
-  html[data-style="course"] :is(.btn, .carte-projet) {
+  html[data-style="course"] :is(.btn, .carte-projet, .galerie figure) {
     transition: none;
   }
 }

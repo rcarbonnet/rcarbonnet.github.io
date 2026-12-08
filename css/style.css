@@ -1066,6 +1066,12 @@ html:not(.js) .filtres {
   border-color: var(--contour-fort);
 }
 
+/* Phrase courte (« Implémentation du jeu SUTOM en Python ») : affichée
+   seulement sur le dossard de l'apparence course à pied */
+.carte-projet-quoi {
+  display: none;
+}
+
 .carte-projet-meta {
   display: flex;
   justify-content: space-between;
@@ -1209,11 +1215,59 @@ html:not(.js) .filtres {
   gap: 0.75rem;
 }
 
-.projet-image {
-  width: 100%;
-  margin-bottom: var(--space-l);
+
+/* Images du projet : une grille de vignettes, chacune ouvre l'image en grand */
+.projet-galerie {
+  margin-top: var(--space-m);
+}
+
+.projet-galerie h2 {
+  margin-bottom: var(--space-m);
+  font-size: var(--step-2);
+}
+
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galerie figure {
+  margin: 0;
+}
+
+.galerie a {
+  display: block;
+  overflow: hidden;
   border: 1px solid var(--contour);
-  border-radius: var(--rayon);
+  border-radius: var(--rayon-petit);
+  background: var(--panneau-2);
+}
+
+.galerie img {
+  display: block;
+  width: 100%;
+  height: auto; /* image entière, jamais recadrée */
+}
+
+.galerie figcaption {
+  margin-top: 0.5rem;
+  color: var(--encre-douce);
+  font-size: var(--step--1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .galerie img {
+    transition: transform 0.25s ease-out;
+  }
+
+  .galerie a:hover img {
+    transform: scale(1.04);
+  }
 }
 
 .projet-grille {

@@ -16,7 +16,9 @@
   La page fonctionne telle quelle dans les deux apparences du site
   (classique et course à pied) : il n'y a qu'un seul fichier à écrire.
   En course à pied, l'en-tête .carte-projet devient le dossard du projet
-  (même numéro, bandeau à la couleur --couleur-projet) sur un fond en bois.
+  (même numéro dans une bande blanche, fond à la couleur --couleur-projet,
+  titre et phrase courte .carte-projet-quoi en dessous) sur un fond en bois.
+  data-type sur l'en-tête : "academique" ou "personnel" (comme sur la carte).
   ═══════════════════════════════════════════════════════════════════════════
 -->
 <html lang="fr" data-style="sobre">
@@ -39,11 +41,11 @@
     <meta property="og:description" content="Une phrase qui résume le projet et ce qu'il apporte." />
     <meta property="og:url" content="https://rcarbonnet.github.io/projets/nom-du-projet.html" />
     <!-- (optionnel) image d'aperçu lors d'un partage -->
-    <meta property="og:image" content="https://rcarbonnet.github.io/img/projets/nom-du-projet.png" />
+    <meta property="og:image" content="https://rcarbonnet.github.io/img/image%20projets/nom-du-projet-menu.png" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="stylesheet" href="../css/style.css?v=3" />
-    <link rel="stylesheet" href="../css/course.css?v=3" />
+    <link rel="stylesheet" href="../css/style.css?v=4" />
+    <link rel="stylesheet" href="../css/course.css?v=4" />
     <script>
       (() => {
         const root = document.documentElement;
@@ -64,7 +66,7 @@
         root.dataset.style = style === "course" ? "course" : "sobre";
       })();
     </script>
-    <script src="../js/main.js?v=3" defer></script>
+    <script src="../js/main.js?v=4" defer></script>
   </head>
 
   <body>
@@ -122,10 +124,11 @@
 
         <!-- En-tête du projet : même numéro et même couleur que sur la page Projets
              (pastille en apparence classique, dossard en apparence course à pied) -->
-        <header class="carte-projet projet-entete" style="--couleur-projet: #2c4bb3">
+        <header class="carte-projet projet-entete" style="--couleur-projet: #2c4bb3" data-type="academique">
           <p class="carte-projet-meta"><span>Académique</span><span>Janvier 2026</span></p>
           <p class="carte-projet-numero" aria-hidden="true">01</p>
           <h1>Nom du projet</h1>
+          <p class="carte-projet-quoi">Ce que c'est, en quelques mots</p>
           <p class="carte-projet-resume">Une phrase qui résume le projet et ce qu'il apporte.</p>
 
           <!-- (optionnel) liens : supprime ceux qui ne servent pas -->
@@ -140,9 +143,6 @@
             </a>
           </div>
         </header>
-
-        <!-- (optionnel) capture d'écran : image à placer dans img/projets/ -->
-        <img class="projet-image" src="../img/projets/nom-du-projet.png" alt="Aperçu du projet Nom du projet" width="1280" height="720" />
 
         <div class="projet-grille">
           <aside class="panneau projet-infos" aria-label="Informations sur le projet">
@@ -205,6 +205,28 @@
             </p>
           </div>
         </div>
+
+        <!-- ===================== IMAGES DU PROJET =====================
+          Place les images dans le dossier « img/image projets/ », en commençant leur nom par celui du
+          projet (ex. nom-du-projet-menu.png), puis ajoute un <li> par image dans la liste
+          (dans les chemins, l'espace du nom du dossier s'écrit %20) :
+
+          <li>
+            <figure>
+              <a href="../img/image%20projets/nom-du-projet-menu.png"><img src="../img/image%20projets/nom-du-projet-menu.png" alt="Ce que montre l'image" width="1280" height="720" loading="lazy" /></a>
+              <figcaption>Légende (optionnelle : supprime la ligne si besoin)</figcaption>
+            </figure>
+          </li>
+
+          width et height : les dimensions réelles de l'image (en pixels), pour éviter que la page saute au chargement.
+          Un clic sur une image l'ouvre en grand. Le message « Images à venir »
+          disparaît tout seul dès que la liste contient une image.
+        -->
+        <section class="panneau projet-galerie" aria-labelledby="galerie-titre">
+          <h2 id="galerie-titre">Images du projet</h2>
+          <ul class="galerie liste-auto" role="list"></ul>
+          <p class="si-vide texte-vide">Images à venir.</p>
+        </section>
       </article>
     </main>
 

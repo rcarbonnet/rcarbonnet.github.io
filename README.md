@@ -60,7 +60,7 @@ css/style.css              Apparence classique (base de tout le site) ; couleurs
 css/course.css             Apparence course à pied : ne s'applique que si <html data-style="course">
 js/main.js                 Apparence, jour/nuit, menu mobile, filtres
 img/pixel/                 Sprites pixel art (coureur, chaussure, nuages, épingle, passions…)
-img/projets/               Captures d'écran des projets
+img/image projets/         Images des projets (nom commençant par celui du projet)
 favicon.svg                Icône de l'onglet
 _course/                   Archive de l'ancienne version pixel art (non publiée)
 _config.yml                Réglages de GitHub Pages (fichiers à ne pas publier)
@@ -68,8 +68,8 @@ _config.yml                Réglages de GitHub Pages (fichiers à ne pas publier
 
 ### Comment fonctionnent les deux apparences
 
-- Les liens vers les CSS et le JS portent un numéro de version (`style.css?v=3`, `main.js?v=3`…). Après une
-  modification de ces fichiers, augmente-le dans les 5 pages (rechercher / remplacer `?v=3`) : sinon, certains
+- Les liens vers les CSS et le JS portent un numéro de version (`style.css?v=4`, `main.js?v=4`…). Après une
+  modification de ces fichiers, augmente-le dans les 5 pages (rechercher / remplacer `?v=4`) : sinon, certains
   visiteurs garderaient l'ancienne version en cache pendant quelques minutes.
 - Chaque page porte `data-style="sobre"` sur la balise `<html>`. Un petit script dans le `<head>` le remplace
   par `"course"` avant l'affichage si le visiteur a choisi la course à pied : pas de flash de la mauvaise apparence.
@@ -99,8 +99,23 @@ Un projet apparaît à **3 endroits**, tous à mettre à jour à la main.
    (Contexte, Mon rôle, Fonctionnalités, Difficultés et solutions, Ce que j'ai appris).
 3. Reprends le **même numéro** et la **même couleur** (`--couleur-projet`) que sur la page Projets.
 4. **Supprime la ligne** `<meta name="robots" content="noindex" />`.
-5. (Optionnel) Place une capture d'écran dans `img/projets/` et indique son nom dans la balise `<img>`.
-   Sinon, supprime la balise `<img class="projet-image" …>` et la ligne `og:image`.
+5. Images : voir ci-dessous. Si le projet n'a pas d'image, supprime la ligne `og:image`.
+
+### Ajouter des images à un projet
+
+Chaque page de projet se termine par une section **« Images du projet »** (message « Images à venir » tant
+qu'elle est vide).
+
+1. Place les images dans le dossier `img/image projets/`, en commençant leur nom par celui du projet :
+   `sutom-menu.png`, `sutom-en-jeu.png`… (de préférence 1600 px de large au plus, pour que la page reste
+   légère).
+2. Dans la page du projet, ajoute un `<li>` par image dans `<ul class="galerie …">` (le modèle est en
+   commentaire juste au-dessus de la section ; `projets/sutom.html` sert d'exemple) : chemin de l'image
+   (l'espace du nom du dossier s'écrit `%20` : `../img/image%20projets/sutom-menu.png`), texte `alt` qui décrit
+   ce qu'elle montre, dimensions réelles (`width`, `height`) et légende facultative.
+
+Les images s'affichent en entier, sans recadrage ; un clic ouvre l'image en grand. Le message « Images à venir »
+disparaît tout seul.
 
 ### b) La carte dans `projets.html`
 
@@ -110,9 +125,11 @@ Copie le **modèle de carte projet** (en commentaire dans `projets.html`, juste 
 - `data-type="academique"` ou `"personnel"` ;
 - `data-competences="C1 C4"` : les codes séparés par des espaces (c'est ce qu'utilisent les filtres) ;
 - `style="--couleur-projet: #2c4bb3"` : la couleur du projet, différente pour chaque projet (pastille en
-  apparence classique, bandeau du dossard en course à pied ; choisis une couleur assez foncée, le texte du
-  bandeau est blanc — des idées de couleurs sont données dans le commentaire) ;
-- le numéro, le titre, le lien `projets/gestion-bibliotheque.html`, le résumé, les technologies et les compétences.
+  apparence classique, fond du dossard en course à pied ; choisis une couleur assez foncée, du texte blanc y
+  est posé — des idées de couleurs sont données dans le commentaire) ;
+- le numéro, le titre, le lien `projets/gestion-bibliotheque.html`, le résumé, les technologies et les compétences ;
+- `carte-projet-quoi` : ce qu'est le projet en quelques mots (« Implémentation du jeu SUTOM en Python »),
+  écrite sur le dossard, sous le titre. Reprends la même phrase dans l'en-tête de la page du projet.
 
 La carte vide « Projets à venir » de la section **disparaît toute seule** dès qu'elle contient un projet,
 et le compteur se met à jour automatiquement.
