@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr" data-style="sobre">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MOSIFRA · Robin Carbonnet</title>
+    <meta name="description" content="Plateforme web qui centralise les offres de stage dans les pays francophones." />
+    <meta name="author" content="Robin Carbonnet" />
+    <link rel="canonical" href="https://rcarbonnet.github.io/projets/mosifra.html" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#18191c" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Robin Carbonnet · Portfolio" />
+    <meta property="og:title" content="MOSIFRA · Robin Carbonnet" />
+    <meta property="og:description" content="Plateforme web qui centralise les offres de stage dans les pays francophones." />
+    <meta property="og:url" content="https://rcarbonnet.github.io/projets/mosifra.html" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="stylesheet" href="../css/style.css?v=3" />
+    <link rel="stylesheet" href="../css/course.css?v=3" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        let theme = null;
+        let style = null;
+        try {
+          theme = localStorage.getItem("theme");
+          style = localStorage.getItem("apparence");
+          // Choix « pixel » enregistré par l'ancienne version (dossier _course/)
+          if (style === null && localStorage.getItem("style") === "pixel") style = "course";
+        } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        root.dataset.theme = theme;
+        // Apparence classique par défaut, course à pied si elle a été choisie
+        root.dataset.style = style === "course" ? "course" : "sobre";
+      })();
+    </script>
+    <script src="../js/main.js?v=3" defer></script>
+  </head>
+
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" /><path d="m22 7-10 6L2 7" /></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+      <symbol id="i-lune" viewBox="0 0 24 24"><path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6z" /></symbol>
+      <symbol id="i-soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="../index.html" aria-label="Robin Carbonnet, retour à l'accueil">
+          <span class="logo-mark" aria-hidden="true">RC</span>
+          <span class="logo-text">Robin Carbonnet</span>
+        </a>
+
+        <nav class="nav" aria-label="Navigation principale">
+          <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-liste">
+            <svg class="icon i-open" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="icon i-close" aria-hidden="true"><use href="#i-close" /></svg>
+            <span class="visually-hidden">Menu</span>
+          </button>
+          <ul id="nav-liste" class="nav-list" role="list">
+            <li><a href="../index.html">Présentation</a></li>
+            <li><a href="../projets.html" aria-current="page">Projets</a></li>
+            <li><a href="../en-dehors-du-code.html">En dehors du code</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Apparence : classique (par défaut) ou course à pied -->
+        <button class="btn-perso style-toggle" type="button" aria-pressed="false" aria-label="Perso : apparence course à pied" title="Passer à l'apparence course à pied">PERSO</button>
+
+        <button class="icon-btn theme-toggle" type="button" aria-label="Passer en mode nuit">
+          <svg class="icon i-lune" aria-hidden="true"><use href="#i-lune" /></svg>
+          <svg class="icon i-soleil" aria-hidden="true"><use href="#i-soleil" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenu" class="page-projet" tabindex="-1">
+      <article class="container page">
+        <a class="btn btn-petit retour" href="../projets.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+          Tous les projets
+        </a>
+
+        <!-- En-tête du projet : même numéro et même couleur que sur la page Projets -->
+        <header class="carte-projet projet-entete" style="--couleur-projet: #1f7a4d">
+          <p class="carte-projet-meta"><span>Académique</span><span>BUT 2</span></p>
+          <p class="carte-projet-numero" aria-hidden="true">03</p>
+          <h1>MOSIFRA</h1>
+          <p class="carte-projet-resume">Plateforme web qui centralise les offres de stage dans les pays francophones.</p>
+        </header>
+
+
+        <div class="projet-grille">
+          <aside class="panneau projet-infos" aria-label="Informations sur le projet">
+            <dl>
+              <div><dt>Catégorie</dt><dd>Projet universitaire</dd></div>
+              <div><dt>Contexte</dt><dd>2e année de BUT Informatique</dd></div>
+            </dl>
+
+            <div class="infos-bloc">
+              <h2 class="libelle">Technologies</h2>
+              <ul class="tag-list" role="list">
+                <li class="tag">PHP</li>
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">SQL</li>
+                <li class="tag">GitHub</li>
+              </ul>
+            </div>
+
+            <div class="infos-bloc">
+              <h2 class="libelle">Compétences mobilisées</h2>
+              <ul class="liste-puces infos-competences">
+                <li><a href="../projets.html?competence=C1"><b>C1</b> Réaliser un développement d'application</a></li>
+                <li><a href="../projets.html?competence=C4"><b>C4</b> Gérer des données</a></li>
+                <li><a href="../projets.html?competence=C6"><b>C6</b> Collaborer</a></li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="panneau prose">
+            <h2>Le projet</h2>
+            <p>
+              Conception et développement d'une plateforme web visant à centraliser les offres de stage dans les pays
+              francophones. Le projet a pour objectif de faciliter la recherche de stage des étudiants et la
+              publication d'offres par les entreprises.
+            </p>
+            <p>
+              Il mobilise des compétences en développement web, en gestion de bases de données et en travail
+              collaboratif.
+            </p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Robin Carbonnet · BUT Informatique, Limoges</p>
+        <ul class="footer-links" role="list">
+          <li>
+            <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank" aria-label="GitHub">
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank" aria-label="LinkedIn">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:TODO@exemple.fr" aria-label="E-mail">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

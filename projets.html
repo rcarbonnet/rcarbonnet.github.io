@@ -25,8 +25,8 @@
     <meta property="og:url" content="https://rcarbonnet.github.io/projets.html" />
     <meta name="twitter:card" content="summary" />
 
-    <link rel="stylesheet" href="css/style.css?v=2" />
-    <link rel="stylesheet" href="css/course.css?v=2" />
+    <link rel="stylesheet" href="css/style.css?v=3" />
+    <link rel="stylesheet" href="css/course.css?v=3" />
     <script>
       (() => {
         const root = document.documentElement;
@@ -47,7 +47,7 @@
         root.dataset.style = style === "course" ? "course" : "sobre";
       })();
     </script>
-    <script src="js/main.js?v=2" defer></script>
+    <script src="js/main.js?v=3" defer></script>
   </head>
 
   <body>
@@ -187,6 +187,59 @@
 
           <ul class="card-grid liste-auto" role="list">
             <!-- Cartes des projets académiques, du plus récent au plus ancien -->
+            <li>
+              <article class="carte-projet" style="--couleur-projet: #1f7a4d" data-projet data-type="academique" data-competences="C1 C4 C6">
+                <p class="carte-projet-meta"><span>Académique</span><span>BUT 2</span></p>
+                <p class="carte-projet-numero" aria-hidden="true">03</p>
+                <h3 class="carte-projet-titre"><a href="projets/mosifra.html">MOSIFRA</a></h3>
+                <p class="carte-projet-resume">Plateforme web qui centralise les offres de stage dans les pays francophones.</p>
+                <ul class="tag-list" role="list" aria-label="Technologies">
+                  <li class="tag">PHP</li>
+                  <li class="tag">HTML</li>
+                  <li class="tag">CSS</li>
+                  <li class="tag">JavaScript</li>
+                  <li class="tag">SQL</li>
+                  <li class="tag">GitHub</li>
+                </ul>
+                <ul class="carte-projet-pied" role="list" aria-label="Compétences mobilisées">
+                  <li>C1</li>
+                  <li>C4</li>
+                  <li>C6</li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article class="carte-projet" style="--couleur-projet: #b13c1c" data-projet data-type="academique" data-competences="C1 C6">
+                <p class="carte-projet-meta"><span>Académique</span><span>BUT 1</span></p>
+                <p class="carte-projet-numero" aria-hidden="true">02</p>
+                <h3 class="carte-projet-titre"><a href="projets/latice.html">LATICE</a></h3>
+                <p class="carte-projet-resume">Adaptation numérique du jeu de société LATICE, avec une interface graphique en JavaFX.</p>
+                <ul class="tag-list" role="list" aria-label="Technologies">
+                  <li class="tag">Java</li>
+                  <li class="tag">JavaFX</li>
+                  <li class="tag">GitHub</li>
+                </ul>
+                <ul class="carte-projet-pied" role="list" aria-label="Compétences mobilisées">
+                  <li>C1</li>
+                  <li>C6</li>
+                </ul>
+              </article>
+            </li>
+            <li>
+              <article class="carte-projet" style="--couleur-projet: #2c4bb3" data-projet data-type="academique" data-competences="C1 C6">
+                <p class="carte-projet-meta"><span>Académique</span><span>BUT 1</span></p>
+                <p class="carte-projet-numero" aria-hidden="true">01</p>
+                <h3 class="carte-projet-titre"><a href="projets/sutom.html">SUTOM</a></h3>
+                <p class="carte-projet-resume">Adaptation du jeu SUTOM en Python, jouable directement dans le terminal.</p>
+                <ul class="tag-list" role="list" aria-label="Technologies">
+                  <li class="tag">Python</li>
+                </ul>
+                <ul class="carte-projet-pied" role="list" aria-label="Compétences mobilisées">
+                  <li>C1</li>
+                  <li>C6</li>
+                </ul>
+              </article>
+            </li>
           </ul>
           <div class="carte-projet carte-projet-vide si-vide">
             <p class="carte-projet-meta"><span>Académique</span><span>Bientôt</span></p>
@@ -206,6 +259,22 @@
 
           <ul class="card-grid liste-auto" role="list">
             <!-- Cartes des projets personnels, du plus récent au plus ancien -->
+            <li>
+              <article class="carte-projet" style="--couleur-projet: #6b3fa0" data-projet data-type="personnel" data-competences="C1 C5">
+                <p class="carte-projet-meta"><span>Personnel</span><span>Jeu vidéo</span></p>
+                <p class="carte-projet-numero" aria-hidden="true">04</p>
+                <h3 class="carte-projet-titre"><a href="projets/big-brainrott-battle-royale.html">Big Brainrott Battle Royale</a></h3>
+                <p class="carte-projet-resume">Jeu multijoueur de type Battle Royale sur Roblox, conçu et développé en autonomie.</p>
+                <ul class="tag-list" role="list" aria-label="Technologies">
+                  <li class="tag">Lua (Luau)</li>
+                  <li class="tag">Roblox Studio</li>
+                </ul>
+                <ul class="carte-projet-pied" role="list" aria-label="Compétences mobilisées">
+                  <li>C1</li>
+                  <li>C5</li>
+                </ul>
+              </article>
+            </li>
           </ul>
           <div class="carte-projet carte-projet-vide si-vide">
             <p class="carte-projet-meta"><span>Personnel</span><span>Bientôt</span></p>

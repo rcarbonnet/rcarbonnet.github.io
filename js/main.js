@@ -115,10 +115,6 @@
     } catch {}
     majBoutonStyle();
     recaler(repere);
-    // La police pixel arrive parfois un instant plus tard : on recale encore
-    if (suivant === "course" && document.fonts) {
-      document.fonts.load('1em "Tiny5"').then(() => recaler(repere), () => {});
-    }
   });
 
   /* ------------------------------------------------------------------------

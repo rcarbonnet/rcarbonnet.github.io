@@ -6,8 +6,9 @@ Site statique en **HTML, CSS et JavaScript purs**, sans framework ni outil de bu
 **Deux apparences**, pour le même contenu :
 
 - **classique** (par défaut) : fond uni, bordures fines, police système, aucun décor ;
-- **course à pied** : pixel art minimaliste (ciel, herbe et terre sur l'accueil, panneau en bois et dossards
-  pour les projets, piste d'athlétisme pour les passions), police pixel Tiny5 pour les titres.
+- **course à pied** (« PERSO ») : décors en pixel art minimaliste (ciel, herbe et terre sur l'accueil, panneau
+  en bois et dossards pour les projets, grandes cartes illustrées pour les passions), avec la même police que
+  l'apparence classique.
 
 | Page | Fichier | Contenu |
 | --- | --- | --- |
@@ -28,7 +29,7 @@ Les deux choix sont mémorisés dans le navigateur du visiteur (`localStorage`, 
 conservés d'une page à l'autre. Sans JavaScript, le site s'affiche en apparence classique et reste utilisable.
 
 > L'ancienne version pixel art est conservée dans le dossier `_course/`, **non publié** (il commence par `_`),
-> à titre d'archive. Ses ressources utiles (police, sprites) ont été copiées dans `fonts/` et `img/pixel/`.
+> à titre d'archive. Ses sprites ont été copiés dans `img/pixel/` (sa police pixel Tiny5 n'est plus utilisée).
 > Un ancien choix « version pixel » enregistré par cette version est repris automatiquement.
 
 ---
@@ -58,7 +59,6 @@ en-dehors-du-code.html     Passions
 css/style.css              Apparence classique (base de tout le site) ; couleurs et polices au début
 css/course.css             Apparence course à pied : ne s'applique que si <html data-style="course">
 js/main.js                 Apparence, jour/nuit, menu mobile, filtres
-fonts/                     Police pixel Tiny5 et sa licence (SIL OFL, à conserver)
 img/pixel/                 Sprites pixel art (coureur, chaussure, nuages, épingle, passions…)
 img/projets/               Captures d'écran des projets
 favicon.svg                Icône de l'onglet
@@ -68,11 +68,14 @@ _config.yml                Réglages de GitHub Pages (fichiers à ne pas publier
 
 ### Comment fonctionnent les deux apparences
 
+- Les liens vers les CSS et le JS portent un numéro de version (`style.css?v=3`, `main.js?v=3`…). Après une
+  modification de ces fichiers, augmente-le dans les 5 pages (rechercher / remplacer `?v=3`) : sinon, certains
+  visiteurs garderaient l'ancienne version en cache pendant quelques minutes.
 - Chaque page porte `data-style="sobre"` sur la balise `<html>`. Un petit script dans le `<head>` le remplace
   par `"course"` avant l'affichage si le visiteur a choisi la course à pied : pas de flash de la mauvaise apparence.
 - `css/style.css` est toujours chargé ; `css/course.css` aussi, mais toutes ses règles commencent par
   `html[data-style="course"]` : il n'agit que dans l'apparence course à pied.
-- Le **contenu HTML est unique**. Les décors (ciel, terre, bois, piste, dossards, chaussures) sont faits en CSS
+- Le **contenu HTML est unique**. Les décors (ciel, terre, bois, dossards, chaussures) sont faits en CSS
   à partir des classes existantes. Seuls quelques éléments purement décoratifs sont ajoutés dans les pages
   (le petit coureur `<span class="coureur">`, masqué en apparence classique).
 - Le coureur de l'accueil ne court qu'une fois (1,6 s). Si le visiteur a demandé à réduire les animations,
@@ -142,7 +145,7 @@ Tout se fait directement dans les fichiers HTML.
   L'attribut `data-pixel` choisit l'illustration de l'apparence course à pied :
   `course`, `cinema`, `ordi`, `velo` ou `manette`.
 - **Couleurs** : variables au début de `css/style.css` (classique) et de `css/course.css` (course à pied :
-  ciel, terre, bois, piste…). Chaque couleur s'écrit `light-dark(couleur du mode jour, couleur du mode nuit)`.
+  ciel, terre, bois…). Chaque couleur s'écrit `light-dark(couleur du mode jour, couleur du mode nuit)`.
 
 ---
 

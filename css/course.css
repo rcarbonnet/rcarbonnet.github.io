@@ -12,33 +12,21 @@
    Les règles sont regroupées dans des blocs html[data-style="course"] { … }
    (CSS imbriqué : « & » désigne <html>).
 
+   Les textes utilisent la même police que l'apparence classique : seuls
+   les décors et quelques illustrations sont en pixel art.
+
    Sommaire
-     1. Police pixel Tiny5
-     2. Variables (couleurs des décors, panneaux, polices, tailles)
+     1. (police : celle de l'apparence classique, rien à charger)
+     2. Variables (couleurs des décors, panneaux, formes)
      3. Base et éléments communs (titres, liens, panneaux, boutons, puces)
      4. En-tête, boutons d'apparence et de thème, pied de page
      5. Accueil : le ciel et le coureur, l'herbe, la terre, compétences, contact
      6. Page Projets : panneau de bois, filtres et dossards
      7. Page de détail d'un projet
-     8. Page « En dehors du code » : piste d'athlétisme
+     8. Page « En dehors du code » : grandes cartes
      9. Page 404
     10. Écrans étroits et mouvements réduits
    ========================================================================== */
-
-/* ==========================================================================
-   1. Police pixel Tiny5 (fichier dans /fonts, licence SIL OFL : fonts/LICENSE-tiny5.txt)
-   Le navigateur ne la télécharge que si elle est utilisée, donc seulement
-   en apparence course à pied.
-   ========================================================================== */
-
-/* Un seul fichier sert pour toutes les graisses : pas de faux gras flou */
-@font-face {
-  font-family: "Tiny5";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("../fonts/tiny5-latin-400-normal.woff2") format("woff2");
-}
 
 /* ==========================================================================
    2. Variables
@@ -64,11 +52,6 @@ html[data-style="course"] {
   --bois-veine: light-dark(#bd8954, #45301f);
   --bois-joint: light-dark(#b07e4b, #3a2719);
 
-  /* --- Piste d'athlétisme (page En dehors du code) ---------------------- */
-  --piste: light-dark(#c8553d, #5e2a20);
-  --piste-grain: light-dark(#b84a33, #52241b);
-  --piste-ligne: light-dark(#f6efe4, #c9bfb2);
-
   /* --- Dossards : papier clair, un peu moins blanc la nuit -------------- */
   --papier: #fffdf7;
   --papier-nuit: #e8e0cf;
@@ -88,15 +71,6 @@ html[data-style="course"] {
   --sur-or: #2b1d14; /* texte posé sur --or */
   --focus: light-dark(#1e3a8a, #ffd23f);
 
-  /* --- Polices : pixel pour les titres, classique pour les paragraphes -- */
-  --font-pixel: "Tiny5", ui-monospace, "Cascadia Mono", Consolas, monospace;
-
-  /* --- Tailles (titres un peu plus grands : la police pixel est petite) - */
-  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.4rem);
-  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-  --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 2.8rem);
-  --step-4: clamp(2.3rem, 1.6rem + 3.6vw, 4.6rem);
-
   /* --- Formes « pixel » : pas d'arrondi, bordure épaisse, ombre nette --- */
   --rayon: 0;
   --rayon-petit: 0;
@@ -114,13 +88,6 @@ html[data-style="course"] {
 html[data-style="course"] {
   & body {
     background: var(--terre);
-  }
-
-  & :is(h1, h2, h3, h4) {
-    font-family: var(--font-pixel);
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
   }
 
   /* Les sprites restent nets quand ils sont agrandis */
@@ -156,7 +123,6 @@ html[data-style="course"] {
     border: var(--bord) solid var(--contour);
     background: var(--or);
     color: var(--sur-or);
-    font-family: var(--font-pixel);
   }
 
   /* --- Panneaux ---------------------------------------------------------- */
@@ -176,16 +142,7 @@ html[data-style="course"] {
     border: 2px solid var(--contour);
     background: var(--or);
     color: var(--sur-or);
-    font-family: var(--font-pixel);
-    letter-spacing: 0.02em;
     line-height: 1.5;
-  }
-
-  & :is(.libelle, .about-faits dt, .projet-infos dt, .filtres legend) {
-    font-family: var(--font-pixel);
-    font-size: 0.85rem;
-    font-weight: 400;
-    letter-spacing: 0.04em;
   }
 
   /* --- Boutons ----------------------------------------------------------- */
@@ -197,7 +154,6 @@ html[data-style="course"] {
     background: var(--panneau);
     color: var(--encre);
     box-shadow: var(--ombre);
-    font: 400 1rem / 1 var(--font-pixel);
     transition:
       transform 0.08s steps(2),
       box-shadow 0.08s steps(2);
@@ -230,8 +186,6 @@ html[data-style="course"] {
 
   & .tag {
     border: 2px solid var(--contour);
-    font-family: var(--font-pixel);
-    font-size: 0.85rem;
     line-height: 1.4;
   }
 
@@ -239,7 +193,6 @@ html[data-style="course"] {
     border-color: var(--contour);
     background: var(--or);
     color: var(--sur-or);
-    font-weight: 400;
   }
 
   /* --- Puces « chaussures » ---------------------------------------------- */
@@ -272,21 +225,12 @@ html[data-style="course"] {
     border-bottom: var(--bord) solid var(--contour);
   }
 
-  & .logo {
-    font-family: var(--font-pixel);
-    font-size: 1.15rem;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-  }
-
   & .logo-mark {
     width: 2.3rem;
     height: 2.3rem;
     border: var(--bord) solid var(--contour);
     background: var(--or);
     color: var(--sur-or);
-    font-size: 0.95rem;
-    font-weight: 400;
   }
 
   & .icon-btn {
@@ -307,8 +251,6 @@ html[data-style="course"] {
     height: 2.75rem;
     border: var(--bord) solid var(--contour);
     background: var(--panneau-2);
-    font: 400 1rem / 1 var(--font-pixel);
-    letter-spacing: 0.04em;
   }
 
   & .btn-perso:hover,
@@ -344,9 +286,6 @@ html[data-style="course"] {
   & .nav-list a {
     border: 2px solid transparent;
     color: var(--encre);
-    font-family: var(--font-pixel);
-    font-size: 1rem;
-    font-weight: 400;
   }
 
   & .nav-list a:hover {
@@ -365,16 +304,6 @@ html[data-style="course"] {
       border-bottom: var(--bord) solid var(--contour);
     }
 
-    & .nav-list a {
-      font-size: 1.1rem;
-    }
-  }
-
-  /* Entre la tablette et le grand écran, le nom à côté du logo laisse la place au menu */
-  @media (min-width: 52rem) and (max-width: 63.99rem) {
-    & .logo-text {
-      display: none;
-    }
   }
 
   /* --- Pied de page : la roche, tout au fond --------------------------- */
@@ -485,10 +414,6 @@ html[data-style="course"] {
     color: var(--ciel-texte);
   }
 
-  & .intro-social a {
-    font-family: var(--font-pixel);
-  }
-
   & .intro-actions {
     gap: 1rem;
   }
@@ -506,8 +431,7 @@ html[data-style="course"] {
   & .intro-titre {
     margin: 0;
     font-size: var(--step-4);
-    line-height: 1;
-    letter-spacing: 0.01em;
+    line-height: 1.05;
     color: var(--ciel-texte);
   }
 
@@ -603,9 +527,7 @@ html[data-style="course"] {
     border: var(--bord) solid var(--contour);
     background: var(--or);
     color: var(--sur-or);
-    font-family: var(--font-pixel);
-    font-size: 1.5rem;
-    font-weight: 400;
+    font-size: 1.1rem;
   }
 
   & .competence-bloc {
@@ -660,10 +582,6 @@ html[data-style="course"] {
     color: var(--sur-or);
   }
 
-  & .contact-liste strong {
-    font-family: var(--font-pixel);
-    font-weight: 400;
-  }
 }
 
 @keyframes course-devoiler {
@@ -729,7 +647,6 @@ html[data-style="course"] {
     border: 2px solid var(--contour);
     background: var(--panneau-2);
     color: var(--encre);
-    font: 400 1rem / 1 var(--font-pixel);
   }
 
   & .chip:hover {
@@ -740,10 +657,6 @@ html[data-style="course"] {
     border-color: var(--contour);
     background: var(--encre);
     color: var(--panneau);
-  }
-
-  & :is(.chip-code, .compteur) {
-    font-family: var(--font-pixel);
   }
 
   /* --- Titres des sections : petites plaques clouées sur le bois -------- */
@@ -787,7 +700,7 @@ html[data-style="course"] {
     padding: 1.6rem var(--dossard-pad) 1.9rem;
     image-rendering: pixelated;
     transform: rotate(var(--inclinaison, 0deg));
-    transition: transform 0.15s steps(3);
+    transition: transform 0.25s ease-out;
   }
 
   &[data-theme="dark"] .carte-projet {
@@ -795,23 +708,27 @@ html[data-style="course"] {
     box-shadow: 5px 5px 0 #0d0805;
   }
 
-  /* Légère inclinaison différente d'un dossard à l'autre */
+  /* Légère inclinaison au repos, et sens du pivot au survol, différents d'un dossard à l'autre */
   & .card-grid > li:nth-child(3n + 1) .carte-projet {
     --inclinaison: -0.8deg;
+    --pivot: 2.5deg;
   }
 
   & .card-grid > li:nth-child(3n + 2) .carte-projet {
     --inclinaison: 0.6deg;
+    --pivot: -2.5deg;
   }
 
   & .card-grid > li:nth-child(3n) .carte-projet {
     --inclinaison: -0.3deg;
+    --pivot: 2deg;
   }
 
+  /* Au survol (ou au focus clavier), le dossard pivote un peu */
   & .carte-projet:hover,
   & .carte-projet:focus-within {
     border-color: var(--contour);
-    transform: rotate(0deg) translateY(-4px);
+    transform: rotate(var(--pivot, 2deg)) translateY(-4px);
   }
 
   /* Bandeau de couleur : type et date */
@@ -820,10 +737,6 @@ html[data-style="course"] {
     padding: 0.3rem var(--dossard-pad);
     background: var(--couleur-projet);
     color: #ffffff;
-    font-family: var(--font-pixel);
-    font-size: 0.9rem;
-    font-weight: 400;
-    letter-spacing: 0.05em;
   }
 
   & .carte-projet-meta > span:first-child::before {
@@ -834,17 +747,13 @@ html[data-style="course"] {
   & .carte-projet-numero {
     margin: 0.25rem 0 0.1rem;
     color: #2b1d14;
-    font-family: var(--font-pixel);
-    font-size: clamp(3.5rem, 2.8rem + 3vw, 4.8rem);
+    font-size: clamp(3rem, 2.4rem + 2.5vw, 4rem);
+    font-weight: 700;
     line-height: 1;
-    letter-spacing: 0.04em;
     text-align: center;
   }
 
   & .carte-projet-titre {
-    font-family: var(--font-pixel);
-    font-weight: 400;
-    letter-spacing: 0.01em;
     text-align: center;
   }
 
@@ -876,9 +785,6 @@ html[data-style="course"] {
     gap: 0.4rem;
     padding-top: 0.9rem;
     border-top: 4px solid var(--couleur-projet);
-    font-family: var(--font-pixel);
-    font-size: 0.9rem;
-    font-weight: 400;
   }
 
   & .carte-projet-pied li {
@@ -899,10 +805,6 @@ html[data-style="course"] {
 
   &[data-theme="dark"] .carte-projet-vide {
     background-color: #d9d0bd;
-  }
-
-  & .carte-projet-vide:hover {
-    transform: rotate(var(--inclinaison));
   }
 
   & .carte-projet-vide .carte-projet-numero {
@@ -930,7 +832,6 @@ html[data-style="course"] {
 
   & .projet-entete h1 {
     font-size: var(--step-3);
-    letter-spacing: 0.01em;
     text-align: center;
   }
 
@@ -957,11 +858,6 @@ html[data-style="course"] {
     border-top: 2px dashed var(--trait);
   }
 
-  & .infos-competences b {
-    font-family: var(--font-pixel);
-    font-weight: 400;
-  }
-
   & .prose h2 {
     padding-bottom: 0.35rem;
     border-bottom: 3px solid var(--trait);
@@ -973,135 +869,69 @@ html[data-style="course"] {
 }
 
 /* ==========================================================================
-   8. Page « En dehors du code » : piste d'athlétisme
-   Chaque passion occupe un couloir, séparé du suivant par une ligne blanche.
+   8. Page « En dehors du code » : une grande carte par passion
+   (mise en page provisoire, en attendant le contenu définitif)
    ========================================================================== */
 
 html[data-style="course"] {
-  & .page-passions {
-    position: relative;
-    isolation: isolate;
-    overflow-x: clip; /* les lignes de couloir traversent tout l'écran */
-    background: var(--piste);
-  }
-
-  /* Grain du revêtement */
-  & .page-passions::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: var(--piste-grain);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath d='M2 3h1v1H2zM9 1h1v1H9zM17 5h1v1h-1zM5 11h1v1H5zM13 9h1v1h-1zM21 13h1v1h-1zM3 19h1v1H3zM11 17h1v1h-1zM19 21h1v1h-1zM15 14h1v1h-1z'/%3E%3C/svg%3E")
-      0 0 / 96px 96px repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath d='M2 3h1v1H2zM9 1h1v1H9zM17 5h1v1h-1zM5 11h1v1H5zM13 9h1v1h-1zM21 13h1v1h-1zM3 19h1v1H3zM11 17h1v1h-1zM19 21h1v1h-1zM15 14h1v1h-1z'/%3E%3C/svg%3E")
-      0 0 / 96px 96px repeat;
-  }
-
-  /* Les couloirs : une passion par ligne */
   & .passions {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-l);
   }
 
-  /* Ligne de départ en damier, au-dessus du premier couloir */
-  & .passions::before {
-    content: "";
-    height: 16px;
-    margin-bottom: 0;
-    background: repeating-conic-gradient(var(--piste-ligne) 0 25%, #2b1d14 0 50%) 0 0 / 16px 16px;
-    border-block: var(--bord) solid #2b1d14;
-  }
-
-  & .passions > li {
-    position: relative;
-    padding-block: var(--space-m);
-    /* ligne blanche de couloir, prolongée jusqu'aux bords de l'écran */
-    border-bottom: 4px solid var(--piste-ligne);
-    border-image: linear-gradient(var(--piste-ligne), var(--piste-ligne)) 0 0 1 0 / 0 0 4px 0 / 0 100vw;
-  }
-
-  /* La carte d'une passion : l'illustration à gauche, le texte à droite */
   & .passion {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.6rem;
+    gap: 0.9rem;
+    min-height: 22rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
   }
 
+  & .passion h2 {
+    font-size: var(--step-3);
+  }
+
+  & .passion p:not(.etiquette) {
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  /* Grande illustration en pixel art (attribut data-pixel) */
   & .passion-icone {
     width: 100%;
-    height: 6.5rem;
-    margin-bottom: 0.2rem;
+    height: 11rem;
+    margin-bottom: 0.4rem;
     border: var(--bord) solid var(--contour);
     background: var(--panneau-2) center / auto no-repeat;
     image-rendering: pixelated;
   }
 
-  /* L'icône classique laisse la place au dessin en pixels (attribut data-pixel) */
+  /* L'icône classique laisse la place au dessin en pixels */
   & .passion-icone[data-pixel] .icon {
     display: none;
   }
 
   & .passion-icone[data-pixel="course"] {
     background-image: url("../img/pixel/chaussure.svg");
-    background-size: 70px 42px;
+    background-size: 120px 72px;
   }
 
   & .passion-icone[data-pixel="cinema"] {
     background-image: url("../img/pixel/clap.svg");
-    background-size: 70px 50px;
+    background-size: 112px 80px;
   }
 
   & .passion-icone[data-pixel="ordi"] {
     background-image: url("../img/pixel/ordi.svg");
-    background-size: 80px 55px;
+    background-size: 128px 88px;
   }
 
   & .passion-icone[data-pixel="velo"] {
     background-image: url("../img/pixel/velo.svg");
-    background-size: 80px 50px;
+    background-size: 128px 80px;
   }
 
   & .passion-icone[data-pixel="manette"] {
     background-image: url("../img/pixel/manette.svg");
-    background-size: 80px 40px;
-  }
-
-  /* Sur grand écran : numéro du couloir peint sur la piste, carte en ligne */
-  @media (min-width: 48rem) {
-    & .passions > li {
-      padding-left: 5.5rem;
-    }
-
-    & .passion {
-      grid-template-columns: 9rem minmax(0, 1fr);
-      grid-template-rows: auto 1fr;
-      column-gap: var(--space-m);
-      align-items: start;
-    }
-
-    & .passion-icone {
-      grid-row: 1 / 3;
-      height: 100%;
-      min-height: 7rem;
-      margin: 0;
-    }
-
-    & .passion .etiquette {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      width: 4.5rem;
-      padding: 0;
-      border: 0;
-      background: none;
-      color: var(--piste-ligne);
-      font-size: 2.5rem;
-      line-height: 1;
-      text-align: center;
-      transform: translateY(-50%);
-    }
+    background-size: 128px 64px;
   }
 }
 
@@ -1115,11 +945,6 @@ html[data-style="course"] {
     align-items: flex-end;
     gap: 1rem;
     color: var(--ciel-texte);
-    font-family: var(--font-pixel);
-    font-size: clamp(4.5rem, 3rem + 10vw, 9rem);
-    font-weight: 400;
-    line-height: 0.85;
-    letter-spacing: 0.02em;
   }
 
   & .erreur-code .coureur {
