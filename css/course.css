@@ -77,8 +77,10 @@ html[data-style="course"] {
   --bord: 3px;
   --ombre: 4px 4px 0 var(--contour);
 
-  /* Taille d'un pixel des sprites (le coureur fait 12 × 16 pixels) */
-  --px: 5px;
+  /* Échelle du coureur : chaque image de la planche fait 140 × 198 pixels */
+  --coureur: 0.5;
+  --coureur-l: calc(140px * var(--coureur));
+  --coureur-h: calc(198px * var(--coureur));
 }
 
 /* ==========================================================================
@@ -436,7 +438,7 @@ html[data-style="course"] {
     position: relative;
     width: fit-content;
     max-width: 100%;
-    padding-right: calc(12 * var(--px) + 0.75rem); /* place du coureur, arrêté au bout du nom */
+    padding-right: calc(var(--coureur-l) + 0.75rem); /* place du coureur, arrêté au bout du nom */
     margin-bottom: var(--space-m);
   }
 
@@ -451,12 +453,11 @@ html[data-style="course"] {
     display: block;
     position: absolute;
     bottom: 0;
-    left: calc(100% - 12 * var(--px));
-    width: calc(12 * var(--px));
-    height: calc(16 * var(--px));
-    /* planche de 5 images : repos, puis 4 images de foulée */
-    background: url("../img/pixel/coureur.svg") 0 0 / calc(60 * var(--px)) 100% no-repeat;
-    image-rendering: pixelated;
+    left: calc(100% - var(--coureur-l));
+    width: var(--coureur-l);
+    height: var(--coureur-h);
+    /* planche de 11 images : la pose au repos, puis 10 images de foulée */
+    background: url("../img/pixel/coureur.png") 0 0 / calc(11 * var(--coureur-l)) 100% no-repeat;
   }
 
   /* Le coureur arrive une seule fois (1,6 s) puis s'arrête au bout du nom */
@@ -467,7 +468,7 @@ html[data-style="course"] {
 
     & .intro .coureur {
       animation:
-        course-foulee 0.4s steps(4) 0.3s 4,
+        course-foulee 0.4s steps(10) 0.3s 4,
         course-arrivee 1.6s linear 0.3s both;
     }
   }
@@ -606,19 +607,19 @@ html[data-style="course"] {
 
 @keyframes course-arrivee {
   from {
-    left: calc(-12 * var(--px));
+    left: calc(-1 * var(--coureur-l));
   }
   to {
-    left: calc(100% - 12 * var(--px));
+    left: calc(100% - var(--coureur-l));
   }
 }
 
 @keyframes course-foulee {
   from {
-    background-position-x: calc(-12 * var(--px));
+    background-position-x: calc(-1 * var(--coureur-l));
   }
   to {
-    background-position-x: calc(-60 * var(--px));
+    background-position-x: calc(-11 * var(--coureur-l));
   }
 }
 
@@ -1107,7 +1108,7 @@ html[data-style="course"] {
 
 @media (max-width: 40rem) {
   html[data-style="course"] {
-    --px: 4px;
+    --coureur: 0.4;
 
     /* Moins de décor sur petit écran : un nuage et le soleil, plus petits */
     & :is(.intro, .erreur) {
