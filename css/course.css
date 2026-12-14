@@ -1058,19 +1058,9 @@ html[data-style="course"] {
     image-rendering: auto;
   }
 
-  & .passion-icone[data-pixel="cinema"] {
-    background-image: url("../img/pixel/clap.svg");
-    background-size: 112px 80px;
-  }
-
   & .passion-icone[data-pixel="ordi"] {
     background-image: url("../img/pixel/ordi.svg");
     background-size: 200px 135px; /* 40 × 27 pixels, à l'échelle 5 */
-  }
-
-  & .passion-icone[data-pixel="velo"] {
-    background-image: url("../img/pixel/velo.svg");
-    background-size: 128px 80px;
   }
 }
 

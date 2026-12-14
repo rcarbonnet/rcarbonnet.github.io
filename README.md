@@ -6,7 +6,7 @@ Site statique en **HTML, CSS et JavaScript purs**, sans framework ni outil de bu
 **Deux apparences**, pour le même contenu :
 
 - **classique** (par défaut) : fond uni, bordures fines, police système, aucun décor ;
-- **course à pied** (« PERSO ») : décors en pixel art minimaliste (ciel, herbe et terre sur l'accueil, panneau
+- **course à pied** (bouton « PERSO ») : décors en pixel art minimaliste (ciel, herbe et terre sur l'accueil, panneau
   en bois et dossards pour les projets, grandes cartes illustrées pour les passions), avec la même police que
   l'apparence classique.
 
@@ -15,22 +15,19 @@ Site statique en **HTML, CSS et JavaScript purs**, sans framework ni outil de bu
 | Présentation | `index.html` | Intro, présentation, compétences, liens vers les autres pages, contact |
 | Projets | `projets.html` | Filtres, puis une carte numérotée par projet |
 | Détail d'un projet | `projets/nom-du-projet.html` | En-tête du projet, informations, texte |
-| En dehors du code | `en-dehors-du-code.html` | Une carte par passion (sport, cinéma, informatique) |
+| En dehors du code | `en-dehors-du-code.html` | Une grande partie par passion (sport ; informatique et jeu vidéo) |
 | Erreur | `404.html` | Page introuvable |
 
 Deux boutons en haut à droite, indépendants l'un de l'autre :
 
-- le bouton **PERSO** bascule entre l'apparence classique et l'apparence course à pied (sans recharger la page,
-  en gardant le même endroit à l'écran) ;
+- le bouton **PERSO** passe à l'apparence course à pied ; il devient alors **PRO** et ramène à l'apparence
+  classique (sans recharger la page, en gardant le même endroit à l'écran) ;
 - la **lune / le soleil** bascule entre le **mode jour** et le **mode nuit**. Par défaut, le site suit le réglage
   clair ou sombre de l'appareil.
 
 Les deux choix sont mémorisés dans le navigateur du visiteur (`localStorage`, clés `apparence` et `theme`) et
 conservés d'une page à l'autre. Sans JavaScript, le site s'affiche en apparence classique et reste utilisable.
 
-> L'ancienne version pixel art est conservée dans le dossier `_course/`, **non publié** (il commence par `_`),
-> à titre d'archive. Ses sprites ont été copiés dans `img/pixel/` (sa police pixel Tiny5 n'est plus utilisée).
-> Un ancien choix « version pixel » enregistré par cette version est repris automatiquement.
 
 ---
 
@@ -59,27 +56,28 @@ en-dehors-du-code.html     Passions
 css/style.css              Apparence classique (base de tout le site) ; couleurs et polices au début
 css/course.css             Apparence course à pied : ne s'applique que si <html data-style="course">
 js/main.js                 Apparence, jour/nuit, menu mobile, filtres
-img/pixel/                 Sprites pixel art (coureur, chaussure, nuages, épingle, passions…)
+img/pixel/                 Pixel art (planche du coureur, chaussures, nuages, soleil, lune, épingle, ordinateur)
 img/image projets/         Images des projets (nom commençant par celui du projet)
 favicon.svg                Icône de l'onglet
-_course/                   Archive de l'ancienne version pixel art (non publiée)
 _config.yml                Réglages de GitHub Pages (fichiers à ne pas publier)
 ```
 
 ### Comment fonctionnent les deux apparences
 
-- Les liens vers les CSS et le JS portent un numéro de version (`style.css?v=7`, `main.js?v=7`…). Après une
-  modification de ces fichiers, augmente-le dans les 5 pages (rechercher / remplacer `?v=7`) : sinon, certains
-  visiteurs garderaient l'ancienne version en cache pendant quelques minutes.
+- Les liens vers les CSS et le JS portent un numéro de version (`style.css?v=19`, `main.js?v=9`). Après une
+  modification de ces fichiers, augmente-le dans toutes les pages (rechercher / remplacer `css?v=19` ou
+  `main.js?v=9`) : sinon, certains visiteurs garderaient l'ancienne version en cache.
 - Chaque page porte `data-style="sobre"` sur la balise `<html>`. Un petit script dans le `<head>` le remplace
   par `"course"` avant l'affichage si le visiteur a choisi la course à pied : pas de flash de la mauvaise apparence.
 - `css/style.css` est toujours chargé ; `css/course.css` aussi, mais toutes ses règles commencent par
   `html[data-style="course"]` : il n'agit que dans l'apparence course à pied.
 - Le **contenu HTML est unique**. Les décors (ciel, terre, bois, dossards, chaussures) sont faits en CSS
   à partir des classes existantes. Seuls quelques éléments purement décoratifs sont ajoutés dans les pages
-  (le petit coureur `<span class="coureur">`, masqué en apparence classique).
-- Le coureur de l'accueil ne court qu'une fois (1,6 s). Si le visiteur a demandé à réduire les animations,
-  il n'y a aucune animation : le nom s'affiche directement.
+  (le coureur `<span class="coureur">`, masqué en apparence classique).
+- Le coureur de l'accueil (`img/pixel/coureur.png` : la pose au repos puis 10 images de course) part du début
+  du nom, le dévoile en courant sur l'herbe (2 s) puis s'arrête au bout. Si le visiteur a demandé à réduire les
+  animations, il n'y a aucune animation : le nom et le coureur au repos s'affichent directement.
+- Dans les listes à puces, les quatre chaussures (`chaussure-rose/jaune/orange/turquoise.png`) se suivent.
 
 ---
 
@@ -151,17 +149,17 @@ La puce s'ajoute toute seule, et le message « Aucun projet pour le moment » di
 
 Tout se fait directement dans les fichiers HTML.
 
-- **Profil** (`index.html`) : accroche, texte de présentation, âge, école… Les liens GitHub, LinkedIn et e-mail
-  apparaissent dans **chaque page** (intro, contact, pied de page) : utilise la fonction
+- **Profil** (`index.html`) : texte de présentation, âge, école… Les liens GitHub et e-mail
+  apparaissent dans **chaque page** (pied de page, et section Contact de l'accueil) : utilise la fonction
   *Rechercher / Remplacer dans les fichiers* de ton éditeur (Ctrl+Maj+H dans VS Code) pour tout changer d'un coup.
 - **CV** : dépose le fichier à la racine sous le nom `cv.pdf`.
 - **Compétences** (`index.html`) : pour chaque carte, ajuste « Niveau 2 »
   et ajoute les technologies associées sous la forme `<li class="tag">Java</li>`.
   Ne modifie pas les codes et intitulés : ils reprennent le référentiel du BUT.
-- **Passions** (`en-dehors-du-code.html`) : les textes actuels sont **provisoires**. Pour ajouter une passion,
-  copie un bloc `<li>…</li>` de la liste `passions` et change l'icône, le numéro, le titre et le texte.
-  L'attribut `data-pixel` choisit l'illustration de l'apparence course à pied :
-  `course`, `cinema`, `ordi`, `velo` ou `manette`.
+- **Passions** (`en-dehors-du-code.html`) : pour ajouter une passion, copie un bloc `<li>…</li>` de la liste
+  `passions` et change l'icône, le numéro, le titre et le texte. L'attribut `data-pixel` choisit l'illustration
+  de l'apparence course à pied : `course` (chaussure) ou `ordi` (ordinateur) ; pour une nouvelle illustration,
+  ajoute une règle `.passion-icone[data-pixel="…"]` dans `css/course.css`.
 - **Couleurs** : variables au début de `css/style.css` (classique) et de `css/course.css` (course à pied :
   ciel, terre, bois…). Chaque couleur s'écrit `light-dark(couleur du mode jour, couleur du mode nuit)`.
 
@@ -186,18 +184,10 @@ Ensuite, **chaque push sur `main` met le site à jour automatiquement**.
 
 ---
 
-## 6. Ce qu'il reste à faire (TODO)
+## 6. Pistes pour la suite
 
-Recherche `TODO` dans le dossier pour retrouver chaque endroit.
-
-| À faire | Où |
+| Idée | Où |
 | --- | --- |
-| Remplacer `https://www.linkedin.com/in/TODO-profil` par l'URL du profil LinkedIn | toutes les pages (rechercher / remplacer) |
-| Remplacer `TODO@exemple.fr` par l'adresse e-mail | toutes les pages (rechercher / remplacer) |
-| Remplacer `tel:+33TODO` et `TODO 06 00 00 00 00` par le numéro de téléphone | `index.html`, section Contact |
-| Déposer le CV sous le nom `cv.pdf` à la racine | — |
-| Remplacer les textes provisoires des passions, écrire ceux de « Vélo » et « Jeux vidéo » (ou supprimer ces blocs) | `en-dehors-du-code.html` |
-| Relire le texte de présentation | `index.html` |
-| Ajuster le niveau de chaque compétence et ajouter les technologies associées | `index.html`, section Compétences |
-| Ajouter les premiers projets (voir section 3) | `projets/`, `projets.html`, `index.html` |
-
+| Ajouter les technologies associées à chaque compétence (le message « À compléter » disparaît tout seul) | `index.html`, section Compétences |
+| Ajouter un lien LinkedIn (icône `i-linkedin` à redéfinir dans le `<svg hidden>` de chaque page) | pied de page de chaque page |
+| Ajouter les images de Big Brainrot Rumble quand le jeu avance | `projets/big-brainrot-rumble.html` |

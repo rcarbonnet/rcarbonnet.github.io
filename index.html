@@ -26,8 +26,8 @@
     <meta property="og:url" content="https://rcarbonnet.github.io/" />
     <meta name="twitter:card" content="summary" />
 
-    <link rel="stylesheet" href="css/style.css?v=18" />
-    <link rel="stylesheet" href="css/course.css?v=18" />
+    <link rel="stylesheet" href="css/style.css?v=19" />
+    <link rel="stylesheet" href="css/course.css?v=19" />
 
     <!-- Thème appliqué avant l'affichage : choix enregistré, sinon préférence du système -->
     <script>
@@ -39,8 +39,6 @@
         try {
           theme = localStorage.getItem("theme");
           style = localStorage.getItem("apparence");
-          // Choix « pixel » enregistré par l'ancienne version (dossier _course/)
-          if (style === null && localStorage.getItem("style") === "pixel") style = "course";
         } catch {}
         if (theme !== "light" && theme !== "dark") {
           theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -50,7 +48,7 @@
         root.dataset.style = style === "course" ? "course" : "sobre";
       })();
     </script>
-    <script src="js/main.js?v=8" defer></script>
+    <script src="js/main.js?v=9" defer></script>
   </head>
 
   <body>
@@ -381,7 +379,7 @@
               </div>
               <div class="panneau">
                 <h3>En dehors du code</h3>
-                <p>Ce qui m'occupe quand je ne code pas : sport, cinéma et informatique.</p>
+                <p>Ce qui m'occupe quand je ne suis pas en cours : le sport, l'informatique et le jeu vidéo.</p>
                 <a class="btn" href="en-dehors-du-code.html">
                   Découvrir
                   <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
@@ -402,23 +400,21 @@
 
             <ul class="contact-liste" role="list">
               <li>
-                <!-- TODO : adresse e-mail (lien et texte) -->
                 <a href="mailto:rob.carbonnet@gmail.com">
                   <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
                   <span><strong>E-mail</strong><span class="contact-valeur">rob.carbonnet@gmail.com</span></span>
                 </a>
               </li>
               <li>
-                <!-- TODO : numéro de téléphone (lien au format international +33…, et texte affiché) -->
-                <a href="tel:+33TODO">
+                <a href="tel:+33766041288">
                   <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
-                  <span><strong>Téléphone </strong><span class="contact-valeur">+33 07 66 04 12 88</span></span>
+                  <span><strong>Téléphone</strong><span class="contact-valeur">07 66 04 12 88</span></span>
                 </a>
               </li>
               <li>
                 <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank">
                   <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
-                  <span><strong>GitHub </strong><span class="contact-valeur">github.com/rcarbonnet</span></span>
+                  <span><strong>GitHub</strong><span class="contact-valeur">github.com/rcarbonnet</span></span>
                 </a>
               </li>
             </ul>
@@ -435,11 +431,6 @@
           <li>
             <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank" aria-label="GitHub">
               <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/TODO-profil" rel="me noopener" target="_blank" aria-label="LinkedIn">
-              <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
             </a>
           </li>
           <li>

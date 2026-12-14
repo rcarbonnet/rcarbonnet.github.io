@@ -67,18 +67,6 @@
   const CLE_APPARENCE = "apparence";
   const boutonStyle = document.querySelector(".style-toggle");
 
-  // L'ancienne version pixel (dossier _course/) enregistrait la clé « style »
-  // ("pixel" ou "sobre") : on reprend le choix « pixel » puis on l'efface.
-  try {
-    const ancien = localStorage.getItem("style");
-    if (ancien !== null) {
-      if (ancien === "pixel" && localStorage.getItem(CLE_APPARENCE) === null) {
-        localStorage.setItem(CLE_APPARENCE, "course");
-      }
-      localStorage.removeItem("style");
-    }
-  } catch {}
-
   const majBoutonStyle = () => {
     if (!boutonStyle) return;
     const course = root.dataset.style === "course";
