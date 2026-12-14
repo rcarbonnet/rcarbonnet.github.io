@@ -1072,11 +1072,6 @@ html[data-style="course"] {
     background-image: url("../img/pixel/velo.svg");
     background-size: 128px 80px;
   }
-
-  & .passion-icone[data-pixel="manette"] {
-    background-image: url("../img/pixel/manette.svg");
-    background-size: 128px 64px;
-  }
 }
 
 /* ==========================================================================
