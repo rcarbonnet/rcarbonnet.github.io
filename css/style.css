@@ -680,42 +680,6 @@ html:not(.js) .nav-toggle {
   letter-spacing: -0.035em;
 }
 
-.intro-accroche {
-  max-width: 38rem;
-  color: var(--encre-douce);
-  font-size: var(--step-1);
-  line-height: 1.55;
-  margin-bottom: var(--space-l);
-}
-
-.intro-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: var(--space-m);
-}
-
-.intro-social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-}
-
-.intro-social a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding-block: 0.4rem;
-  color: var(--encre-douce);
-  font-size: 0.95rem;
-  text-decoration: none;
-}
-
-.intro-social a:hover {
-  color: var(--encre);
-  text-decoration: underline;
-}
-
 /* --- Présentation -------------------------------------------------------- */
 
 .about-grid {
@@ -730,8 +694,15 @@ html:not(.js) .nav-toggle {
   }
 }
 
-.about-texte p:last-child {
+.about-texte p:last-of-type {
   margin-bottom: 0;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--space-m);
 }
 
 .about-texte p:first-child {

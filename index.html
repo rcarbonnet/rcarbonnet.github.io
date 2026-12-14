@@ -26,8 +26,8 @@
     <meta property="og:url" content="https://rcarbonnet.github.io/" />
     <meta name="twitter:card" content="summary" />
 
-    <link rel="stylesheet" href="css/style.css?v=9" />
-    <link rel="stylesheet" href="css/course.css?v=9" />
+    <link rel="stylesheet" href="css/style.css?v=11" />
+    <link rel="stylesheet" href="css/course.css?v=11" />
 
     <!-- Thème appliqué avant l'affichage : choix enregistré, sinon préférence du système -->
     <script>
@@ -107,43 +107,11 @@
         <div class="container intro-inner">
           <p class="etiquette intro-kicker">BUT Informatique · 2ᵉ année · Limoges</p>
 
-          <!-- En apparence course à pied, le petit coureur arrive et dévoile le nom (décor seulement) -->
-          <div class="intro-nom">
-            <h1 id="intro-titre" class="intro-titre">Robin Carbonnet</h1>
-            <span class="coureur" aria-hidden="true"></span>
-          </div>
-
-          <!-- Phrase d'accroche : à adapter librement -->
-          <p class="intro-accroche">
-            J'apprends à concevoir des applications utiles et solides, de la définition du problème jusqu'aux solutions back et front-end
-          </p>
-
-          <div class="intro-actions">
-            <a class="btn btn-primary" href="projets.html">
-              Voir mes projets
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
-            </a>
-            <!-- TODO : déposer le CV à la racine du site, sous le nom cv.pdf -->
-            <a class="btn" href="cv.pdf" download>
-              <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-              Télécharger mon CV
-            </a>
-          </div>
-
-          <ul class="intro-social" role="list">
-            <li>
-              <a href="https://github.com/rcarbonnet" rel="me noopener" target="_blank">
-                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> GitHub
-              </a>
-            </li>
-            <li>
-              <!-- TODO : adresse e-mail -->
-              <a href="mailto:TODO@exemple.fr">
-                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg> E-mail
-              </a>
-            </li>
-          </ul>
+          <h1 id="intro-titre" class="intro-titre">Robin Carbonnet</h1>
         </div>
+
+        <!-- En apparence course à pied, le coureur traverse l'écran sur l'herbe et dévoile le nom (décor seulement) -->
+        <span class="coureur" aria-hidden="true"></span>
       </section>
 
       <!-- ===================== CONTENU ===================== -->
@@ -172,6 +140,17 @@
                   Ce portfolio rassemble mes projets académiques et personnels, classés selon les six compétences du
                   BUT Informatique.
                 </p>
+                <div class="about-actions">
+                  <a class="btn btn-primary" href="projets.html">
+                    Voir mes projets
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                  </a>
+                  <!-- TODO : déposer le CV à la racine du site, sous le nom cv.pdf -->
+                  <a class="btn" href="cv.pdf" download>
+                    <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                    Télécharger mon CV
+                  </a>
+                </div>
               </div>
 
               <dl class="panneau about-faits">

@@ -200,16 +200,18 @@ html[data-style="course"] {
   /* --- Puces « chaussures » ---------------------------------------------- */
 
   & .liste-puces > li {
-    padding-left: 1.85rem;
+    padding-left: 2.6rem;
   }
 
+  /* Chaussure penchée, la pointe vers le bas */
   & .liste-puces > li::before {
     left: 0;
-    top: 0.45em;
-    width: 24px;
-    height: 13px;
+    top: 0.15em;
+    width: 34px;
+    height: 18px;
     border-radius: 0;
     background: url("../img/pixel/chaussure-rose.png") center / contain no-repeat;
+    transform: rotate(35deg);
   }
 
   /* Les quatre chaussures se suivent : rose, jaune, orange, turquoise */
@@ -420,26 +422,17 @@ html[data-style="course"] {
       linear-gradient(var(--terre), var(--terre)) 0 24px / 100% 100% no-repeat;
   }
 
-  /* --- Intro : textes sur le ciel ---------------------------------------- */
+  /* --- Le nom, et le coureur qui traverse l'écran sur l'herbe ----------- */
 
-  & .intro-accroche,
-  & .intro-social a,
-  & .intro-social a:hover {
-    color: var(--ciel-texte);
-  }
-
-  & .intro-actions {
-    gap: 1rem;
-  }
-
-  /* --- Le nom et le petit coureur qui le dévoile ------------------------- */
-
-  & .intro-nom {
-    position: relative;
-    width: fit-content;
-    max-width: 100%;
-    padding-right: calc(var(--coureur-l) + 0.75rem); /* place du coureur, arrêté au bout du nom */
-    margin-bottom: var(--space-m);
+  & .intro {
+    /* Coureur plus grand ici que sur la page 404 */
+    --coureur: 0.8;
+    --coureur-l: calc(140px * var(--coureur));
+    --coureur-h: calc(198px * var(--coureur));
+    --coureur-duree: 3s;
+    --coureur-foulees: 7.5; /* durée ÷ 0,4 s (une foulée complète) */
+    /* l'herbe (40 px) + la place du coureur, debout dessus */
+    padding-bottom: calc(40px + var(--coureur-h));
   }
 
   & .intro-titre {
@@ -449,27 +442,32 @@ html[data-style="course"] {
     color: var(--ciel-texte);
   }
 
+  & .intro .coureur {
+    position: absolute;
+    /* les pieds sur le dessus de l'herbe (sous les touffes) */
+    bottom: 30px;
+    left: calc(100% - var(--coureur-l) - 4vw);
+  }
+
   & .coureur {
     display: block;
-    position: absolute;
-    bottom: 0;
-    left: calc(100% - var(--coureur-l));
     width: var(--coureur-l);
     height: var(--coureur-h);
     /* planche de 11 images : la pose au repos, puis 10 images de foulée */
     background: url("../img/pixel/coureur.png") 0 0 / calc(11 * var(--coureur-l)) 100% no-repeat;
   }
 
-  /* Le coureur arrive une seule fois (1,6 s) puis s'arrête au bout du nom */
+  /* Le coureur traverse tout l'écran une seule fois, puis s'arrête à droite au repos.
+     Le nom se dévoile pendant qu'il passe dessous. */
   @media (prefers-reduced-motion: no-preference) {
     & .intro-titre {
-      animation: course-devoiler 1.6s linear 0.3s both;
+      animation: course-devoiler calc(var(--coureur-duree) * 0.45) linear 0.3s both;
     }
 
     & .intro .coureur {
       animation:
-        course-foulee 0.4s steps(10) 0.3s 4,
-        course-arrivee 1.6s linear 0.3s both;
+        course-foulee 0.4s steps(10) 0.3s var(--coureur-foulees),
+        course-arrivee var(--coureur-duree) linear 0.3s both;
     }
   }
 
@@ -525,10 +523,11 @@ html[data-style="course"] {
 
   & .liste-competences > li::before {
     content: "";
-    width: 40px;
-    height: 24px;
+    width: 52px;
+    height: 27px;
     margin-top: 1.6rem;
     background: url("../img/pixel/chaussure-rose.png") center / contain no-repeat;
+    transform: rotate(35deg);
   }
 
   & .competence-code {
@@ -610,7 +609,7 @@ html[data-style="course"] {
     left: calc(-1 * var(--coureur-l));
   }
   to {
-    left: calc(100% - var(--coureur-l));
+    left: calc(100% - var(--coureur-l) - 4vw);
   }
 }
 
@@ -1029,8 +1028,9 @@ html[data-style="course"] {
   }
 
   & .passion-icone[data-pixel="course"] {
-    background-image: url("../img/pixel/chaussure.svg");
-    background-size: 120px 72px;
+    background-image: url("../img/pixel/chaussure-rose.png");
+    background-size: 170px 88px;
+    image-rendering: auto;
   }
 
   & .passion-icone[data-pixel="cinema"] {
@@ -1110,6 +1110,12 @@ html[data-style="course"] {
   html[data-style="course"] {
     --coureur: 0.4;
 
+    & .intro {
+      --coureur: 0.55;
+      --coureur-duree: 1.8s;
+      --coureur-foulees: 4.5;
+    }
+
     /* Moins de décor sur petit écran : un nuage et le soleil, plus petits */
     & :is(.intro, .erreur) {
       background:
@@ -1129,8 +1135,8 @@ html[data-style="course"] {
     }
 
     & .liste-competences > li::before {
-      width: 30px;
-      height: 18px;
+      width: 40px;
+      height: 21px;
       margin-top: 1.5rem;
     }
 
