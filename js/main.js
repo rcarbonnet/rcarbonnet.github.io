@@ -60,7 +60,7 @@
   /* ------------------------------------------------------------------------
      2. Apparence : classique (data-style="sobre") ou course à pied
      (data-style="course"). L'apparence initiale est appliquée dans le
-     <head> de chaque page ; ici, on gère le bouton « PERSO » de l'en-tête.
+     <head> de chaque page ; ici, on gère le bouton « PERSO » / « PRO » de l'en-tête.
      Le changement est immédiat : seul l'attribut de <html> change, les
      styles de css/course.css s'appliquent ou disparaissent aussitôt.
      ------------------------------------------------------------------------ */
@@ -82,7 +82,9 @@
   const majBoutonStyle = () => {
     if (!boutonStyle) return;
     const course = root.dataset.style === "course";
-    boutonStyle.setAttribute("aria-pressed", String(course));
+    // En course à pied, le bouton devient « PRO » : il ramène à l'apparence classique
+    boutonStyle.textContent = course ? "PRO" : "PERSO";
+    boutonStyle.setAttribute("aria-label", course ? "Pro : apparence classique" : "Perso : apparence course à pied");
     boutonStyle.title = course ? "Revenir à l'apparence classique" : "Passer à l'apparence course à pied";
   };
   majBoutonStyle();

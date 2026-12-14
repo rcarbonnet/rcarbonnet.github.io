@@ -262,7 +262,7 @@ html[data-style="course"] {
     color: var(--sur-or);
   }
 
-  /* Bouton « PERSO » : enfoncé (doré) quand la course à pied est active */
+  /* Bouton « PRO » (ex-« PERSO ») : doré tant que la course à pied est active */
   & .btn-perso {
     height: 2.75rem;
     border: var(--bord) solid var(--contour);
@@ -270,7 +270,7 @@ html[data-style="course"] {
   }
 
   & .btn-perso:hover,
-  & .style-toggle[aria-pressed="true"] {
+  & .style-toggle {
     border-color: var(--contour);
     background: var(--or);
     color: var(--sur-or);
@@ -362,7 +362,7 @@ html[data-style="course"] {
       url("../img/pixel/soleil.svg") right 8% top 14% / 63px 63px no-repeat,
       url("../img/pixel/nuage.svg") left 46% top 9% / 96px 36px no-repeat,
       url("../img/pixel/nuage.svg") right 22% top 42% / 80px 30px no-repeat,
-      url("../img/pixel/nuage.svg") left 58% top 70% / 64px 24px no-repeat,
+      url("../img/pixel/nuage.svg") left 58% top 45% / 64px 24px no-repeat,
       linear-gradient(var(--ciel-1) 0 30%, var(--ciel-2) 30% 62%, var(--ciel-3) 62% 100%);
   }
 
@@ -371,7 +371,7 @@ html[data-style="course"] {
     background:
       url("../img/pixel/lune.svg") right 8% top 14% / 54px 54px no-repeat,
       url("../img/pixel/nuage-nuit.svg") left 46% top 9% / 96px 36px no-repeat,
-      url("../img/pixel/nuage-nuit.svg") left 58% top 70% / 64px 24px no-repeat,
+      url("../img/pixel/nuage-nuit.svg") left 58% top 45% / 64px 24px no-repeat,
       linear-gradient(var(--ciel-1) 0 30%, var(--ciel-2) 30% 62%, var(--ciel-3) 62% 100%);
   }
 
@@ -422,31 +422,45 @@ html[data-style="course"] {
       linear-gradient(var(--terre), var(--terre)) 0 24px / 100% 100% no-repeat;
   }
 
-  /* --- Le nom, et le coureur qui traverse l'écran sur l'herbe ----------- */
+  /* --- Le nom, posé sur l'herbe, et le coureur qui le dévoile ----------- */
 
   & .intro {
     /* Coureur plus grand ici que sur la page 404 */
-    --coureur: 0.8;
+    --coureur: 1;
     --coureur-l: calc(140px * var(--coureur));
     --coureur-h: calc(198px * var(--coureur));
-    --coureur-duree: 3s;
-    --coureur-foulees: 7.5; /* durée ÷ 0,4 s (une foulée complète) */
-    /* l'herbe (40 px) + la place du coureur, debout dessus */
-    padding-bottom: calc(40px + var(--coureur-h));
+    --coureur-duree: 2s;
+    --coureur-foulees: 5; /* durée ÷ 0,4 s (une foulée complète) */
+    /* le dessus de l'herbe : le nom et les pieds du coureur s'y posent */
+    padding-bottom: 30px;
+  }
+
+  & .intro-inner {
+    padding-bottom: 0;
+  }
+
+  /* Le nom en bas du ciel, à la hauteur du coureur, avec la place pour qu'il s'arrête au bout */
+  & .intro-nom {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    width: fit-content;
+    max-width: 100%;
+    min-height: var(--coureur-h);
+    padding-right: var(--coureur-l);
   }
 
   & .intro-titre {
     margin: 0;
-    font-size: var(--step-4);
-    line-height: 1.05;
+    font-size: clamp(3rem, 1rem + 6vw, 7rem);
+    line-height: 1;
     color: var(--ciel-texte);
   }
 
   & .intro .coureur {
     position: absolute;
-    /* les pieds sur le dessus de l'herbe (sous les touffes) */
-    bottom: 30px;
-    left: calc(100% - var(--coureur-l) - 4vw);
+    bottom: 0;
+    left: calc(100% - var(--coureur-l));
   }
 
   & .coureur {
@@ -457,11 +471,11 @@ html[data-style="course"] {
     background: url("../img/pixel/coureur.png") 0 0 / calc(11 * var(--coureur-l)) 100% no-repeat;
   }
 
-  /* Le coureur traverse tout l'écran une seule fois, puis s'arrête à droite au repos.
-     Le nom se dévoile pendant qu'il passe dessous. */
+  /* Le coureur part du début du nom et court jusqu'au bout, où il s'arrête au repos.
+     Le nom apparaît juste derrière lui, au même rythme. */
   @media (prefers-reduced-motion: no-preference) {
     & .intro-titre {
-      animation: course-devoiler calc(var(--coureur-duree) * 0.45) linear 0.3s both;
+      animation: course-devoiler var(--coureur-duree) linear 0.3s both;
     }
 
     & .intro .coureur {
@@ -606,10 +620,10 @@ html[data-style="course"] {
 
 @keyframes course-arrivee {
   from {
-    left: calc(-1 * var(--coureur-l));
+    left: 0;
   }
   to {
-    left: calc(100% - var(--coureur-l) - 4vw);
+    left: calc(100% - var(--coureur-l));
   }
 }
 
@@ -1111,9 +1125,9 @@ html[data-style="course"] {
     --coureur: 0.4;
 
     & .intro {
-      --coureur: 0.55;
-      --coureur-duree: 1.8s;
-      --coureur-foulees: 4.5;
+      --coureur: 0.6;
+      --coureur-duree: 1.6s;
+      --coureur-foulees: 4;
     }
 
     /* Moins de décor sur petit écran : un nuage et le soleil, plus petits */

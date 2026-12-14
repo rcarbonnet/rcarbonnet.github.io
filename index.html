@@ -26,8 +26,8 @@
     <meta property="og:url" content="https://rcarbonnet.github.io/" />
     <meta name="twitter:card" content="summary" />
 
-    <link rel="stylesheet" href="css/style.css?v=11" />
-    <link rel="stylesheet" href="css/course.css?v=11" />
+    <link rel="stylesheet" href="css/style.css?v=13" />
+    <link rel="stylesheet" href="css/course.css?v=13" />
 
     <!-- Thème appliqué avant l'affichage : choix enregistré, sinon préférence du système -->
     <script>
@@ -50,7 +50,7 @@
         root.dataset.style = style === "course" ? "course" : "sobre";
       })();
     </script>
-    <script src="js/main.js?v=7" defer></script>
+    <script src="js/main.js?v=8" defer></script>
   </head>
 
   <body>
@@ -92,7 +92,7 @@
         </nav>
 
         <!-- Apparence : classique (par défaut) ou course à pied -->
-        <button class="btn-perso style-toggle" type="button" aria-pressed="false" aria-label="Perso : apparence course à pied" title="Passer à l'apparence course à pied">PERSO</button>
+        <button class="btn-perso style-toggle" type="button" aria-label="Perso : apparence course à pied" title="Passer à l'apparence course à pied">PERSO</button>
 
         <button class="icon-btn theme-toggle" type="button" aria-label="Passer en mode nuit">
           <svg class="icon i-lune" aria-hidden="true"><use href="#i-lune" /></svg>
@@ -107,11 +107,12 @@
         <div class="container intro-inner">
           <p class="etiquette intro-kicker">BUT Informatique · 2ᵉ année · Limoges</p>
 
-          <h1 id="intro-titre" class="intro-titre">Robin Carbonnet</h1>
+          <!-- En apparence course à pied, le coureur court sur l'herbe le long du nom et le dévoile (décor seulement) -->
+          <div class="intro-nom">
+            <h1 id="intro-titre" class="intro-titre">Robin Carbonnet</h1>
+            <span class="coureur" aria-hidden="true"></span>
+          </div>
         </div>
-
-        <!-- En apparence course à pied, le coureur traverse l'écran sur l'herbe et dévoile le nom (décor seulement) -->
-        <span class="coureur" aria-hidden="true"></span>
       </section>
 
       <!-- ===================== CONTENU ===================== -->
