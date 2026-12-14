@@ -362,7 +362,7 @@ html[data-style="course"] {
       url("../img/pixel/soleil.svg") right 8% top 14% / 63px 63px no-repeat,
       url("../img/pixel/nuage.svg") left 46% top 9% / 96px 36px no-repeat,
       url("../img/pixel/nuage.svg") right 22% top 42% / 80px 30px no-repeat,
-      url("../img/pixel/nuage.svg") left 58% top 45% / 64px 24px no-repeat,
+      url("../img/pixel/nuage.svg") right 6% top 72% / 64px 24px no-repeat,
       linear-gradient(var(--ciel-1) 0 30%, var(--ciel-2) 30% 62%, var(--ciel-3) 62% 100%);
   }
 
@@ -371,7 +371,7 @@ html[data-style="course"] {
     background:
       url("../img/pixel/lune.svg") right 8% top 14% / 54px 54px no-repeat,
       url("../img/pixel/nuage-nuit.svg") left 46% top 9% / 96px 36px no-repeat,
-      url("../img/pixel/nuage-nuit.svg") left 58% top 45% / 64px 24px no-repeat,
+      url("../img/pixel/nuage-nuit.svg") right 6% top 72% / 64px 24px no-repeat,
       linear-gradient(var(--ciel-1) 0 30%, var(--ciel-2) 30% 62%, var(--ciel-3) 62% 100%);
   }
 
@@ -439,11 +439,11 @@ html[data-style="course"] {
     padding-bottom: 0;
   }
 
-  /* Le nom en bas du ciel, à la hauteur du coureur, avec la place pour qu'il s'arrête au bout */
+  /* Le nom en bas du ciel, à la hauteur de la tête du coureur, avec la place pour qu'il s'arrête au bout */
   & .intro-nom {
     position: relative;
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     width: fit-content;
     max-width: 100%;
     min-height: var(--coureur-h);
@@ -643,7 +643,7 @@ html[data-style="course"] {
 html[data-style="course"] {
   /* --- Panneau de bois : lames horizontales et veines discrètes --------- */
 
-  & :is(.page-projets, .page-projet) {
+  & :is(.page-projets, .page-projet, .page-passions) {
     position: relative;
     isolation: isolate;
     background:
@@ -651,7 +651,7 @@ html[data-style="course"] {
       var(--bois);
   }
 
-  & :is(.page-projets, .page-projet)::before {
+  & :is(.page-projets, .page-projet, .page-passions)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -1001,20 +1001,31 @@ html[data-style="course"] {
 }
 
 /* ==========================================================================
-   8. Page « En dehors du code » : une grande carte par passion
-   (mise en page provisoire, en attendant le contenu définitif)
+   8. Page « En dehors du code » : sur le panneau de bois, une grande partie par passion
    ========================================================================== */
 
 html[data-style="course"] {
   & .passions {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: var(--space-l);
   }
 
   & .passion {
-    gap: 0.9rem;
-    min-height: 22rem;
+    gap: var(--space-m);
     padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+
+  /* Sur grand écran : l'illustration à gauche, le texte à droite */
+  @media (min-width: 56rem) {
+    & .passion {
+      display: grid;
+      grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-l);
+    }
+  }
+
+  & .passion-corps {
+    gap: 0.9rem;
   }
 
   & .passion h2 {
@@ -1022,15 +1033,15 @@ html[data-style="course"] {
   }
 
   & .passion p:not(.etiquette) {
-    font-size: var(--step-1);
-    line-height: 1.55;
+    font-size: 1.08rem;
+    line-height: 1.65;
   }
 
   /* Grande illustration en pixel art (attribut data-pixel) */
   & .passion-icone {
     width: 100%;
-    height: 11rem;
-    margin-bottom: 0.4rem;
+    height: 13rem;
+    margin-bottom: 0;
     border: var(--bord) solid var(--contour);
     background: var(--panneau-2) center / auto no-repeat;
     image-rendering: pixelated;

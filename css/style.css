@@ -1360,9 +1360,9 @@ html:not(.js) .filtres {
    8. Page « En dehors du code »
    ========================================================================== */
 
+/* Une grande partie par passion, l'une sous l'autre */
 .passions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: var(--space-m);
 }
 
@@ -1392,14 +1392,25 @@ html:not(.js) .filtres {
   height: 1.35rem;
 }
 
+.passion-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
 .passion h2 {
   margin: 0;
   font-size: var(--step-2);
 }
 
 .passion p:not(.etiquette) {
+  max-width: 70ch;
   margin: 0;
   color: var(--encre-douce);
+}
+
+.passion p:not(.etiquette) + p {
+  margin-top: 0.4rem;
 }
 
 /* ==========================================================================

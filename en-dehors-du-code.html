@@ -19,8 +19,8 @@
     <meta property="og:url" content="https://rcarbonnet.github.io/en-dehors-du-code.html" />
     <meta name="twitter:card" content="summary" />
 
-    <link rel="stylesheet" href="css/style.css?v=13" />
-    <link rel="stylesheet" href="css/course.css?v=13" />
+    <link rel="stylesheet" href="css/style.css?v=15" />
+    <link rel="stylesheet" href="css/course.css?v=15" />
     <script>
       (() => {
         const root = document.documentElement;
@@ -103,9 +103,8 @@
         </header>
 
         <!--
-          TODO : textes provisoires, à remplacer par les tiens.
-          Pour ajouter une passion, copie un bloc <li>…</li> et change le numéro,
-          l'icône (symbole défini en haut de la page), le titre et le texte.
+          Deux grandes parties, une par passion. Pour en ajouter une, copie le bloc <li>…</li>
+          et change le numéro, l'icône (symbole défini en haut de la page), le titre et le texte.
           L'attribut data-pixel choisit l'illustration pixel art de l'apparence
           course à pied : course, cinema, ordi, velo ou manette (voir css/course.css).
         -->
@@ -114,57 +113,30 @@
           <li>
             <article class="panneau passion" aria-labelledby="passion-sport">
               <div class="passion-icone" data-pixel="course" aria-hidden="true"><svg class="icon"><use href="#i-sport" /></svg></div>
-              <p class="etiquette">01</p>
-              <h2 id="passion-sport">Sport</h2>
-              <p>
-                Le sport m'aide à garder un bon équilibre entre les écrans et le reste. J'aime me fixer des objectifs
-                et progresser petit à petit, séance après séance.
-              </p>
+              <div class="passion-corps">
+                <p class="etiquette">01</p>
+                <h2 id="passion-sport">Sport</h2>
+                <p>
+                  Passionné de sport, je pratique la course à pied depuis maintenant deux ans avec discipline et
+                  l'envie constante de devenir plus rapide. Aujourd'hui, je me concentre principalement sur la
+                  distance du 5&nbsp;km, avec un record personnel de 19&nbsp;min&nbsp;46 que je compte bien continuer
+                  à améliorer.
+                </p>
+                <p>
+                  Autodidacte dans cette discipline, je planifie moi-même mes entraînements et suis une préparation
+                  rigoureuse et minutieuse pour atteindre mes objectifs. Cette approche m'a également permis de
+                  relever des défis sur de plus longues distances, notamment un semi-marathon et plusieurs trails
+                  d'environ 18&nbsp;km.
+                </p>
+                <p>
+                  Ma passion pour le sport s'étend également à d'autres disciplines&nbsp;: le cyclisme (amateur du
+                  Tour de France et cycliste du dimanche), le basket, sport de mon enfance, ainsi que la musculation.
+                </p>
+              </div>
             </article>
           </li>
 
-          <li>
-            <article class="panneau passion" aria-labelledby="passion-cinema">
-              <div class="passion-icone" data-pixel="cinema" aria-hidden="true"><svg class="icon"><use href="#i-cinema" /></svg></div>
-              <p class="etiquette">02</p>
-              <h2 id="passion-cinema">Cinéma</h2>
-              <p>
-                Films récents ou grands classiques, j'aime découvrir des univers différents et en discuter après la
-                séance.
-              </p>
-            </article>
-          </li>
-
-          <li>
-            <article class="panneau passion" aria-labelledby="passion-informatique">
-              <div class="passion-icone" data-pixel="ordi" aria-hidden="true"><svg class="icon"><use href="#i-ordi" /></svg></div>
-              <p class="etiquette">03</p>
-              <h2 id="passion-informatique">Informatique</h2>
-              <p>
-                En dehors des cours, j'aime tester de nouveaux outils, bricoler de petits programmes et comprendre
-                comment fonctionnent les technologies que j'utilise tous les jours.
-              </p>
-            </article>
-          </li>
-
-          <!-- TODO : passions citées dans la direction artistique, texte à écrire (ou bloc à supprimer) -->
-          <li>
-            <article class="panneau passion" aria-labelledby="passion-velo">
-              <div class="passion-icone" data-pixel="velo" aria-hidden="true"><svg class="icon"><use href="#i-velo" /></svg></div>
-              <p class="etiquette">04</p>
-              <h2 id="passion-velo">Vélo</h2>
-              <p class="texte-vide">Texte à compléter.</p>
-            </article>
-          </li>
-
-          <li>
-            <article class="panneau passion" aria-labelledby="passion-jeux">
-              <div class="passion-icone" data-pixel="manette" aria-hidden="true"><svg class="icon"><use href="#i-manette" /></svg></div>
-              <p class="etiquette">05</p>
-              <h2 id="passion-jeux">Jeux vidéo</h2>
-              <p class="texte-vide">Texte à compléter.</p>
-            </article>
-          </li>
+          <!-- TODO : deuxième passion -->
         </ul>
       </div>
     </main>
