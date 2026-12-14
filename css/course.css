@@ -1058,13 +1058,6 @@ html[data-style="course"] {
     image-rendering: auto;
   }
 
-  /* L'ordinateur et la manette, côte à côte */
-  & .passion-icone[data-pixel="ordi-manette"] {
-    background-image: url("../img/pixel/ordi.svg"), url("../img/pixel/manette.svg");
-    background-position: calc(50% - 62px) center, calc(50% + 62px) center;
-    background-size: 96px 66px, 96px 48px;
-  }
-
   & .passion-icone[data-pixel="cinema"] {
     background-image: url("../img/pixel/clap.svg");
     background-size: 112px 80px;
@@ -1072,7 +1065,7 @@ html[data-style="course"] {
 
   & .passion-icone[data-pixel="ordi"] {
     background-image: url("../img/pixel/ordi.svg");
-    background-size: 128px 88px;
+    background-size: 200px 135px; /* 40 × 27 pixels, à l'échelle 5 */
   }
 
   & .passion-icone[data-pixel="velo"] {
